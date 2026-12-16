@@ -1,282 +1,281 @@
-# Copy for the /products/ugo/ landing page, keyed by locale.
-# The layout reads site.data.ugo[page.lang]; anything outside those two blocks is
-# shared. Keep HTML to inline tags only (strong, span, br) — block structure lives
-# in _layouts/ugo.html.
-
 name: Ultimate GameDev Organizer
 purchase_url: https://www.notion.com/templates/ultimate-gamedev-organizer
+price_usd: 289
+
+author: Guillaume Escarieux
+tour_sizes:
+  design: { width: 1267, height: 724 }
+  goals: { width: 2016, height: 774 }
+  crm-pipeline: { width: 940, height: 720 }
 
 en:
-  cta_label: Get UGO
-  social_proof_label: UGO social proof
-  # Price is set in dollars because the Notion Marketplace charges in dollars.
-  # Keep this string, the Marketplace field and the launch emails identical.
-  purchase_note: $279 - one-time payment - lifetime updates
-
-  hero_lead: Still losing hours trying
-  hero_accent: to manage your<br>game project?
-  hero_subtitle_strong: UGO is the complete Notion operating system for solo developers and studios.
-  hero_subtitle_text: Scope, plan, sprint, track time, document, and ship from one command center.
-  hero_subtitle_em: Set it up in one hour.
-
-  # The rating comes from the Notion Marketplace listing and is currently based on
-  # two reviews. A "used by N devs" badge is only worth adding once N is a number
-  # that can be sourced — see the launch task.
-  social_proof:
-    - text: Built for ambitious solo devs and studios
-    - text: 5.0 rating on Notion Marketplace
-      rating: true
-
-  overview_title: Run your entire production
-  overview_title_accent: from one command center
-  overview_lead: <strong>Complex projects don't fail from lack of ambition.</strong> They fail when scope, tasks, documentation, and time live in different places.
-  overview_intro: "UGO connects your complete game production system inside Notion:"
-  overview_points:
-    - "<strong>Scope with confidence:</strong> connect goals, milestones, user stories, and tasks."
-    - "<strong>Run focused sprints:</strong> manage backlog, priorities, workload, and deadlines."
-    - "<strong>Keep the team aligned:</strong> centralize decisions, ownership, assets, and documentation."
-    - "<strong>Track real production cost:</strong> compare estimated and actual development time."
-    - "<strong>Ship with a roadmap:</strong> coordinate marketing, release tasks, and project archives."
-  dashboard_alt: Ultimate GameDev Organizer dashboard in Notion, showing the production, editorial and CRM workspaces side by side
-
-  features_title: Inside the UGO production system
-  features:
-    - icon: /img/ugo/feature-roadmap.png
-      width: 540
-      height: 540
-      title: From a blank page to a release date
-      text: The guided <strong>GDD</strong>, <strong>milestones</strong> and <strong>sprints</strong> are one connected system. Change the scope and the date moves, in front of you.
-    - icon: /img/ugo/feature-knowledge.png
-      width: 440
-      height: 410
-      title: Still one place, six months later
-      text: <strong>PARA</strong> plus a real <strong>archive system</strong>. Finished work steps aside without being deleted, and nothing you wrote down disappears.
-    - icon: /img/ugo/feature-business.png
-      width: 393
-      height: 331
-      title: The half nobody prepares you for
-      text: <strong>Publishers, partners and clients</strong>, and the results of everything you publish, tracked with the same rigor as your build.
-
-  modules_title: Eleven modules, connected
-  modules_intro: Start with three. Switch the rest on when the project asks for them.
-  modules:
-    - title: Game Design Document
-      text: A guided GDD you fill in, not a blank page.
-    - title: Projects & Milestones
-      text: Start from the release date and work backwards.
-    - title: Sprints & Backlog
-      text: Agile execution without the studio overhead.
-    - title: Tasks & Sub-tasks
-      text: Estimation, blocking, and an inbox that catches everything.
-    - title: PARA knowledge base
-      text: Areas, resources, archives. Nothing gets lost.
-    - title: Daily Log
-      text: The two minutes a day that keep momentum.
-    - title: Editorial Calendar
-      text: Devlogs, trailers and launch posts, planned in the same place.
-    - title: CRM & Sales Pipeline
-      text: Publishers, partners and clients, from first contact to signature.
-      badge: New
-    - title: Content Performance
-      text: What you published, and what it actually did.
-      badge: New
-    - title: Granular Permissions
-      text: Share one project, not your whole workspace.
-      badge: New
-    - title: Time Tracking & Estimation
-      text: Optional, for when you want to plan more accurately.
-
-  whatsnew_eyebrow: New in 1.13
-  whatsnew_title: Then a publisher answers your email.
-  whatsnew_lead: At some point the most important thing you own is no longer in the build. It is who said what, and what you promised to send back. UGO now holds that half of the job too.
-  whatsnew_points:
-    - "<strong>A real pipeline.</strong> Lead to Won, with estimated amount, decision deadline and source. Every call, message and proposal logged as an interaction."
-    - "<strong>A weekly report.</strong> Positive reply rate, booking rate, proposal rate. Computed, not guessed."
-    - "<strong>A next action that never gets lost.</strong> Every opportunity is driven by a dated task, in the same task system as your production."
-    - "<strong>Granular permissions.</strong> A contractor sees one project, and nothing else."
-    - "<strong>Content performance.</strong> Classify what you publish by format, theme and intent, then measure what it actually did."
-  whatsnew_note: Already own UGO? This is included. Lifetime updates, as promised on day one.
-  crm_alt: The UGO sales pipeline in Notion, with opportunities moving from Lead to Won
-
-  profile_title: Built in production,<br>for real game production
-  profile_alt: Guillaume, creator of the Ultimate GameDev Organizer
-  profile_name: Hey, I'm Guillaume,
-  profile_role: indie dev &amp; IT engineer
-  profile_paragraphs:
-    - "I built UGO because I was tired of finishing nothing. Not for lack of work: for lack of a system that survived past the exciting part."
-    - Then I used UGO to build and ship UGO. And I ran the launch of version 1.13 through the CRM that shipped with it, follow-ups included.
-    - Every hour spent looking for a decision you already made is one less hour building the actual game.
-    - This is the system I wish I had when I started. It is the one I run my studio on today.
-
-  included_title: What you get for $279
+  hero_lead: Plan your game.
+  hero_accent: Ship your demo.
+  subtitle: UGO is a Notion template for solo developers and studios. Keep sprint tasks, design decisions and publisher follow-ups together in one project.
+  cta_label: Get UGO on Notion
+  purchase_note: One-time purchase
+  reviews: Read reviews on Notion
+  rating_label: 5 out of 5 stars
+  zoom: Enlarge
+  dashboard_alt: UGO home with shortcuts to tasks, projects, milestones and the CRM
+  tour_link: Explore the template
+  tour_title: A publisher wants a demo by Friday.
+  tour_label: Inside UGO
+  tour:
+    - title: Decide what to show
+      text: Your game is about exploration. Pick one move that shows why it’s fun, like a double jump that opens up a hidden path.
+      image: design
+      caption: Game design document
+      alt: Our Dream Game exploration loop and how the player brings sparks back before the storm
+    - title: Plan the playable build
+      text: Work back from Friday. Build the jump, have someone test the hidden path, then package the demo for the publisher.
+      image: goals
+      caption: Milestones & sprints
+      alt: Four open tasks for the Build the vertical slice milestone, with priorities and deadlines
+    - title: Follow up with the publisher
+      text: Open the publisher’s opportunity in the CRM. Log what you sent, then schedule a task to ask for feedback.
+      image: crm-pipeline
+      caption: Sales pipeline
+      alt: Three sample opportunities in the UGO sales pipeline
+  modules_title: 11 modules to build and launch your game
+  modules_intro: Start with what you need. Add more at your own pace.
+  author_heading: Why I built UGO
+  author_role: Founder of Mineo Games and VR game developer
+  author_intro: As a software engineer, I could deliver projects on time. With my own games, there was always one more feature to add. My folders filled up with unfinished prototypes.
+  author_method: Now I decide what players will be able to try by the end of each sprint. I break the work into tasks and compare my estimates with the time each one actually takes.
+  author_result: No more scope creep. I’m back in control of my time and priorities.
+  author_launch: That’s why I built UGO. I even used it to plan its own launch.
+  included_title: What’s included
   included_points:
-    - "<strong>One-time payment.</strong> No subscription, ever."
-    - "<strong>One license per workspace.</strong> Same price whatever the size of your team."
-    - "<strong>Lifetime updates.</strong> Version 1.13 is included, and so is everything after it."
-    - "<strong>Private Discord.</strong> Ask questions, see how other studios set it up."
-    - "<strong>14-day money-back guarantee.</strong> No questions asked."
+    - The complete Notion template with all databases and page templates
+    - My own documentation on the workflows and tools I use
+    - A sample project and tutorials to guide your first sprint
+    - Lifetime updates to the template
+  plan_note: Some features require a paid Notion plan.
+  groups:
+    - title: Design
+      art: design
+      modules:
+        - title: Game design document
+          icon: document
+          text: Define who your game is for, then spell out how its mechanics work, down to the height of the second jump.
+          alt: Game overview with genre, player count and target audience for Our Dream Game
+          width: 750
+          height: 309
+        - title: PARA knowledge base
+          icon: library
+          text: Group animation references and playtest notes by topic so you can find them again for the next build.
+          alt: Video Games gallery with six categories including level design and sound design
+          width: 2016
+          height: 1152
+        - title: Daily log
+          icon: log
+          text: Keep today’s playtest feedback next to tomorrow’s tasks.
+          alt: Daily meeting icebreaker and team mood check-in
+          width: 1341
+          height: 1378
+    - title: Production
+      art: production
+      modules:
+        - title: Projects & milestones
+          icon: flag
+          text: Work back from the festival deadline to schedule a playable build and a final round of testing.
+          alt: Three milestones for building, testing and releasing a demo
+          width: 387
+          height: 153
+        - title: Sprints & backlog
+          icon: sprint
+          text: Move the jump fix into this sprint and leave the new level in the backlog.
+          alt: Six sprints linked to the pre-production milestone
+          width: 251
+          height: 235
+        - title: Tasks & subtasks
+          icon: tasks
+          text: Break the build into steps and flag the issues blocking your playtest.
+          alt: Task controls for adding subtasks and linking blocking tasks
+          width: 630
+          height: 222
+        - title: Time tracking & estimates
+          icon: time
+          text: Compare the hours you budgeted for the controls with the time you actually spent.
+          alt: Project estimate of 3 days and 3 hours compared with 1 day, 3 hours and 16 minutes logged
+          width: 409
+          height: 182
+        - title: Granular permissions
+          icon: lock
+          text: With Notion Business or Enterprise, use UGO’s Members field to give teammates access to specific pages without duplicating the database.
+          alt: Example page access rules with Can edit enabled for Members and Created By
+          width: 497
+          height: 205
+    - title: Marketing
+      art: launch
+      modules:
+        - title: Editorial calendar
+          icon: calendar
+          text: Schedule the teaser, devlog and launch post around your demo release.
+          alt: A scheduled post and a published post on the editorial board
+          width: 593
+          height: 330
+        - title: CRM & sales pipeline
+          icon: people
+          text: See which publishers have received the build and schedule a follow-up for each one.
+          alt: Two sample opportunities, each with a next action and a follow-up date
+          width: 615
+          height: 423
+        - title: Content performance
+          icon: stats
+          text: Track views and interactions over the last 30 days to plan your next post. The figures shown are sample data.
+          alt: Sample data showing 9,200 views and 746 interactions over 30 days
+          width: 905
+          height: 278
 
-  callouts:
-    - text: Scope, milestones, and tasks finally agree.
-      avatar: /img/ugo/avatar-1.png
-      position: left-top
-    - text: From first concept to release day.
-      avatar: /img/ugo/avatar-2.png
-      position: left-bottom
-    - text: One source of truth for the whole studio.
-      avatar: /img/ugo/avatar-3.png
-      position: right-top
-    - text: Estimated vs. actual time, without guesswork.
-      avatar: /img/ugo/avatar-4.png
-      position: right-bottom
-
-  faq_title: FAQs
-  faq_intro: Everything you need to know before running your production with UGO.
+  faq_title: Before you choose UGO
   faq:
-    - question: What is UGO?
-      answer: UGO is a complete Notion operating system for game production. It connects scope, milestones, sprints, tasks, time tracking, assets, documentation, marketing, sales and release planning in one workspace.
-    - question: What's the difference between UGO and TGO?
-      answer: TGO is a focused organizer for smaller projects and quick starts. UGO is the full production system for ambitious solo projects and studios that need deeper planning, collaboration, time tracking, and release workflows.
-    - question: $279 for a Notion template. Why?
-      answer: Because it replaces the two weeks you would spend building it and the six months you would spend discovering what it was missing. One payment, no subscription, lifetime updates, and a 14-day refund if it is not for you.
-    - question: Is UGO too much for a solo developer?
-      answer: No. UGO was originally built by a solo developer. Start with the views you need, hide the rest, and let the system grow with your project.
-    - question: Can my team collaborate in UGO?
-      answer: Yes. Invite collaborators to share the same production source of truth, assign ownership, follow sprint progress, and keep documentation linked to the work. Since version 1.13 you can also share a single project, milestone, area or resource instead of the whole workspace.
+    - question: When should I choose TGO instead?
+      answer: For a jam or a small prototype, <a href="https://www.notion.com/templates/tiny-gamedev-organizer">Tiny GameDev Organizer</a> may be enough. Choose UGO if you also need to track milestones, time spent and publisher conversations.
+    - question: Where do I start as a solo developer?
+      answer: Explore the sample project, create your own project and add your first task. You can try sprints and the sales pipeline later.
+    - question: Can we use UGO as a team?
+      answer: Yes. You can share a project, assign tasks and see who’s working on what.
+    - question: Can I customize UGO to fit my needs?
+      answer: Yes. That’s one of Notion’s strengths. You can customize everything in UGO, from your dashboard layout to the fields you use to track bugs.
     - question: Does UGO work with Notion's free plan?
       answer: The core system works with Notion's free plan. Some native Notion automations and advanced workspace capabilities may require a paid Notion plan.
+    - question: How do I request a refund?
+      answer: You can request a refund within 14 days of purchase through Notion Marketplace. If the refund is processed, Notion removes the template copies, including any edits or content you added to them. Start with the sample data while evaluating UGO. <a href="https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund">Read Notion’s refund policy</a>.
 
 fr:
-  cta_label: Obtenir UGO
-  social_proof_label: Preuves sociales UGO
-  purchase_note: 279 $ - paiement unique - mises à jour à vie
-
-  hero_lead: Vous perdez encore des heures à
-  hero_accent: gérer votre<br>projet de jeu ?
-  hero_subtitle_strong: UGO est le système d'exploitation Notion complet des développeurs solo et des studios.
-  hero_subtitle_text: Cadrez, planifiez, sprintez, suivez votre temps, documentez et sortez votre jeu depuis un seul poste de commande.
-  hero_subtitle_em: Opérationnel en une heure.
-
-  social_proof:
-    - text: Conçu pour les devs solo ambitieux et les studios
-    - text: 5,0 sur le Notion Marketplace
-      rating: true
-
-  overview_title: Pilotez toute votre production
-  overview_title_accent: depuis un seul poste de commande
-  overview_lead: <strong>Les projets complexes n'échouent pas par manque d'ambition.</strong> Ils échouent quand le périmètre, les tâches, la documentation et le temps vivent à des endroits différents.
-  overview_intro: "UGO relie tout votre système de production dans Notion :"
-  overview_points:
-    - "<strong>Cadrez sereinement :</strong> objectifs, jalons, user stories et tâches, tous reliés."
-    - "<strong>Menez des sprints nets :</strong> backlog, priorités, charge de travail et échéances."
-    - "<strong>Gardez l'équipe alignée :</strong> décisions, responsabilités, assets et documentation au même endroit."
-    - "<strong>Mesurez le vrai coût de production :</strong> comparez le temps estimé et le temps réel."
-    - "<strong>Sortez avec une roadmap :</strong> marketing, tâches de sortie et archives de projet coordonnés."
-  dashboard_alt: Dashboard Ultimate GameDev Organizer dans Notion, montrant les espaces production, éditorial et CRM côte à côte
-
-  features_title: Dans le système de production UGO
-  features:
-    - icon: /img/ugo/feature-roadmap.png
-      width: 540
-      height: 540
-      title: De la page blanche à une date de sortie
-      text: Le <strong>GDD guidé</strong>, les <strong>jalons</strong> et les <strong>sprints</strong> forment un seul système. Le périmètre bouge, la date bouge, sous vos yeux.
-    - icon: /img/ugo/feature-knowledge.png
-      width: 440
-      height: 410
-      title: Toujours un seul endroit, six mois plus tard
-      text: <strong>PARA</strong> et un vrai <strong>système d'archives</strong>. Ce qui est terminé s'efface sans être supprimé, et rien de ce que vous avez écrit ne disparaît.
-    - icon: /img/ugo/feature-business.png
-      width: 393
-      height: 331
-      title: La moitié à laquelle personne ne vous prépare
-      text: <strong>Éditeurs, partenaires et clients</strong>, et les résultats de tout ce que vous publiez, suivis avec la même rigueur que votre build.
-
-  modules_title: Onze modules, reliés entre eux
-  modules_intro: Commencez par trois. Activez les autres quand le projet le réclame.
-  modules:
-    - title: Game Design Document
-      text: Un GDD guidé à remplir, pas une page blanche.
-    - title: Projets & jalons
-      text: Partez de la date de sortie et remontez le fil.
-    - title: Sprints & backlog
-      text: De l'agile sans la lourdeur d'un studio.
-    - title: Tâches & sous-tâches
-      text: Estimation, blocages, et une inbox qui rattrape tout.
-    - title: Base de connaissances PARA
-      text: Domaines, ressources, archives. Rien ne se perd.
-    - title: Journal quotidien
-      text: Les deux minutes par jour qui entretiennent l'élan.
-    - title: Calendrier éditorial
-      text: Devlogs, trailers et posts de sortie, planifiés au même endroit.
-    - title: CRM & pipeline de vente
-      text: Éditeurs, partenaires et clients, du premier contact à la signature.
-      badge: Nouveau
-    - title: Performance des contenus
-      text: Ce que vous avez publié, et ce que ça a réellement produit.
-      badge: Nouveau
-    - title: Permissions granulaires
-      text: Partagez un projet, pas tout votre espace de travail.
-      badge: Nouveau
-    - title: Suivi du temps & estimation
-      text: Optionnel, pour le jour où vous voudrez planifier plus juste.
-
-  whatsnew_eyebrow: Nouveau en 1.13
-  whatsnew_title: Puis un éditeur répond à votre mail.
-  whatsnew_lead: À un moment, l'information la plus importante que vous possédez n'est plus dans le build. C'est qui a dit quoi, et ce que vous avez promis de renvoyer. UGO gère maintenant cette moitié du travail aussi.
-  whatsnew_points:
-    - "<strong>Un vrai pipeline.</strong> De Lead à Won, avec montant estimé, date de décision et source. Chaque appel, message et proposition enregistré."
-    - "<strong>Un rapport hebdomadaire.</strong> Taux de réponse positive, de rendez-vous, de proposition. Calculés, pas devinés."
-    - "<strong>Une prochaine action qui ne se perd jamais.</strong> Chaque opportunité est portée par une tâche datée, dans le même système que votre production."
-    - "<strong>Permissions granulaires.</strong> Un prestataire voit un projet, et rien d'autre."
-    - "<strong>Performance des contenus.</strong> Classez par format, thème et intention, puis mesurez ce que ça a produit."
-  whatsnew_note: Vous avez déjà UGO ? C'est inclus. Mises à jour à vie, comme promis dès le premier jour.
-  crm_alt: Le pipeline de vente UGO dans Notion, avec les opportunités de Lead à Won
-
-  profile_title: Construit en production,<br>pour de la vraie production
-  profile_alt: Guillaume, créateur de l'Ultimate GameDev Organizer
-  profile_name: Bonjour, moi c'est Guillaume,
-  profile_role: dev indé &amp; ingénieur informatique
-  profile_paragraphs:
-    - "J'ai construit UGO parce que j'en avais assez de ne rien terminer. Pas faute de travail : faute d'un système qui survive à la partie excitante."
-    - Puis j'ai utilisé UGO pour construire et sortir UGO. Et j'ai mené le lancement de la 1.13 avec le CRM livré dedans, relances comprises.
-    - Chaque heure passée à rechercher une décision déjà prise est une heure de moins à construire le jeu.
-    - "C'est le système que j'aurais aimé avoir à mes débuts. C'est celui sur lequel tourne mon studio aujourd'hui."
-
-  included_title: Ce que vous obtenez pour 279 $
+  hero_lead: Planifiez votre jeu.
+  hero_accent: Livrez votre démo.
+  subtitle: UGO est un modèle Notion pour les devs solo et les studios. Retrouvez les tâches du sprint, les décisions de design et les relances des éditeurs dans le même projet.
+  cta_label: Obtenir UGO sur Notion
+  purchase_note: Achat unique
+  reviews: Lire les avis sur Notion
+  rating_label: 5 étoiles sur 5
+  zoom: Agrandir
+  dashboard_alt: Accueil UGO avec les raccourcis vers les tâches, les projets, les jalons et le CRM
+  tour_link: Explorer le modèle
+  tour_title: Un éditeur vous demande une démo pour vendredi.
+  tour_label: Dans UGO
+  tour:
+    - title: Choisissez la mécanique à tester
+      text: Votre jeu repose sur l’exploration. Choisissez une mécanique qui donne envie de fouiller le décor, comme un double saut pour atteindre un passage secret.
+      image: design
+      caption: Document de game design
+      alt: Boucle d’exploration de Our Dream Game et retour des étincelles à l’abri avant la tempête
+    - title: Préparez une version jouable
+      text: Fixez trois jalons d’ici vendredi. Programmez le saut, faites tester le passage secret, puis préparez la démo pour l’éditeur.
+      image: goals
+      caption: Jalons et sprints
+      alt: Les quatre tâches ouvertes du jalon Build the vertical slice avec leurs priorités et échéances
+    - title: Relancez l’éditeur
+      text: Dans le CRM, ouvrez la fiche de l’opportunité. Notez la version envoyée et créez une tâche datée pour demander un retour.
+      image: crm-pipeline
+      caption: Suivi commercial
+      alt: Trois opportunités fictives dans le tableau de suivi commercial
+  modules_title: 11 modules pour créer et lancer votre jeu
+  modules_intro: Commencez par les modules qui vous sont utiles. Ajoutez les autres à votre rythme.
+  author_heading: Pourquoi j’ai créé UGO
+  author_role: Fondateur de Mineo Games et développeur de jeux en réalité virtuelle
+  author_intro: Quand j’étais ingénieur, je parvenais à livrer mes logiciels dans les délais. Mais sur mes propres jeux, j’avais toujours une mécanique de plus à ajouter. Les prototypes s’accumulaient dans mes dossiers.
+  author_method: Aujourd’hui, je choisis ce que les joueurs pourront tester à la fin du sprint. Je découpe le travail en tâches et je compare mes estimations au temps réellement passé.
+  author_result: Finie la dérive ! J’ai repris le contrôle de mon temps et de mes priorités.
+  author_launch: C’est comme ça qu’est né UGO. Je m’en suis même servi pour préparer son lancement.
+  included_title: Ce qui est inclus
   included_points:
-    - "<strong>Paiement unique.</strong> Aucun abonnement, jamais."
-    - "<strong>Une licence par espace de travail.</strong> Même prix quelle que soit la taille de l'équipe."
-    - "<strong>Mises à jour à vie.</strong> La 1.13 est incluse, et tout ce qui viendra après."
-    - "<strong>Discord privé.</strong> Posez vos questions, voyez comment d'autres studios s'organisent."
-    - "<strong>Garantie 14 jours, satisfait ou remboursé.</strong> Sans justification à fournir."
+    - Le modèle Notion complet avec toutes ses bases de données et tous ses modèles de pages
+    - Ma documentation sur les méthodes de travail et les outils que j’utilise
+    - Un projet d’exemple et des tutoriels pour préparer votre premier sprint
+    - Les mises à jour du modèle à vie
+  plan_note: Certaines fonctions nécessitent un forfait Notion payant.
+  groups:
+    - title: Concevoir
+      art: design
+      modules:
+        - title: Game design document
+          icon: document
+          text: Définissez le public de votre jeu et détaillez ses mécaniques, jusqu’à la hauteur du deuxième saut.
+          alt: Genre, nombre de joueurs et public visé pour le projet Our Dream Game
+          width: 750
+          height: 309
+        - title: Base de connaissances PARA
+          icon: library
+          text: Regroupez vos références d’animation et vos notes de test par thème pour les retrouver au prochain sprint.
+          alt: Galerie de six ressources de jeu vidéo, dont le level design et le sound design
+          width: 2016
+          height: 1152
+        - title: Journal quotidien
+          icon: log
+          text: Gardez les retours du test d’aujourd’hui à côté des tâches de demain.
+          alt: Question brise-glace et météo de l’équipe dans le Daily
+          width: 1341
+          height: 1378
+    - title: Produire
+      art: production
+      modules:
+        - title: Projets et jalons
+          icon: flag
+          text: Partez de la date du festival pour fixer la livraison de la démo et la dernière session de test.
+          alt: Trois jalons pour préparer, tester et publier une démo
+          width: 387
+          height: 153
+        - title: Sprints et backlog
+          icon: sprint
+          text: Placez le correctif du saut dans le sprint en cours et gardez le nouveau niveau pour plus tard.
+          alt: Six sprints associés au jalon de préproduction
+          width: 251
+          height: 235
+        - title: Tâches et sous-tâches
+          icon: tasks
+          text: Découpez la préparation du build en étapes et signalez les bugs qui bloquent les tests.
+          alt: Commandes pour ajouter des sous-tâches et indiquer les tâches bloquantes
+          width: 630
+          height: 222
+        - title: Suivi du temps et estimations
+          icon: time
+          text: Comparez les heures prévues pour les contrôles du personnage au temps réellement passé.
+          alt: Estimation de 3 jours et 3 heures pour le projet, dont 1 jour, 3 heures et 16 minutes déjà enregistrés
+          width: 409
+          height: 182
+        - title: Permissions granulaires
+          icon: lock
+          text: Avec Notion Business ou Enterprise, le champ « Members » d’UGO permet de partager certaines fiches avec votre équipe sans dupliquer la base de données.
+          alt: Exemple de règles d’accès par fiche avec le droit de modification pour Members et Created By
+          width: 497
+          height: 205
+    - title: Promouvoir
+      art: launch
+      modules:
+        - title: Calendrier éditorial
+          icon: calendar
+          text: Planifiez le teaser, le journal de développement et l’annonce de sortie autour de la démo.
+          alt: Une publication programmée et une publication en ligne dans le calendrier éditorial
+          width: 593
+          height: 330
+        - title: CRM et suivi commercial
+          icon: people
+          text: Retrouvez les éditeurs qui ont reçu le build et programmez une relance pour chacun.
+          alt: Deux opportunités fictives avec une prochaine action et une date de relance
+          width: 615
+          height: 423
+        - title: Performance des contenus
+          icon: stats
+          text: Suivez les vues et les interactions des 30 derniers jours pour préparer votre prochaine publication. Les chiffres ci-dessous sont fictifs.
+          alt: Données fictives sur 30 jours avec 9 200 vues et 746 interactions
+          width: 905
+          height: 278
 
-  callouts:
-    - text: Le périmètre, les jalons et les tâches sont enfin d'accord.
-      avatar: /img/ugo/avatar-1.png
-      position: left-top
-    - text: Du premier concept au jour de la sortie.
-      avatar: /img/ugo/avatar-2.png
-      position: left-bottom
-    - text: Une seule source de vérité pour tout le studio.
-      avatar: /img/ugo/avatar-3.png
-      position: right-top
-    - text: Temps estimé contre temps réel, sans deviner.
-      avatar: /img/ugo/avatar-4.png
-      position: right-bottom
-
-  faq_title: FAQ
-  faq_intro: Tout ce qu'il faut savoir avant de piloter votre production avec UGO.
+  faq_title: Avant de choisir UGO
   faq:
-    - question: Qu'est-ce qu'UGO ?
-      answer: UGO est un système d'exploitation Notion complet pour la production de jeux. Il relie le périmètre, les jalons, les sprints, les tâches, le suivi du temps, les assets, la documentation, le marketing, les ventes et la planification de sortie dans un seul espace de travail.
-    - question: Quelle différence avec TGO ?
-      answer: TGO est un organiseur ciblé pour les petits projets et les démarrages rapides. UGO est le système de production complet pour les projets solo ambitieux et les studios qui ont besoin de planification approfondie, de collaboration, de suivi du temps et de workflows de sortie.
-    - question: 279 $ pour un template Notion, pourquoi ?
-      answer: Parce qu'il remplace les deux semaines que vous passeriez à le construire et les six mois que vous passeriez à découvrir ce qui lui manquait. Paiement unique, sans abonnement, mises à jour à vie, et remboursement sous 14 jours si ce n'est pas pour vous.
-    - question: UGO est-il trop lourd pour un développeur solo ?
-      answer: Non. UGO a été conçu au départ par un développeur solo. Commencez par les vues dont vous avez besoin, masquez le reste, et laissez le système grandir avec votre projet.
-    - question: Mon équipe peut-elle collaborer dans UGO ?
-      answer: Oui. Invitez vos collaborateurs à partager la même source de vérité, attribuez les responsabilités, suivez l'avancement des sprints et gardez la documentation reliée au travail. Depuis la 1.13, vous pouvez aussi partager un seul projet, jalon, domaine ou ressource plutôt que tout l'espace.
-    - question: UGO fonctionne-t-il avec le plan gratuit de Notion ?
+    - question: Quand choisir TGO plutôt qu’UGO ?
+      answer: Pour une game jam ou un petit prototype, <a href="https://www.notion.com/templates/tiny-gamedev-organizer">Tiny GameDev Organizer</a> suffit souvent. Choisissez UGO si vous souhaitez aussi suivre plusieurs jalons, le temps passé et les échanges avec les éditeurs.
+    - question: Par où commencer si je travaille en solo ?
+      answer: Ouvrez le projet d’exemple, créez votre propre projet et ajoutez une première tâche. Vous pourrez explorer les sprints et le suivi commercial plus tard.
+    - question: Peut-on utiliser UGO en équipe ?
+      answer: Oui. Vous pouvez partager un projet, répartir les tâches et voir qui fait quoi.
+    - question: Puis-je adapter UGO à mes besoins ?
+      answer: Oui, c’est l’une des forces de Notion. Tout est personnalisable dans UGO, de la disposition de votre tableau de bord aux champs de vos fiches de bug.
+    - question: UGO fonctionne-t-il avec le plan gratuit de Notion ?
       answer: Le cœur du système fonctionne avec le plan gratuit de Notion. Certaines automatisations natives et fonctions avancées peuvent nécessiter un plan Notion payant.
+    - question: Comment demander un remboursement ?
+      answer: Vous pouvez demander un remboursement dans les 14 jours suivant l’achat sur Notion Marketplace. Si le remboursement est effectué, Notion supprime les copies du modèle ainsi que vos ajouts et modifications dans ces copies. Pour évaluer UGO, commencez avec les données d’exemple. <a href="https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund">Lire les conditions de Notion</a>.

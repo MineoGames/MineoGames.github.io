@@ -1,904 +1,431 @@
-/* UGO landing page.
-
-   Everything visual — canvas, surfaces, brand red, action blue, the display
-   face, the type scale, the square controls — already lives in
-   design-system.css. This file carries page layout only: the two split grids,
-   the feature and module grids, the portrait block, the character callouts and
-   the FAQ panel.
-
-   Rule of thumb for edits: no literal colour, spacing or font size below. If a
-   value is missing from the tokens, add the token — do not hard-code it here.
-   The two exceptions are declared as page-scoped tokens in body.ugo. */
-
+/* UGO uses the studio palette, controls and typefaces from design-system.css. */
 body.ugo {
-  /* The eyebrow is gold in the design file and the system has no gold token.
-     Scoped here rather than added to design-system.css, because nothing else on
-     the site uses it yet. */
-  --ugo-color-eyebrow: #f0c470;
-  /* Larger cut than the system default, to match the design file's frames. */
-  --mg-frame-cut: 4.6rem;
-  /* Corner brackets overhang the frame by this much. A section whose frame
-     touches the <main> edge must reserve it as padding, or main{overflow:hidden}
-     clips the bracket. */
-  --ugo-frame-overhang: 0.3rem;
-  --ugo-faq-width: 138rem;
-
+  --ugo-gold: #f0c470;
+  --ugo-gap: clamp(var(--mg-space-7), 6vw, var(--mg-space-8));
   position: relative;
   isolation: isolate;
-  min-height: 100%;
+  height: auto;
   margin: 0;
-  background-color: var(--mg-color-canvas);
-  color: var(--mg-color-text);
-  font-family: var(--mg-font-body);
-  overflow-x: hidden;
+  background: var(--mg-color-canvas);
+  font: var(--mg-text-md)/var(--mg-leading-body) var(--mg-font-body);
 }
 
-.ugo main {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-}
-
-/* The navbar is the shared component. Restated so it stays opaque from the top
-   of the page, like on the other product page. */
 .ugo .navbar {
   border-bottom: 1px solid var(--mg-color-border);
   background: var(--mg-surface-overlay);
 }
 
-/* ---------------------------------------------------------------- hero ---- */
+.ugo :is(header,main) :is(p,h1,h2) { margin: 0; }
+.ugo :is(header,main) p { font-size: inherit; line-height: var(--mg-leading-body); }
+.ugo main section, .ugo-step { scroll-margin-top: 9rem; }
+.ugo :is(header,main) :focus-visible { outline: 3px solid var(--mg-color-focus); outline-offset: 4px; }
+.ugo :is(header,main) .ugo-label {
+  font-size: var(--mg-text-sm);
+  color: var(--ugo-gold);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--mg-space-4);
+}
+
+.ugo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  column-gap: var(--ugo-gap);
+  align-items: center;
+}
 
 .ugo-hero {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  padding: 18rem 0 var(--mg-section-gap);
-  place-items: start center;
-  text-align: center;
+  padding: clamp(12rem, 10vw, 16rem) 0 var(--ugo-gap);
+  background: radial-gradient(ellipse at 79% 46%, rgb(47 110 229 / 20%), transparent 48%);
 }
 
-.ugo-hero__content {
-  max-width: 98rem;
-}
-
-.ugo .ds-eyebrow {
-  margin-bottom: var(--mg-space-5);
-  color: var(--ugo-color-eyebrow);
-  font-size: var(--mg-text-2xl);
-  font-weight: 700;
+.ugo-hero h1 {
+  font: 700 clamp(5rem, 6.35vw, 9.6rem)/0.99 var(--mg-font-display);
   letter-spacing: 0;
-  text-transform: none;
+  text-wrap: balance;
 }
 
-.ugo-proof {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--mg-space-4);
-  margin: 0 0 var(--mg-space-8);
-}
+.ugo-hero em { display: block; color: var(--mg-color-brand); }
 
-.ugo .ds-badge {
-  min-height: 4.8rem;
-  padding-inline: var(--mg-space-5);
-  font-size: var(--mg-text-md);
-  font-weight: 500;
-}
-
-.ugo-proof__stars {
-  margin-right: var(--mg-space-2);
-  color: var(--ugo-color-eyebrow);
-}
-
-.ugo-hero__title {
-  margin: 0;
-  color: var(--mg-color-text);
-  font-family: var(--mg-font-display);
-  font-size: var(--mg-text-display);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 0.88;
-  text-transform: uppercase;
-}
-
-.ugo-hero__lead {
-  display: block;
-  margin-bottom: 0.1em;
-  font-size: 0.57em;
-  line-height: 1;
-}
-
-.ugo-hero__accent {
-  display: block;
-  color: var(--mg-color-brand);
-  font-size: 1.31em;
-  font-style: italic;
-  font-synthesis: none;
-  line-height: 0.92;
-}
-
-.ugo-hero__subtitle {
-  max-width: var(--mg-measure);
-  margin: var(--mg-space-7) auto 0;
+.ugo-hero .ugo-intro {
+  max-width: 46ch;
+  margin-block: var(--mg-space-5) var(--mg-space-6);
   color: var(--mg-color-text-muted);
   font-size: var(--mg-text-lg);
-  line-height: var(--mg-leading-body);
 }
 
-.ugo-hero__subtitle strong,
-.ugo-hero__subtitle span,
-.ugo-hero__subtitle em {
-  display: block;
+.ugo-actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--mg-space-4) var(--mg-space-5);
 }
 
-.ugo-hero__subtitle strong {
-  color: var(--mg-color-text);
-}
-
-.ugo-hero__subtitle em {
-  margin-top: var(--mg-space-3);
-  color: var(--mg-color-text);
-  font-style: normal;
-  font-weight: 700;
-}
-
-/* ----------------------------------------------------------------- cta ---- */
-
-.ugo-cta {
-  margin-top: var(--mg-space-8);
-  text-align: center;
-}
-
-/* Only the generous footprint is page-specific; shape and colour come from the
-   base component. */
-.ugo .ds-button {
-  min-width: 39rem;
-  min-height: 7.2rem;
-  padding-inline: var(--mg-space-6);
-}
-
-.ugo-cta__hint {
-  margin: var(--mg-space-4) 0 0;
-  color: var(--mg-color-text-muted);
-  font-size: var(--mg-text-sm);
-}
-
-.ugo-cta__hint::before {
-  margin-right: var(--mg-space-3);
-  content: "\21B3";
-}
-
-/* -------------------------------------------------------------- splits ---- */
-
-/* First section in <main>: its frame touches the edge, so it reserves the
-   bracket overhang. */
-.ugo .ugo-section--overview {
-  padding-block: var(--ugo-frame-overhang) calc(var(--mg-section-gap) * 0.8);
-}
-
-.ugo .ugo-section--whatsnew {
-  padding-block: calc(var(--mg-section-gap) * 0.4);
-}
-
-.ugo-split {
-  display: grid;
-  align-items: start;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 47rem);
-  gap: var(--mg-space-8);
-  padding: var(--mg-space-8);
-}
-
-/* The 1.13 block mirrors the overview so the two never read as the same slide. */
-.ugo-split--reverse {
-  grid-template-columns: minmax(0, 47rem) minmax(0, 1fr);
-}
-
-.ugo-split--reverse .ugo-copy-card {
-  order: 2;
-}
-
-.ugo-split--reverse .ugo-media {
-  order: 1;
-  justify-self: start;
-}
-
-.ugo-copy-card h2 {
-  margin: 0;
-  color: var(--mg-color-text);
-  font-size: var(--mg-text-4xl);
-  font-weight: 750;
-  line-height: 1.12;
-}
-
-.ugo-copy-card__accent {
-  display: block;
-  color: var(--mg-color-action-text);
-}
-
-.ugo-copy-card__eyebrow.ds-eyebrow {
-  margin-bottom: var(--mg-space-3);
-  font-size: var(--mg-text-sm);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ugo-copy-card > p {
-  margin: var(--mg-space-5) 0 0;
-  color: var(--mg-color-text-muted);
+.ugo-cta .ds-button {
+  gap: var(--mg-space-4);
+  min-height: 5.6rem;
   font-size: var(--mg-text-md);
-  line-height: 1.55;
+  padding-inline: var(--mg-space-5);
 }
 
-.ugo-copy-card > p strong {
-  color: var(--mg-color-text);
-}
-
-.ugo-copy-card > .ugo-copy-card__intro {
-  margin-top: var(--mg-space-7);
-}
-
-.ugo-copy-card__note {
-  margin-top: var(--mg-space-6);
-  padding-top: var(--mg-space-5);
-  border-top: 1px solid var(--mg-color-border);
-  color: var(--mg-color-action-text);
+.ugo :is(header,main) .ugo-cta p {
+  margin-top: var(--mg-space-3);
   font-weight: 700;
 }
 
-.ugo-list {
-  margin: var(--mg-space-6) 0 0;
+.ugo-tour-link, .ugo-proof, .ugo-offer a:not(.ds-button), .ugo-faq a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.ugo-tour-link { color: var(--mg-color-text); font-weight: 700; }
+.ugo-proof {
+  display: inline-block;
+  margin-top: var(--mg-space-4);
+  color: var(--mg-color-text-muted);
+  font-size: var(--mg-text-sm);
+}
+.ugo-proof span { color: var(--ugo-gold); }
+.ugo-rating {
+  display: inline-block;
+  margin-right: var(--mg-space-1);
+  font: 800 1.1em/1 var(--mg-font-body);
+  white-space: nowrap;
 }
 
-.ugo-media {
-  width: min(100%, 47rem);
-  margin: 0;
-  justify-self: end;
+/* Match the projecting red corners on TGO. Only the background is clipped. */
+.ugo-frame {
+  --mg-frame-cut: clamp(2.4rem, 4vw, 4.6rem);
+  --corner-size: clamp(3.2rem, 4vw, 5rem);
+  --corner-offset: calc(-0.24 * var(--corner-size));
+  position: relative;
+  isolation: isolate;
 }
+.ugo-frame__surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(12, 17, 24, 0.86);
+  border-color: #171b24;
+}
+.ugo-frame__surface::before, .ugo-frame__surface::after { content: none; }
+.ugo-frame::before, .ugo-frame::after {
+  content: "";
+  position: absolute;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  z-index: 1;
+  background: url("img/tgo/Corner.png") center / contain no-repeat;
+  pointer-events: none;
+}
+.ugo-frame::before { top: var(--corner-offset); left: var(--corner-offset); transform: rotate(180deg); }
+.ugo-frame::after { bottom: var(--corner-offset); right: var(--corner-offset); }
 
-.ugo-media img {
+.ugo-screen {
+  --mg-frame-cut: 2.4rem;
+  display: block;
+  padding: var(--mg-space-2);
+  box-shadow: var(--mg-shadow-card);
+  cursor: zoom-in;
+}
+.ugo-screen:hover .ugo-frame__surface { border-color: var(--mg-color-action-text); }
+.ugo-screen img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--mg-color-border);
-  box-shadow: var(--mg-shadow-card);
+  clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
 }
+.ugo-screen__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mg-space-2);
+  padding: var(--mg-space-3) var(--mg-space-4) var(--mg-space-1);
+  color: var(--mg-color-text-muted);
+  font-size: var(--mg-text-sm);
+  font-weight: 700;
+}
+.ugo-screen__caption span:last-child { white-space: nowrap; color: var(--mg-color-text); }
+.ugo-screen:hover .ugo-screen__caption span:last-child { text-decoration: underline; }
 
-/* ------------------------------------------------------------ sections ---- */
 
-.ugo-section__title {
-  margin: 0;
-  color: var(--mg-color-text);
-  font-size: var(--mg-text-4xl);
-  font-weight: 750;
+.ugo-hero .ugo-screen {
+  --cut: clamp(2rem, 3vw, 3.6rem);
+  --edge: var(--mg-color-border);
+  --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  clip-path: var(--shape);
+  background: linear-gradient(132deg, var(--edge) 4%, var(--mg-color-surface) 38%, var(--mg-color-surface) 62%, var(--edge) 96%);
+}
+.ugo-hero .ugo-screen:is(:hover, :focus-visible) { --edge: var(--mg-color-action-text); }
+.ugo-hero .ugo-screen::before, .ugo-hero .ugo-screen::after { content: none; }
+.ugo-hero .ugo-frame__surface {
+  clip-path: var(--shape);
+  background: transparent;
+  border: 1px solid var(--edge);
+}
+.ugo-hero .ugo-screen img {
+  --cut: clamp(1.5rem, calc(3vw - .5rem), 3.1rem);
+  --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  clip-path: var(--shape);
+}
+.ugo-hero .ugo-screen__caption {
+  position: absolute;
+  top: var(--mg-space-3);
+  right: max(14%, 4.8rem);
+  padding: var(--mg-space-1) var(--mg-space-2);
+  background: var(--mg-color-surface);
+}
+.ugo-hero .ugo-screen__caption span:first-child { display: none; }
+
+.ugo main h2 {
+  font-size: clamp(3.6rem, 4vw, 6rem);
+  line-height: 1.04;
   letter-spacing: 0;
-  line-height: 1.08;
-  text-align: center;
+  text-wrap: balance;
+  margin-bottom: var(--mg-space-6);
 }
 
-.ugo-section__intro {
-  max-width: 52rem;
-  margin: var(--mg-space-4) auto 0;
-  font-size: var(--mg-text-md);
-  line-height: 1.65;
-  text-align: center;
+.ugo-tour {
+  padding-block: var(--ugo-gap);
+  border-top: 1px solid var(--mg-color-border);
+}
+.ugo summary {
+  display: flex;
+  align-items: center;
+  gap: var(--mg-space-4);
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: var(--mg-space-5);
+}
+.ugo summary::-webkit-details-marker { display: none; }
+.ugo summary:hover { color: var(--mg-color-link-hover); }
+.ugo-step { border-top: 1px solid var(--mg-color-border); }
+.ugo-step summary { font-size: var(--mg-text-xl); }
+.ugo-step summary::after { content: "+"; margin-left: auto; }
+.ugo-step[open] summary::after { content: "−"; }
+.ugo-step summary span { color: var(--mg-color-text-muted); font-variant-numeric: tabular-nums; }
+.ugo-step[open] summary span { color: var(--mg-color-brand); }
+.ugo main .ugo-step p {
+  max-width: 48ch;
+  color: var(--mg-color-text-muted);
+  margin-bottom: var(--mg-space-5);
+}
+.ugo-step .ugo-screen { margin-bottom: var(--mg-space-5); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .ugo-step { transition: border-color var(--mg-transition-fast); }
+  .ugo-step summary span { transition: color var(--mg-transition-fast); }
 }
 
-/* ------------------------------------------------------------ features ---- */
+.ugo-faq [aria-expanded="true"] .ds-accordion__icon { transform: rotate(45deg); }
 
-.ugo .ugo-section--features {
-  padding-block: calc(var(--mg-section-gap) * 0.9);
+.ugo-modules {
+  padding-bottom: var(--ugo-gap);
 }
-
-.ugo-features {
+.ugo main .ugo-modules h2 { margin-bottom: var(--mg-space-3); }
+.ugo main .ugo-modules-intro {
+  color: var(--mg-color-text-muted);
+  margin-bottom: var(--mg-space-6);
+  text-wrap: pretty;
+}
+.ugo-groups {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--mg-space-5);
-  margin-top: var(--mg-space-8);
+  align-items: start;
 }
+.ugo-group--design { --accent: #60baff; }
+.ugo-group--production { --accent: #ff607b; }
+.ugo-group--launch { --accent: var(--ugo-gold); }
 
-.ugo-feature {
-  position: relative;
-  min-height: 33rem;
-  text-align: left;
-}
-
-.ugo-feature__surface {
-  height: 100%;
-  padding: 8.5rem var(--mg-space-5) var(--mg-space-6);
-}
-
-/* Sized by height rather than a square box, so icons of different ratios read
-   as the same size. */
-.ugo-feature__icon {
-  position: absolute;
-  z-index: 2;
-  top: -6.5rem;
-  left: 50%;
-  display: block;
-  width: auto;
-  height: 13rem;
-  transform: translateX(-50%);
-}
-
-.ugo-feature h3 {
-  min-height: 5.4rem;
-  margin: 0;
-  color: var(--mg-color-text);
-  font-size: var(--mg-text-xl);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.35;
-}
-
-.ugo-feature p,
-.ugo-module p {
-  margin: var(--mg-space-4) 0 0;
-  color: var(--mg-color-text-muted);
-  font-size: var(--mg-text-md);
-  line-height: 1.55;
-}
-
-.ugo-feature p strong,
-.ugo-module p strong {
-  color: var(--mg-color-text);
-  font-weight: 700;
-}
-
-/* ------------------------------------------------------------- modules ---- */
-
-/* The inventory that justifies the price. Text only by design: eleven
-   illustrations would cost more than they add, and the three cards above
-   already carry the visual weight. */
-
-.ugo-modules__title {
-  margin-top: calc(var(--mg-section-gap) * 0.9);
-  font-size: var(--mg-text-3xl);
-}
-
-.ugo-modules {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
-  gap: var(--mg-space-4);
-  margin: var(--mg-space-7) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ugo-module {
-  padding: var(--mg-space-5);
-}
-
-.ugo-module h4 {
+.ugo-group__cover {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--mg-space-3);
-  margin: 0;
-  color: var(--mg-color-text);
-  font-size: var(--mg-text-md);
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.ugo .ugo-module__badge {
-  min-height: 2.2rem;
-  padding-inline: var(--mg-space-2);
-  border-color: var(--mg-color-action);
-  color: var(--mg-color-action-text);
-  font-size: var(--mg-text-xs);
-  text-transform: uppercase;
-}
-
-/* ------------------------------------------------------------- profile ---- */
-
-.ugo .ugo-section--profile {
-  padding-block: calc(var(--mg-section-gap) * 0.6);
-}
-
-.ugo-profile__title {
-  margin-bottom: var(--mg-space-8);
-}
-
-/* The portrait is a cut-out that deliberately overflows the frame, so the frame
-   nulls its own clip-path and paints the surface in a dedicated child — the
-   escape hatch documented on .ds-frame. */
-.ugo .ugo-profile {
-  position: relative;
-  display: block;
-  min-height: 52rem;
-  padding: var(--mg-space-7) var(--mg-space-8) 0;
-  border: 0;
-  background: transparent;
-  clip-path: none;
-  isolation: isolate;
-  overflow: visible;
-}
-
-.ugo-profile__surface {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 1px solid var(--mg-frame-border);
-  background: var(--mg-frame-background);
-  clip-path: polygon(0 0, calc(100% - var(--mg-frame-cut)) 0, 100% var(--mg-frame-cut), 100% 100%, var(--mg-frame-cut) 100%, 0 calc(100% - var(--mg-frame-cut)));
-  pointer-events: none;
-}
-
-.ugo-profile__image {
-  position: absolute;
-  z-index: 1;
-  bottom: 0;
-  left: var(--mg-space-8);
-  width: 42rem;
-  margin: 0;
-  overflow: visible;
-}
-
-.ugo-profile__image img {
-  display: block;
-  width: 100%;
-  max-height: 62rem;
-  object-fit: contain;
-  object-position: center bottom;
-}
-
-.ugo-profile__card {
-  position: relative;
-  z-index: 1;
-  max-width: 57rem;
-  margin-left: 50rem;
-  padding: var(--mg-space-7) 0 var(--mg-space-8);
-}
-
-.ugo-profile__card h3 {
-  margin: 0 0 var(--mg-space-5);
-  color: var(--mg-color-text);
-  font-size: var(--mg-text-2xl);
-  letter-spacing: 0;
-}
-
-.ugo-profile__card h3 span {
-  color: var(--mg-color-action-text);
-}
-
-.ugo-profile__card p {
-  max-width: 55rem;
-  margin: var(--mg-space-4) 0;
-  color: var(--mg-color-text-muted);
-  font-size: var(--mg-text-md);
-  line-height: 1.75;
-}
-
-/* ------------------------------------------------------------ included ---- */
-
-/* Risk reversal, placed immediately before the final call to action: at this
-   price the reader needs the guarantee in front of the button, not buried in
-   the FAQ. */
-
-.ugo .ugo-section--included {
-  padding-block: calc(var(--mg-section-gap) * 0.5) 0;
-}
-
-.ugo-included {
-  text-align: center;
-}
-
-.ugo-included__list {
-  max-width: var(--mg-measure);
-  margin: var(--mg-space-7) auto 0;
-  text-align: left;
-}
-
-/* ---------------------------------------------------------- conversion ---- */
-
-.ugo .ugo-section--conversion {
-  padding-block: calc(var(--mg-section-gap) * 0.55) 0;
-  text-align: center;
-}
-
-.ugo-chevrons {
-  display: block;
-  width: 9.8rem;
-  margin: 0 auto var(--mg-space-8);
-  padding: 0;
-}
-
-.ugo-chevrons .ds-scroll-hint__icon {
-  width: 100%;
-}
-
-.ugo-section--conversion .ugo-cta {
-  margin-top: 0;
-}
-
-.ugo-proof--conversion {
-  margin: calc(var(--mg-section-gap) * 0.9) 0 0;
-}
-
-/* The artwork stays in flow and gives the block its exact height at any width,
-   so the callouts can be placed as percentages without the section needing a
-   magic min-height that the image then overflows. */
-.ugo-character {
-  position: relative;
-  width: min(100%, 110rem);
-  margin: var(--mg-space-7) auto 0;
-}
-
-.ugo-character > img {
-  display: block;
-  width: min(56.3rem, 60%);
-  height: auto;
-  margin-inline: auto;
-}
-
-.ugo-character__callout {
-  position: absolute;
-  display: flex;
-  width: 28rem;
-  align-items: center;
-  gap: var(--mg-space-3);
-  margin: 0;
-  padding: var(--mg-space-4) var(--mg-space-4);
-  border: 1px solid var(--mg-color-border);
+  min-height: 15rem;
+  padding-inline: var(--mg-space-5) clamp(2.4rem, 3.6vw, 4.8rem);
+  border-bottom: 2px solid var(--accent);
   background: var(--mg-color-surface);
-  color: var(--mg-color-text);
+  background: linear-gradient(115deg, var(--mg-color-surface) 15%, color-mix(in srgb, var(--accent) 15%, var(--mg-color-surface)));
+  clip-path: polygon(0 0, calc(100% - var(--mg-frame-cut)) 0, 100% var(--mg-frame-cut), 100% 100%, 0 100%);
+}
+.ugo-group__cover img {
+  order: 1;
+  width: min(40%, 12rem);
+  height: auto;
+}
+.ugo-group__cover h3 {
+  align-self: flex-end;
+  margin: 0 0 var(--mg-space-5);
+  font: italic 700 clamp(3rem, 2.75vw, 4rem)/1 var(--mg-font-display);
+  letter-spacing: 0;
+}
+.ugo-module { border-bottom: 1px solid var(--mg-color-border); }
+.ugo-module summary {
+  gap: var(--mg-space-3);
+  padding: var(--mg-space-4) var(--mg-space-3);
   font-size: var(--mg-text-md);
   line-height: 1.4;
-  text-align: left;
+}
+.ugo-module summary svg { color: var(--accent); flex: none; }
+.ugo-module summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--mg-color-text-muted);
+  font-size: var(--mg-text-xl);
+  line-height: 1;
+}
+.ugo-module[open] summary::after { content: "−"; color: var(--accent); }
+.ugo-module[open], .ugo-module summary:hover { background: var(--mg-color-surface); }
+.ugo-module[open] summary, .ugo-module summary:hover { color: var(--accent); }
+.ugo main .ugo-module p {
+  padding: 0 var(--mg-space-5) var(--mg-space-5) calc(2rem + 2 * var(--mg-space-3));
+  color: var(--mg-color-text-muted);
 }
 
-.ugo-character__callout img {
-  position: absolute;
-  top: 50%;
-  width: 6.4rem;
-  height: 6.4rem;
-  object-fit: contain;
-  transform: translateY(-50%);
+.ugo-example {
+  display: block;
+  margin: 0 var(--mg-space-3) var(--mg-space-4);
+  text-align: right;
+  font-size: var(--mg-text-sm);
+  color: var(--accent);
+  cursor: zoom-in;
+}
+.ugo-example img {
+  width: auto;
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin: auto;
+  border-radius: var(--mg-radius-sm);
+}
+.ugo-example span { display: inline-block; margin-top: var(--mg-space-2); }
+.ugo-example:hover img { outline: 2px solid var(--accent); }
+
+@media (max-width: 68rem) {
+  .ugo-groups { gap: var(--mg-space-4); }
+  .ugo-module summary { font-size: var(--mg-text-sm); padding-inline: var(--mg-space-2); }
+  .ugo-group__cover { min-height: 12rem; padding-inline: var(--mg-space-4) var(--mg-space-5); }
+  .ugo-group__cover img { width: min(40%, 9.6rem); }
+  .ugo-group__cover h3 { margin-bottom: var(--mg-space-4); }
+}
+@media (max-width: 56rem) {
+  .ugo-modules { max-width: 66rem; }
+  .ugo-groups { grid-template-columns: minmax(0, 1fr); gap: var(--mg-space-6); }
+  .ugo-group__cover { min-height: 10rem; padding-inline: var(--mg-space-5); }
+  .ugo-group__cover img { width: min(38%, 8.6rem); }
+  .ugo-group__cover h3 { align-self: center; margin: 0; font-size: clamp(2.9rem, 9vw, 3.4rem); }
+  .ugo-module summary { padding-block: var(--mg-space-3); font-size: var(--mg-text-md); }
+  .ugo main .ugo-module p { padding-left: calc(2rem + var(--mg-space-2) + var(--mg-space-3)); }
 }
 
-.ugo-character__callout p {
-  margin: 0;
+.ugo-offer {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  padding: var(--ugo-gap);
+  gap: var(--mg-space-6);
 }
-
-.ugo-character__callout--left-top {
-  top: 25%;
-  left: 2%;
-  transform: rotate(6deg);
+.ugo-offer > div:last-child { text-align: center; }
+.ugo-offer a:not(.ds-button) { display: inline-block; margin-top: var(--mg-space-3); font-size: var(--mg-text-sm); }
+.ugo-author {
+  max-width: 110rem;
+  margin-block: var(--ugo-gap);
 }
-
-.ugo-character__callout--left-bottom {
-  top: 44%;
-  left: 0;
-  transform: rotate(-7deg);
+.ugo-author__frame {
+  --frame-padding: clamp(2.4rem, 4vw, 5rem);
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  grid-template-areas: "portrait story" "portrait byline";
+  column-gap: clamp(3rem, 5vw, 7rem);
+  row-gap: var(--mg-space-5);
+  padding: 0 var(--frame-padding);
 }
-
-.ugo-character__callout--right-top {
-  top: 27%;
-  right: 1%;
-  transform: rotate(-4deg);
+.ugo-author__portrait {
+  align-self: end;
+  grid-area: portrait;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
 }
-
-.ugo-character__callout--right-bottom {
-  top: 47%;
-  right: 0;
-  transform: rotate(9deg);
+.ugo-author__portrait img {
+  display: block;
+  width: 120%;
+  max-width: none;
+  margin: -8% 0 0 -12%;
 }
-
-.ugo-character__callout--left-top img,
-.ugo-character__callout--left-bottom img {
-  right: calc(100% - var(--mg-space-3));
+.ugo-author__byline {
+  grid-area: byline;
+  margin-bottom: var(--frame-padding);
+  align-self: start;
+  border-left: 3px solid var(--mg-color-brand);
+  padding-left: var(--mg-space-4);
 }
-
-.ugo-character__callout--right-top img,
-.ugo-character__callout--right-bottom img {
-  left: calc(100% - var(--mg-space-3));
+.ugo-author__byline span {
+  display: block;
+  font-size: var(--mg-text-sm);
+  color: var(--mg-color-text-muted);
 }
-
-/* ----------------------------------------------------------------- faq ---- */
-
-.ugo .ugo-section--faq {
-  padding-block: 0 calc(var(--mg-section-gap) * 0.55);
+.ugo-author__story { grid-area: story; align-self: end; padding-top: var(--frame-padding); }
+.ugo main .ugo-author h2 { margin-bottom: var(--mg-space-5); }
+.ugo-author__story p { color: var(--mg-color-text-muted); }
+.ugo main .ugo-author p + p { margin-top: var(--mg-space-4); }
+.ugo-author__story strong { color: var(--mg-color-text); }
+@media (max-width: 56rem) {
+  .ugo-author { max-width: 66rem; }
+  .ugo-author__frame {
+    padding: var(--mg-space-5) var(--mg-space-5) var(--mg-space-6);
+    grid-template-columns: 28% 1fr;
+    grid-template-areas: "portrait byline" "story story";
+    column-gap: var(--mg-space-4);
+  }
+  .ugo-author__story { padding-top: 0; }
+  .ugo-author__byline { align-self: center; padding: 0; margin: 0; border: 0; }
 }
+.ugo-faq { max-width: 96rem; margin-bottom: var(--ugo-gap); }
+.ugo-faq h3 { border-bottom: 1px solid var(--mg-color-border); }
+.ugo-faq .ds-accordion__panel { padding-top: var(--mg-space-4); }
+.ugo footer { margin: 0; }
 
-.ugo .ugo-section--faq > .ds-container {
-  width: min(calc(100% - 2 * var(--mg-gutter)), var(--ugo-faq-width));
-}
-
-.ugo-faq {
-  margin: 0 auto;
-  padding: var(--mg-space-8) var(--mg-space-7) var(--mg-space-7);
-}
-
-.ugo-faq__heading .ugo-section__title {
-  color: var(--mg-color-action-text);
-  font-size: var(--mg-text-3xl);
-  text-align: left;
-}
-
-.ugo-faq__heading .ugo-section__intro {
-  max-width: 83.2rem;
-  margin-inline: 0;
-  text-align: left;
-}
-
-.ugo-faq__accordion {
-  overflow: visible;
-  margin-top: var(--mg-space-8);
-  border: 0;
-  border-top: 1px solid var(--mg-color-border);
-  background: transparent;
-}
-
-.ugo .ds-accordion__trigger {
-  padding: var(--mg-space-5) 0;
-  border-bottom: 0;
-  font-size: var(--mg-text-md);
-}
-
-.ugo .ds-accordion__trigger[aria-expanded="false"] {
-  border-bottom: 1px solid var(--mg-color-border);
-}
-
-.ugo .ds-accordion__panel {
-  padding: 0 var(--mg-space-7) var(--mg-space-5) 0;
-  border-bottom: 1px solid var(--mg-color-border);
-  font-size: var(--mg-text-md);
-  line-height: 1.55;
-}
-
-.ugo .ds-accordion__panel p {
-  max-width: var(--mg-measure);
-  margin: 0;
-}
-
-/* State is scripted here, so the chevron reads aria-expanded rather than
-   [open]. */
-.ugo .ds-accordion__trigger[aria-expanded="true"] .ds-accordion__icon {
-  transform: rotate(45deg);
-}
-
-/* -------------------------------------------------------------- footer ---- */
-
-/* Sections already carry their own bottom padding, so the base footer's top
-   margin would double the gap. */
-.ugo footer {
-  margin-top: 0;
-}
-
-/* ------------------------------------------------------------ responsive -- */
-
-@media (max-width: 72rem) {
-  .ugo-hero {
-    padding-top: 14rem;
-  }
-
-  .ugo-split,
-  .ugo-split--reverse {
-    grid-template-columns: 1fr;
-    gap: var(--mg-space-7);
-    padding: var(--mg-space-7);
-  }
-
-  .ugo-split--reverse .ugo-copy-card,
-  .ugo-split--reverse .ugo-media {
-    order: 0;
-  }
-
-  .ugo-media,
-  .ugo-split--reverse .ugo-media {
-    width: min(100%, 48rem);
-    justify-self: center;
-  }
-
-  .ugo-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 10rem;
-  }
-
-  .ugo-feature:last-child {
-    grid-column: 1 / -1;
-    width: calc(50% - var(--mg-space-3));
-    justify-self: center;
-  }
-
-  .ugo .ugo-profile {
-    padding-inline: var(--mg-space-7);
-  }
-
-  .ugo-profile__image {
-    left: var(--mg-space-7);
-    width: 34rem;
-  }
-
-  .ugo-profile__card {
-    margin-left: 36rem;
-    padding-right: 0;
-  }
-
-  .ugo-character {
-    width: min(100%, 96rem);
-  }
-
-  .ugo-character__callout {
-    width: 27rem;
-  }
-
-  .ugo-character__callout--left-top,
-  .ugo-character__callout--left-bottom {
-    left: var(--mg-space-7);
-  }
-
-  .ugo-character__callout--right-top,
-  .ugo-character__callout--right-bottom {
-    right: var(--mg-space-7);
-  }
-}
-
-@media (max-width: 48rem) {
-  /* The callouts stack under the artwork here, so the conversion section ends
-     flush with the FAQ frame — whose corner bracket overhangs upward onto the
-     last callout. Desktop does not hit this: the callouts sit beside the
-     character, well above the section edge. */
-  .ugo .ugo-section--conversion {
-    padding-bottom: calc(var(--mg-section-gap) * 1.2);
-  }
-
-  .ugo-hero {
-    padding: 9rem 0 var(--mg-space-8);
-  }
-
-  .ugo-hero__title {
-    line-height: 0.9;
-  }
-
-  .ugo-proof {
-    gap: var(--mg-space-2);
-    margin-bottom: var(--mg-space-6);
-  }
-
-  .ugo .ds-badge {
-    min-height: 3rem;
-    padding-inline: var(--mg-space-3);
-    font-size: var(--mg-text-xs);
-  }
-
-  .ugo-hero__subtitle {
-    margin-top: var(--mg-space-5);
-    font-size: var(--mg-text-md);
-  }
-
-  .ugo-cta {
-    margin-top: var(--mg-space-7);
-  }
-
-  .ugo .ds-button {
-    width: min(100%, 35rem);
-    min-width: 0;
-    min-height: 5rem;
-    padding-inline: var(--mg-space-4);
-    font-size: var(--mg-text-md);
-  }
-
-  .ugo-split,
-  .ugo-split--reverse {
-    padding: var(--mg-space-6) var(--mg-space-5);
-  }
-
-  .ugo-features {
-    grid-template-columns: 1fr;
-    gap: 9rem;
-  }
-
-  .ugo-feature,
-  .ugo-feature:last-child {
-    grid-column: auto;
-    width: 100%;
-    min-height: 24rem;
-  }
-
-  .ugo-feature__surface {
-    padding: 8rem var(--mg-space-5) var(--mg-space-5);
-  }
-
-  .ugo-feature h3 {
-    min-height: 0;
-  }
-
-  .ugo-feature__icon {
-    top: -5rem;
-    height: 10rem;
-  }
-
-  .ugo-modules {
-    grid-template-columns: 1fr;
-  }
-
-  .ugo-profile__title {
-    margin-bottom: var(--mg-space-7);
-  }
-
-  .ugo .ugo-profile {
-    display: grid;
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding: var(--mg-space-6) var(--mg-space-5) 0;
-  }
-
-  .ugo-profile__image {
+/* Use the same three disclosures inline on mobile, with the selected image alongside on desktop. */
+@media (min-width: 60rem) {
+  .ugo-steps {
     position: relative;
-    bottom: auto;
-    left: auto;
-    width: min(100%, 25rem);
-    margin: 0 auto;
+    min-height: min(calc(36vw + 5rem), 53rem);
+    grid-template-rows: repeat(3, auto);
+    align-content: center;
   }
-
-  .ugo-profile__card {
-    grid-row: 1;
-    margin-left: 0;
-    padding: var(--mg-space-3) 0 var(--mg-space-7);
-  }
-
-  .ugo-chevrons {
-    width: 6rem;
-    margin-bottom: var(--mg-space-6);
-  }
-
-  .ugo-proof--conversion {
-    margin-top: 9rem;
-  }
-
-  .ugo-character {
-    display: flex;
-    min-height: 0;
-    margin-top: var(--mg-space-7);
-    flex-direction: column;
-    gap: var(--mg-space-3);
-  }
-
-  .ugo-character > img {
-    width: min(100%, 32rem);
-  }
-
-  .ugo-character__callout {
-    position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
-    width: calc(100% - var(--mg-space-7));
-    margin-inline: auto;
-    transform: none;
-    text-align: center;
-  }
-
-  .ugo-character__callout img {
+  .ugo-step { grid-column: 1; }
+  .ugo-step[open] summary::after { content: "→"; color: var(--mg-color-brand); }
+  .ugo-step[open] { border-color: var(--mg-color-brand); }
+  .ugo-step .ugo-screen {
+    position: absolute;
     top: 50%;
-    right: auto;
-    left: -2.5rem;
-    width: 5rem;
-    height: 5rem;
-  }
-
-  .ugo-faq {
-    padding: var(--mg-space-7) var(--mg-space-5);
-  }
-
-  .ugo-faq__accordion {
-    margin-top: var(--mg-space-6);
+    right: 0;
+    width: calc((100% - var(--ugo-gap)) * 1.05 / 2.05);
+    transform: translateY(-50%);
+    margin: 0;
   }
 }
-
-@media (max-width: 30rem) {
-  body.ugo {
-    --mg-frame-cut: 2rem;
-  }
-
-  .ugo-hero__lead {
-    font-size: 0.5em;
-  }
-
-  .ugo-proof {
-    align-items: center;
-    flex-direction: column;
-  }
+@media (max-width: 59.99rem) {
+  .ugo-grid, .ugo-offer { grid-template-columns: minmax(0, 1fr); }
+  .ugo-grid { max-width: 66rem; }
+  .ugo-hero { padding-top: 10rem; }
+  .ugo-hero .ugo-grid { row-gap: var(--mg-space-6); }
+  .ugo-hero h1 { font-size: clamp(4.6rem, 12.8vw, 7.6rem); }
+  .ugo-hero .ugo-intro { font-size: var(--mg-text-md); margin-block: var(--mg-space-4) var(--mg-space-5); }
+  .ugo-tour, .ugo-offer { max-width: 66rem; }
+  .ugo-offer { padding: var(--mg-space-6) var(--mg-space-5); }
+  .ugo-step .ugo-screen { max-width: 46rem; }
+}
+@media (max-width: 32rem) {
+  .ugo-hero { padding-top: 9rem; }
+  .ugo-actions { display: contents; }
+  .ugo-tour-link, .ugo-proof { display: inline-block; margin-top: var(--mg-space-4); font-size: var(--mg-text-sm); }
+  .ugo-tour-link { margin-right: var(--mg-space-3); }
+  .ugo-cta .ds-button { width: 100%; }
+  .ugo-screen__caption { font-size: var(--mg-text-xs); }
+  .ugo-hero .ugo-label { letter-spacing: 0.04em; font-size: var(--mg-text-xs); }
 }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="titre">
+  <title id="titre">Concevoir · Triangle</title>
+  <g transform="translate(0 5) rotate(45 72 72)">
+    <path id="bleu" fill="#3E82FC" d="M37 1H69L58 17H37Z"/>
+    <path id="rouge" fill="#FF384B" d="M75 1H107V17H64Z"/>
+    <path id="bague" fill="#E5E5E5" d="M37 23H107V34H37Z"/>
+    <path id="plume" fill="#E5E5E5" d="M38 40H106L122 74L79 143V89L100 56H44L65 89V143L22 74Z"/>
+  </g>
+</svg>

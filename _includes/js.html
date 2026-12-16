@@ -12,6 +12,7 @@
     <script src="{{ "/js/grayscale.js" | prepend: site.baseurl }}"></script>
 {% endunless %}
 
+{% unless page.layout == "ugo" %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?G-EFDT8X3MH0" data-cookie-consent="tracking"></script>
     <script data-cookie-consent="tracking">
@@ -21,7 +22,7 @@
 
       gtag('config', 'G-EFDT8X3MH0');
     </script>
-
+{% endunless %}
 {% if page.brevo_form %}
 <!-- Brevo form runtime -->
 <script>

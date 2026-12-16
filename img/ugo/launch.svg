@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
+  <title id="title">Marketing • Avion en papier</title>
+  <path id="wing" fill="#E5E5E5" d="M3 53L139 8L105 134L67 90L118 29L54 77Z"/>
+  <path id="fold" fill="#FF384B" d="M59 85L89 64L48 123Z"/>
+  <path id="blue-trail" fill="#3E82FC" d="M3 93L37 78L47 83L0 108Z"/>
+  <path id="blue-trail-short" fill="#3E82FC" d="M15 122L42 99L38 116L13 136Z"/>
+</svg>

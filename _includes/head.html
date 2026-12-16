@@ -92,6 +92,7 @@
        eight glyphs. -->
 
 
+  {% unless page.layout == "ugo" %}
   <!-- CookieConsent (https) -->
   <script type="text/javascript" defer src="https://www.freeprivacypolicy.com/public/cookie-consent/4.1.0/cookie-consent.js" charset="UTF-8"></script>
 
@@ -99,5 +100,5 @@
   <script defer src="{{ '/js/cookieconsent-init.js' | prepend: site.baseurl }}"></script>
   <script defer src="{{ '/js/cookie-ui.js' | prepend: site.baseurl }}"></script>
   <script data-cookie-consent="tracking" defer src="{{ '/js/clarity-loader.js' | prepend: site.baseurl }}"></script>
-
+  {% endunless %}
 </head>

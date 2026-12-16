@@ -1,25 +1,17 @@
-# /img/ugo — assets for the UGO landing page
+# UGO landing page assets
 
-Every file here is a **placeholder** generated at the exact dimensions the layout
-expects. Replace them with the real exports; no code change is needed as long as
-the filenames and ratios are kept.
+Active assets used in both languages:
 
-Source: Figma, `🎮 Mineo Games - Landing Page`, frame `UGO Landing / Desktop · Premium`
-(node `9022-7`).
-
-| File | Size | What it must show |
+| File | Size | Source |
 | --- | --- | --- |
-| `dashboard.png` | 940 × 1140 | The UGO 1.13 dashboard, **CRM visible in the navigation**. Export at 2× the 470 px display width. |
-| `crm-pipeline.png` | 940 × 720 | The Opportunities board, Lead → Won. Without it the 1.13 section is a promise with nothing behind it. |
-| `feature-roadmap.png` | 540 × 540 | 3D object, feature card 1. Export with transparency. |
-| `feature-knowledge.png` | 440 × 410 | 3D object, feature card 2. Transparency. |
-| `feature-business.png` | 393 × 331 | 3D object, feature card 3. Transparency. |
-| `character.png` | 563 × 979 | The hero figure from the conversion section. Transparency. |
-| `portrait-cutout.png` | 1536 × 2048 | Guillaume, cut out. `/img/tgo/portrait-cutout.png` is the same shot — copy it here rather than cross-referencing the other product's folder. |
-| `avatar-1..4.png` | 168 × 168 | The four testimonial avatars. |
+| dashboard.webp | 1440 × 1240 | UGO 1.15.1 home, cropped to keep both navigation columns and the full title |
+| crm-pipeline.webp | 940 × 720 | UGO Opportunities, first three example records only |
+| design.webp | 1267 × 724 | Our Dream Game, exploration loop and elevator pitch |
+| goals.webp | 2016 × 774 | Build the vertical slice, four open tasks |
+| portrait.webp | 960 × 1280 | Optimized from the studio portrait in img/tgo |
 
-Two rules when exporting:
+The older PNG placeholders and testimonial avatars in this folder are unused. Check all replacement screenshots for private contact details and obsolete properties before publication.
 
-- **No Notion screenshot may still show `Content Tags`** — the property was removed
-  in 1.13, and a stale screenshot is exactly what the Marketplace review flags.
-- **No real client or contact name** in the CRM capture.
+## Module screenshots
+
+The eleven WebP details in `modules/` are shared by both languages. The Daily shows the icebreaker and team check-in. The library shows the six Video Games gallery cards. Seven are cropped from the UGO 1.15.1 Marketplace examples (including the CRM above). The sprint, tasks and time examples come from the [project management guide](https://app.notion.com/p/2bbb53bf07c04a21a448bbd21cd91c3a). The permissions example comes from the [access guide](https://app.notion.com/p/ef683f01f0fc43d79fecd0596acf8863) and shows an optional edit rule.
