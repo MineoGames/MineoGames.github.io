@@ -71,3 +71,78 @@
     });
   });
 })();
+
+(() => {
+  for (const link of document.querySelectorAll('.ugo-order a[href^="#"]')) {
+    const question = document.querySelector(link.hash);
+    if (!question) continue;
+    function openAnswer() {
+      if (question.getAttribute('aria-expanded') === 'false') question.click();
+      question.focus({preventScroll: true});
+      question.scrollIntoView({block:'start'});
+    }
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openAnswer();
+    });
+    if (location.hash === link.hash) openAnswer();
+  }
+
+  const dialog = document.querySelector('.ugo-viewer');
+  if (!dialog?.showModal) return;
+  const title = dialog.querySelector('#ugo-image-title');
+  const viewport = dialog.querySelector('.ugo-viewport');
+  const zoom = dialog.querySelector('.ugo-magnify');
+  const image = viewport.querySelector('img');
+  function setDetail(active) {
+    viewport.toggleAttribute('data-detail', active);
+    zoom.textContent = active ? zoom.dataset.fit : zoom.dataset.detail;
+    viewport.scrollTo(0,0);
+  }
+  zoom.addEventListener('click', () => setDetail(!viewport.hasAttribute('data-detail')));
+  dialog.querySelector('.ugo-dismiss').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => { if (!dialog.open) image.removeAttribute('src'); });
+  document.querySelectorAll('.ugo-screen, .ugo-example').forEach(link => {
+    const source = link.querySelector('img');
+    const caption = link.classList.contains('ugo-example')
+      ? link.closest('details').querySelector('summary').textContent.trim()
+      : link.querySelector('.ugo-screen__caption > span').textContent;
+    const label = link.textContent.includes('Agrandir') ? 'Agrandir' : 'Enlarge';
+    const available = link.getAttribute('href');
+    function sync() {
+      const shown = source.getBoundingClientRect().width;
+      if (!shown) return;
+      const small = shown >= +source.getAttribute('width') - 1;
+      link.toggleAttribute('data-static', small);
+      if (small) {
+        link.removeAttribute('href');
+        link.removeAttribute('aria-haspopup');
+        link.removeAttribute('aria-label');
+      } else {
+        link.setAttribute('href', available);
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.setAttribute('aria-label', label+' · '+caption);
+      }
+    }
+    new ResizeObserver(sync).observe(source);
+    link.addEventListener('click', event => {
+      if (!link.hasAttribute('href') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      title.textContent = caption;
+      image.alt = source.alt;
+      image.src = source.currentSrc || source.src;
+      setDetail(false);
+      zoom.hidden = true;
+      dialog.showModal();
+      image.decode().then(() => {
+        if (dialog.open) zoom.hidden = image.width >= image.naturalWidth - 1;
+      }).catch(() => {});
+    });
+  });
+})();

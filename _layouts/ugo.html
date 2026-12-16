@@ -23,7 +23,7 @@
           <img src="{{ '/img/ugo/dashboard.webp' | relative_url }}" alt="{{ t.dashboard_alt }}" width="1440" height="1240" fetchpriority="high">
           <span class="ugo-screen__caption">
             <span>{{ site.data.ugo.name }}</span>
-            <span>{{ t.zoom }} ↗</span>
+            <span>{{ t.zoom }} {% include ugo/zoom.html %}</span>
           </span>
         </a>
       </div>
@@ -39,12 +39,12 @@
           <details class="ugo-step" name="tour" {% if forloop.first %}open{% endif %}>
             <summary><span>0{{ forloop.index }}</span>{{ step.title }}</summary>
             <p>{{ step.text }}</p>
-            <a class="ugo-screen ugo-frame" href="{{ '/img/ugo/' | append: step.image | append: '.webp' | relative_url }}" target="_blank" rel="noopener">
+            <a class="ugo-screen ugo-frame" href="{{ '/img/ugo/' | append: step.image | append: '.png' | relative_url }}" target="_blank" rel="noopener">
               <span class="ds-frame ugo-frame__surface" aria-hidden="true"></span>
-              <img src="{{ '/img/ugo/' | append: step.image | append: '.webp' | relative_url }}" alt="{{ step.alt }}" width="{{ size.width }}" height="{{ size.height }}" loading="lazy">
+              <img src="{{ '/img/ugo/' | append: step.image | append: '.png' | relative_url }}" alt="{{ step.alt }}" width="{{ size.width }}" height="{{ size.height }}" loading="lazy">
               <span class="ugo-screen__caption">
                 <span>{{ step.caption }}</span>
-                <span>{{ t.zoom }} ↗</span>
+                <span>{{ t.zoom }} {% include ugo/zoom.html %}</span>
               </span>
             </a>
           </details>
@@ -72,7 +72,7 @@
               {% assign shot = '/img/ugo/modules/' | append: item.icon | append: '.webp' | relative_url %}
               <a class="ugo-example" href="{{ shot }}" target="_blank" rel="noopener">
                 <img src="{{ shot }}" alt="{{ item.alt | escape }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
-                <span>{{ t.zoom }} ↗</span>
+                <span>{{ t.zoom }} {% include ugo/zoom.html %}</span>
               </a>
             </details>
             {% endfor %}
@@ -81,21 +81,11 @@
         </div>
       </section>
 
-      <section class="ds-container ugo-frame ugo-offer">
-        <div class="ds-frame ugo-frame__surface" aria-hidden="true"></div>
-        <div>
-          <h2>{{ t.included_title }}</h2>
-          <ul class="ds-list">
-            {% for point in t.included_points %}
-            <li>{{ point }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div>
-          {% include ugo/cta.html %}
-          <a href="#faq">{{ t.plan_note }}</a>
-        </div>
-      </section>
+      <figure class="ds-container ugo-review">
+        <p class="ugo-label">{{ t.review_context }}</p>
+        <blockquote cite="{{ site.data.ugo.purchase_url }}">{{ t.quote }}</blockquote>
+        <figcaption><a href="{{ site.data.ugo.purchase_url }}" target="_blank" rel="noopener noreferrer">{{ t.review_source }} ↗</a></figcaption>
+      </figure>
 
       <section class="ds-container ugo-author" aria-labelledby="author-title">
         <div class="ugo-frame ugo-author__frame">
@@ -112,8 +102,24 @@
             <p>{{ t.author_intro }}</p>
             <p>{{ t.author_method }}</p>
             <p><strong>{{ t.author_result }}</strong></p>
-            <p>{{ t.author_launch }}</p>
           </div>
+        </div>
+      </section>
+
+      <section class="ds-container ugo-offer" id="offer" aria-labelledby="offer-title">
+        <div>
+          <h2 id="offer-title">{{ t.included_title }}</h2>
+          <p class="ugo-terms">{{ t.terms }}</p>
+          <ul class="ds-list">
+            {% for point in t.included_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="ugo-order">
+          {% include ugo/cta.html %}
+          <a href="#ugo-faq-trigger-6">{{ t.plan_note }}</a>
+          <a href="#ugo-faq-trigger-7">{{ t.refund }}</a>
         </div>
       </section>
 
@@ -133,7 +139,20 @@
           {% endfor %}
         </div>
       </section>
+
+      <section class="ds-container ugo-final">
+        <h2>{{ t.final }}</h2>
+        {% include ugo/cta.html %}
+      </section>
     </main>
+    <dialog class="ugo-viewer" aria-labelledby="ugo-image-title">
+      <div class="ugo-viewer-bar">
+        <span id="ugo-image-title"></span>
+        <button type="button" class="ugo-magnify" data-fit="{{ t.fit }}" data-detail="{{ t.detail }}">{{ t.detail }}</button>
+        <button type="button" class="ugo-dismiss" aria-label="{{ t.close }}" autofocus>×</button>
+      </div>
+      <div class="ugo-viewport"><img alt=""></div>
+    </dialog>
     {% include footer.html %}
     {% include js.html %}
     <script src="{{ '/js/ugo.js' | relative_url }}?v={{ page.asset_version }}"></script>

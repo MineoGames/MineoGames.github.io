@@ -4,73 +4,82 @@ price_usd: 289
 
 author: Guillaume Escarieux
 tour_sizes:
-  design: { width: 1267, height: 724 }
-  goals: { width: 2016, height: 774 }
-  crm-pipeline: { width: 940, height: 720 }
+  scope-proof: { width: 1080, height: 548 }
+  gantt1-proof: { width: 1456, height: 546 }
+  board-proof: { width: 1776, height: 516 }
 
 en:
-  hero_lead: Plan your game.
-  hero_accent: Ship your demo.
-  subtitle: UGO is a Notion template for solo developers and studios. Keep sprint tasks, design decisions and publisher follow-ups together in one project.
+  hero_lead: "Everything feels urgent."
+  hero_accent: "What comes first?"
+  subtitle: "Fix a bug, finish a level or write your next devlog? UGO brings tasks, milestones and marketing together in one Notion template for solo game developers and studios."
   cta_label: Get UGO on Notion
   purchase_note: One-time purchase
   reviews: Read reviews on Notion
   rating_label: 5 out of 5 stars
   zoom: Enlarge
   dashboard_alt: UGO home with shortcuts to tasks, projects, milestones and the CRM
-  tour_link: Explore the template
-  tour_title: A publisher wants a demo by Friday.
-  tour_label: Inside UGO
+  tour_link: "See the 3 steps"
+  tour_title: "<span>Your backlog keeps growing.</span> What actually makes it into your next build?"
+  tour_label: "Example · Vertical Slice"
   tour:
-    - title: Decide what to show
-      text: Your game is about exploration. Pick one move that shows why it’s fun, like a double jump that opens up a hidden path.
-      image: design
-      caption: Game design document
-      alt: Our Dream Game exploration loop and how the player brings sparks back before the storm
-    - title: Plan the playable build
-      text: Work back from Friday. Build the jump, have someone test the hidden path, then package the demo for the publisher.
-      image: goals
-      caption: Milestones & sprints
-      alt: Four open tasks for the Build the vertical slice milestone, with priorities and deadlines
-    - title: Follow up with the publisher
-      text: Open the publisher’s opportunity in the CRM. Log what you sent, then schedule a task to ask for feedback.
-      image: crm-pipeline
-      caption: Sales pipeline
-      alt: Three sample opportunities in the UGO sales pipeline
+    - title: "Define the scope"
+      text: "In this VR game, players need to spot a creature in an apartment. One mission is enough to test whether they notice the detection cue. The second level can wait."
+      image: scope-proof
+      caption: "Demo scope"
+      alt: "Demo checklist covering the apartment mission, detection cue and internal playtest"
+    - title: "Plan the sprint"
+      text: "The detection cue and the lighting pass overlap from September 11 to 15. Working solo? Move the lighting pass back so you can finish the higher-priority detection cue first."
+      image: gantt1-proof
+      caption: "Sprint timeline"
+      alt: "September 2026 Gantt chart showing five tasks and the overlap between detection feedback and lighting"
+    - title: "Track progress"
+      text: "The gameplay brief is done. The urgent review of what could block the build is still in progress. Finish that review before you start balancing the mission."
+      image: board-proof
+      caption: "Project progress"
+      alt: "Project board with mission balancing to do, blocker review in progress and the gameplay brief done"
   modules_title: 11 modules to build and launch your game
-  modules_intro: Start with what you need. Add more at your own pace.
+  modules_intro: "Start with one project and a few tasks. Add the other modules at your own pace."
   author_heading: Why I built UGO
   author_role: Founder of Mineo Games and VR game developer
   author_intro: As a software engineer, I could deliver projects on time. With my own games, there was always one more feature to add. My folders filled up with unfinished prototypes.
   author_method: Now I decide what players will be able to try by the end of each sprint. I break the work into tasks and compare my estimates with the time each one actually takes.
   author_result: No more scope creep. I’m back in control of my time and priorities.
-  author_launch: That’s why I built UGO. I even used it to plan its own launch.
-  included_title: What’s included
+  review_context: "Using the daily check-in solo"
+  quote: "“I thought it was just for teams, but using it on my own really boosts my motivation and productivity.”"
+  review_source: "Notion review · Translated from French"
+  final: "Take back control of your game development."
+  fit: "Fit to screen"
+  detail: "Show details"
+  close: "Close"
+  plan_note: "Do I need a paid Notion plan?"
+  refund: "Refund policy"
+  terms: "One purchase. Lifetime updates."
+  included_title: "What you get with UGO"
   included_points:
-    - The complete Notion template with all databases and page templates
-    - My own documentation on the workflows and tools I use
-    - A sample project and tutorials to guide your first sprint
-    - Lifetime updates to the template
-  plan_note: Some features require a paid Notion plan.
+    - "All 11 UGO modules in one Notion workspace"
+    - "Linked databases for projects, milestones and tasks"
+    - "A sample game project with its production schedule"
+    - "Step-by-step tutorials to get started"
+    - "My documentation on the tools and workflows I use"
   groups:
     - title: Design
       art: design
       modules:
         - title: Game design document
           icon: document
-          text: Define who your game is for, then spell out how its mechanics work, down to the height of the second jump.
+          text: "Record the audience, genre and player count so the team can check an idea against the game you set out to make."
           alt: Game overview with genre, player count and target audience for Our Dream Game
           width: 750
           height: 309
         - title: PARA knowledge base
           icon: library
-          text: Group animation references and playtest notes by topic so you can find them again for the next build.
+          text: "Group your references by topic. When it’s time to build a level, your level design notes are together."
           alt: Video Games gallery with six categories including level design and sound design
           width: 2016
           height: 1152
         - title: Daily log
           icon: log
-          text: Keep today’s playtest feedback next to tomorrow’s tasks.
+          text: "Working solo? Write down what’s blocking you and what you want to finish today. With a team, use those notes to start your daily check-in."
           alt: Daily meeting icebreaker and team mood check-in
           width: 1341
           height: 1378
@@ -85,7 +94,7 @@ en:
           height: 153
         - title: Sprints & backlog
           icon: sprint
-          text: Move the jump fix into this sprint and leave the new level in the backlog.
+          text: "Plan the work for each sprint. Keep ideas that can wait in your backlog."
           alt: Six sprints linked to the pre-production milestone
           width: 251
           height: 235
@@ -97,7 +106,7 @@ en:
           height: 222
         - title: Time tracking & estimates
           icon: time
-          text: Compare the hours you budgeted for the controls with the time you actually spent.
+          text: "Compare estimates with logged time. If a task takes twice as long as expected, adjust your next sprint."
           alt: Project estimate of 3 days and 3 hours compared with 1 day, 3 hours and 16 minutes logged
           width: 409
           height: 182
@@ -118,95 +127,106 @@ en:
           height: 330
         - title: CRM & sales pipeline
           icon: people
-          text: See which publishers have received the build and schedule a follow-up for each one.
+          text: "A publisher tried your demo? Check your last conversation and set a date to ask for feedback."
           alt: Two sample opportunities, each with a next action and a follow-up date
           width: 615
           height: 423
         - title: Content performance
           icon: stats
-          text: Track views and interactions over the last 30 days to plan your next post. The figures shown are sample data.
+          text: "Compare views and interactions over 30 days to decide what to publish next. The figures shown are sample data."
           alt: Sample data showing 9,200 views and 746 interactions over 30 days
           width: 905
           height: 278
 
-  faq_title: Before you choose UGO
+  faq_title: "Frequently asked questions"
   faq:
+    - question: "Why not build my own Notion workspace?"
+      answer: "You can build these databases yourself. In UGO, projects, milestones and tasks are already linked. Open a milestone to see what’s left, then switch to the timeline to spot scheduling conflicts."
     - question: When should I choose TGO instead?
-      answer: For a jam or a small prototype, <a href="https://www.notion.com/templates/tiny-gamedev-organizer">Tiny GameDev Organizer</a> may be enough. Choose UGO if you also need to track milestones, time spent and publisher conversations.
+      answer: "For a game jam or a small prototype, <a href=\"https://www.notion.com/templates/tiny-gamedev-organizer\">Tiny GameDev Organizer</a> puts your game design document, notes and tasks on one dashboard. Choose UGO if you also need to coordinate milestones, compare estimates with time logged or follow up with publishers."
     - question: Where do I start as a solo developer?
-      answer: Explore the sample project, create your own project and add your first task. You can try sprints and the sales pipeline later.
+      answer: "Explore the sample project, then create your own. Pick one thing a player should be able to test by the end of the week. Add the tasks that make that test possible and keep the other ideas in your backlog."
     - question: Can we use UGO as a team?
-      answer: Yes. You can share a project, assign tasks and see who’s working on what.
+      answer: "Yes. Share the project in Notion and assign tasks to teammates. Everyone can see who’s doing what and flag blockers."
     - question: Can I customize UGO to fit my needs?
-      answer: Yes. That’s one of Notion’s strengths. You can customize everything in UGO, from your dashboard layout to the fields you use to track bugs.
+      answer: "Yes. Rearrange the dashboard, change the fields on a bug report or create views that fit how you work."
     - question: Does UGO work with Notion's free plan?
-      answer: The core system works with Notion's free plan. Some native Notion automations and advanced workspace capabilities may require a paid Notion plan.
+      answer: "Yes. You can manage projects and tasks on the free plan. UGO doesn’t include a Notion subscription. Some automations require a paid plan. Database page-level access rules require Notion Business or Enterprise."
     - question: How do I request a refund?
-      answer: You can request a refund within 14 days of purchase through Notion Marketplace. If the refund is processed, Notion removes the template copies, including any edits or content you added to them. Start with the sample data while evaluating UGO. <a href="https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund">Read Notion’s refund policy</a>.
+      answer: "Within 14 days of purchase, open the ••• menu next to your purchased template on Notion Marketplace and select “Request refund”. If Notion issues a refund, it removes your copies and anything you added to them. Start with the sample project while you try UGO. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Read Notion’s refund policy</a>."
 
 fr:
-  hero_lead: Planifiez votre jeu.
-  hero_accent: Livrez votre démo.
-  subtitle: UGO est un modèle Notion pour les devs solo et les studios. Retrouvez les tâches du sprint, les décisions de design et les relances des éditeurs dans le même projet.
+  hero_lead: "Tout semble urgent."
+  hero_accent: "Par où commencer ?"
+  subtitle: "Corriger un bug, finir un niveau ou écrire votre prochain devlog ? UGO réunit tâches, jalons et calendrier marketing dans un modèle Notion pour les développeurs solo et les studios."
   cta_label: Obtenir UGO sur Notion
   purchase_note: Achat unique
   reviews: Lire les avis sur Notion
   rating_label: 5 étoiles sur 5
   zoom: Agrandir
   dashboard_alt: Accueil UGO avec les raccourcis vers les tâches, les projets, les jalons et le CRM
-  tour_link: Explorer le modèle
-  tour_title: Un éditeur vous demande une démo pour vendredi.
-  tour_label: Dans UGO
+  tour_link: "Voir les 3 étapes"
+  tour_title: "<span>Votre backlog s’allonge.</span> Que gardez-vous pour la prochaine version jouable ?"
+  tour_label: "Exemple · Vertical Slice"
   tour:
-    - title: Choisissez la mécanique à tester
-      text: Votre jeu repose sur l’exploration. Choisissez une mécanique qui donne envie de fouiller le décor, comme un double saut pour atteindre un passage secret.
-      image: design
-      caption: Document de game design
-      alt: Boucle d’exploration de Our Dream Game et retour des étincelles à l’abri avant la tempête
-    - title: Préparez une version jouable
-      text: Fixez trois jalons d’ici vendredi. Programmez le saut, faites tester le passage secret, puis préparez la démo pour l’éditeur.
-      image: goals
-      caption: Jalons et sprints
-      alt: Les quatre tâches ouvertes du jalon Build the vertical slice avec leurs priorités et échéances
-    - title: Relancez l’éditeur
-      text: Dans le CRM, ouvrez la fiche de l’opportunité. Notez la version envoyée et créez une tâche datée pour demander un retour.
-      image: crm-pipeline
-      caption: Suivi commercial
-      alt: Trois opportunités fictives dans le tableau de suivi commercial
+    - title: "Définissez le périmètre"
+      text: "Dans ce jeu en réalité virtuelle, le joueur doit repérer une créature dans un appartement. Une seule mission suffit pour tester le signal de détection. Le deuxième niveau peut attendre."
+      image: scope-proof
+      caption: "Périmètre de la démo"
+      alt: "Liste des éléments de la démo, dont la mission dans l’appartement, le signal de détection et le test interne"
+    - title: "Planifiez le sprint"
+      text: "Du 11 au 15 septembre, le travail sur le signal de détection et les retouches d’éclairage se chevauchent. Si vous travaillez seul, décalez l’éclairage pour finir le signal en priorité."
+      image: gantt1-proof
+      caption: "Calendrier du sprint"
+      alt: "Diagramme de Gantt de septembre 2026 montrant les cinq tâches et le chevauchement de la détection et de l’éclairage"
+    - title: "Suivez l’avancement"
+      text: "Le brief est terminé. La vérification des blocages est encore en cours et marquée urgente. Terminez-la avant de commencer l’équilibrage de la mission."
+      image: board-proof
+      caption: "Avancement du projet"
+      alt: "Tableau des tâches du projet, de l’équilibrage à faire au brief terminé"
   modules_title: 11 modules pour créer et lancer votre jeu
-  modules_intro: Commencez par les modules qui vous sont utiles. Ajoutez les autres à votre rythme.
+  modules_intro: "Commencez par un projet et quelques tâches. Ajoutez les autres modules à votre rythme."
   author_heading: Pourquoi j’ai créé UGO
   author_role: Fondateur de Mineo Games et développeur de jeux en réalité virtuelle
   author_intro: Quand j’étais ingénieur, je parvenais à livrer mes logiciels dans les délais. Mais sur mes propres jeux, j’avais toujours une mécanique de plus à ajouter. Les prototypes s’accumulaient dans mes dossiers.
   author_method: Aujourd’hui, je choisis ce que les joueurs pourront tester à la fin du sprint. Je découpe le travail en tâches et je compare mes estimations au temps réellement passé.
   author_result: Finie la dérive ! J’ai repris le contrôle de mon temps et de mes priorités.
-  author_launch: C’est comme ça qu’est né UGO. Je m’en suis même servi pour préparer son lancement.
-  included_title: Ce qui est inclus
+  review_context: "Le point quotidien en solo"
+  quote: "« Je pensais que c’était réservé aux équipes, mais l’utiliser pour moi seule booste à fond ma motivation et ma productivité. »"
+  review_source: "Avis sur Notion"
+  final: "Reprenez le contrôle du développement de votre jeu."
+  fit: "Vue entière"
+  detail: "Voir les détails"
+  close: "Fermer"
+  plan_note: "Faut-il un forfait Notion payant ?"
+  refund: "Conditions de remboursement"
+  terms: "Un seul achat. Des mises à jour à vie."
+  included_title: "Ce que vous obtenez avec UGO"
   included_points:
-    - Le modèle Notion complet avec toutes ses bases de données et tous ses modèles de pages
-    - Ma documentation sur les méthodes de travail et les outils que j’utilise
-    - Un projet d’exemple et des tutoriels pour préparer votre premier sprint
-    - Les mises à jour du modèle à vie
-  plan_note: Certaines fonctions nécessitent un forfait Notion payant.
+    - "Les 11 modules d’UGO dans un seul espace Notion"
+    - "Des bases déjà reliées pour suivre vos projets, jalons et tâches"
+    - "Un projet de jeu d’exemple avec son planning"
+    - "Des tutoriels pas à pas pour démarrer"
+    - "Ma documentation sur les méthodes et les outils que j’utilise"
   groups:
     - title: Concevoir
       art: design
       modules:
         - title: Game design document
           icon: document
-          text: Définissez le public de votre jeu et détaillez ses mécaniques, jusqu’à la hauteur du deuxième saut.
+          text: "Précisez le public, le genre et le nombre de joueurs. L’équipe peut s’y référer avant d’ajouter une mécanique."
           alt: Genre, nombre de joueurs et public visé pour le projet Our Dream Game
           width: 750
           height: 309
         - title: Base de connaissances PARA
           icon: library
-          text: Regroupez vos références d’animation et vos notes de test par thème pour les retrouver au prochain sprint.
+          text: "Classez vos références par domaine. Retrouvez, par exemple, les notes de level design au moment de construire le niveau."
           alt: Galerie de six ressources de jeu vidéo, dont le level design et le sound design
           width: 2016
           height: 1152
         - title: Journal quotidien
           icon: log
-          text: Gardez les retours du test d’aujourd’hui à côté des tâches de demain.
+          text: "En solo, notez ce qui vous bloque et la tâche à finir aujourd’hui. En équipe, servez-vous de ces notes pour préparer le point quotidien."
           alt: Question brise-glace et météo de l’équipe dans le Daily
           width: 1341
           height: 1378
@@ -221,7 +241,7 @@ fr:
           height: 153
         - title: Sprints et backlog
           icon: sprint
-          text: Placez le correctif du saut dans le sprint en cours et gardez le nouveau niveau pour plus tard.
+          text: "Répartissez le travail entre les sprints. Gardez les idées qui peuvent attendre dans le backlog."
           alt: Six sprints associés au jalon de préproduction
           width: 251
           height: 235
@@ -233,7 +253,7 @@ fr:
           height: 222
         - title: Suivi du temps et estimations
           icon: time
-          text: Comparez les heures prévues pour les contrôles du personnage au temps réellement passé.
+          text: "Comparez le temps prévu au temps passé. Si une tâche prend deux fois plus de temps que prévu, ajustez le prochain sprint."
           alt: Estimation de 3 jours et 3 heures pour le projet, dont 1 jour, 3 heures et 16 minutes déjà enregistrés
           width: 409
           height: 182
@@ -254,28 +274,30 @@ fr:
           height: 330
         - title: CRM et suivi commercial
           icon: people
-          text: Retrouvez les éditeurs qui ont reçu le build et programmez une relance pour chacun.
+          text: "Un éditeur a testé votre démo ? Retrouvez le dernier échange et fixez une date pour lui demander son avis."
           alt: Deux opportunités fictives avec une prochaine action et une date de relance
           width: 615
           height: 423
         - title: Performance des contenus
           icon: stats
-          text: Suivez les vues et les interactions des 30 derniers jours pour préparer votre prochaine publication. Les chiffres ci-dessous sont fictifs.
+          text: "Comparez les vues et les interactions sur 30 jours pour choisir le sujet de votre prochaine publication. Les chiffres de l’exemple sont fictifs."
           alt: Données fictives sur 30 jours avec 9 200 vues et 746 interactions
           width: 905
           height: 278
 
-  faq_title: Avant de choisir UGO
+  faq_title: "Questions fréquentes"
   faq:
+    - question: "Pourquoi ne pas créer mon propre espace Notion ?"
+      answer: "Vous pouvez créer ces bases vous-même. Avec UGO, les projets, les jalons et les tâches sont déjà reliés. Ouvrez un jalon pour voir les tâches qui restent, puis passez au calendrier pour repérer les conflits de dates."
     - question: Quand choisir TGO plutôt qu’UGO ?
-      answer: Pour une game jam ou un petit prototype, <a href="https://www.notion.com/templates/tiny-gamedev-organizer">Tiny GameDev Organizer</a> suffit souvent. Choisissez UGO si vous souhaitez aussi suivre plusieurs jalons, le temps passé et les échanges avec les éditeurs.
+      answer: "Pour une game jam ou un prototype court, <a href=\"https://www.notion.com/templates/tiny-gamedev-organizer\">Tiny GameDev Organizer</a> regroupe le game design, les notes et les tâches sur un tableau de bord. Choisissez UGO si vous devez aussi coordonner plusieurs jalons, comparer les estimations au temps passé ou suivre les échanges avec des éditeurs."
     - question: Par où commencer si je travaille en solo ?
-      answer: Ouvrez le projet d’exemple, créez votre propre projet et ajoutez une première tâche. Vous pourrez explorer les sprints et le suivi commercial plus tard.
+      answer: "Ouvrez le projet d’exemple, puis créez le vôtre. Choisissez ce qu’un joueur doit pouvoir tester à la fin de la semaine. Ajoutez les tâches nécessaires à ce test et gardez les autres idées dans le backlog."
     - question: Peut-on utiliser UGO en équipe ?
-      answer: Oui. Vous pouvez partager un projet, répartir les tâches et voir qui fait quoi.
+      answer: "Oui. Partagez le projet dans Notion et attribuez les tâches à chaque membre. Chacun peut voir qui fait quoi et signaler les blocages."
     - question: Puis-je adapter UGO à mes besoins ?
-      answer: Oui, c’est l’une des forces de Notion. Tout est personnalisable dans UGO, de la disposition de votre tableau de bord aux champs de vos fiches de bug.
+      answer: "Oui. Vous pouvez réorganiser votre tableau de bord, modifier les champs des fiches de bug et créer des vues adaptées à votre façon de travailler."
     - question: UGO fonctionne-t-il avec le plan gratuit de Notion ?
-      answer: Le cœur du système fonctionne avec le plan gratuit de Notion. Certaines automatisations natives et fonctions avancées peuvent nécessiter un plan Notion payant.
+      answer: "Oui, vous pouvez suivre vos projets et vos tâches avec le forfait gratuit. L’achat d’UGO ne comprend pas d’abonnement Notion. Certaines automatisations nécessitent un forfait payant. Pour définir des droits d’accès par fiche, il faut Notion Business ou Enterprise."
     - question: Comment demander un remboursement ?
-      answer: Vous pouvez demander un remboursement dans les 14 jours suivant l’achat sur Notion Marketplace. Si le remboursement est effectué, Notion supprime les copies du modèle ainsi que vos ajouts et modifications dans ces copies. Pour évaluer UGO, commencez avec les données d’exemple. <a href="https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund">Lire les conditions de Notion</a>.
+      answer: "Dans Notion Marketplace, ouvrez le menu « ••• » du modèle acheté et sélectionnez « Demander un remboursement » dans les 14 jours suivant l’achat. Si Notion vous rembourse, les copies du modèle et vos ajouts seront supprimés. Pour essayer UGO, utilisez d’abord le projet d’exemple. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Lire les conditions de Notion</a>."
