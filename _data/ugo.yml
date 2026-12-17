@@ -9,6 +9,7 @@ tour_sizes:
   board-proof: { width: 1776, height: 516 }
 
 en:
+  product_alt: UGO on desktop and mobile, with the content dashboard and project shortcuts
   hero_lead: "Everything feels urgent."
   hero_accent: "What comes first?"
   subtitle: "Fix a bug, finish a level or write your next devlog? UGO brings tasks, milestones and marketing together in one Notion template for solo game developers and studios."
@@ -18,9 +19,8 @@ en:
   rating_label: 5 out of 5 stars
   zoom: Enlarge
   dashboard_alt: UGO home with shortcuts to tasks, projects, milestones and the CRM
-  tour_link: "See the 3 steps"
-  tour_title: "<span>Your backlog keeps growing.</span> What actually makes it into your next build?"
-  tour_label: "Example · Vertical Slice"
+  tour_title: "Your backlog keeps growing. <em>What makes the next build?</em>"
+  tour_label: "Example <span class='ugo-gem' aria-hidden='true'></span> Vertical Slice"
   tour:
     - title: "Define the scope"
       text: "In this VR game, players need to spot a creature in an apartment. One mission is enough to test whether they notice the detection cue. The second level can wait."
@@ -33,21 +33,21 @@ en:
       caption: "Sprint timeline"
       alt: "September 2026 Gantt chart showing five tasks and the overlap between detection feedback and lighting"
     - title: "Track progress"
-      text: "The gameplay brief is done. The urgent review of what could block the build is still in progress. Finish that review before you start balancing the mission."
+      text: "The gameplay brief is done. Drag “Review vertical slice blockers” from To do to Doing. Check what could block the build before you start balancing the mission."
       image: board-proof
       caption: "Project progress"
       alt: "Project board with mission balancing to do, blocker review in progress and the gameplay brief done"
-  modules_title: 11 modules to build and launch your game
-  modules_intro: "Start with one project and a few tasks. Add the other modules at your own pace."
-  author_heading: Why I built UGO
+  modules_title: Everything to launch your game
+  modules_intro: "Choose from 11 modules. Start with one project and a few tasks."
+  author_heading: Why did I build UGO?
   author_role: Founder of Mineo Games and VR game developer
   author_intro: As a software engineer, I could deliver projects on time. With my own games, there was always one more feature to add. My folders filled up with unfinished prototypes.
   author_method: Now I decide what players will be able to try by the end of each sprint. I break the work into tasks and compare my estimates with the time each one actually takes.
   author_result: No more scope creep. I’m back in control of my time and priorities.
-  review_context: "Using the daily check-in solo"
+  review_context: "A word from a solo user"
   quote: "“I thought it was just for teams, but using it on my own really boosts my motivation and productivity.”"
-  review_source: "Notion review · Translated from French"
-  final: "Take back control of your game development."
+  review_source: "Notion review <span class='ugo-gem' aria-hidden='true'></span> Translated from French"
+  final: "Take control of your next build"
   fit: "Fit to screen"
   detail: "Show details"
   close: "Close"
@@ -57,7 +57,7 @@ en:
   included_title: "What you get with UGO"
   included_points:
     - "All 11 UGO modules in one Notion workspace"
-    - "Linked databases for projects, milestones and tasks"
+    - "Dashboards and linked databases across production, CRM and marketing"
     - "A sample game project with its production schedule"
     - "Step-by-step tutorials to get started"
     - "My documentation on the tools and workflows I use"
@@ -144,18 +144,19 @@ en:
       answer: "You can build these databases yourself. In UGO, projects, milestones and tasks are already linked. Open a milestone to see what’s left, then switch to the timeline to spot scheduling conflicts."
     - question: When should I choose TGO instead?
       answer: "For a game jam or a small prototype, <a href=\"https://www.notion.com/templates/tiny-gamedev-organizer\">Tiny GameDev Organizer</a> puts your game design document, notes and tasks on one dashboard. Choose UGO if you also need to coordinate milestones, compare estimates with time logged or follow up with publishers."
-    - question: Where do I start as a solo developer?
-      answer: "Explore the sample project, then create your own. Pick one thing a player should be able to test by the end of the week. Add the tasks that make that test possible and keep the other ideas in your backlog."
+    - question: Does UGO work with Notion's free plan?
+      answer: "Yes. You can manage projects and tasks on the free plan. UGO doesn’t include a Notion subscription. Some automations require a paid plan. Database page-level access rules require Notion Business or Enterprise."
+    - question: How do I request a refund?
+      answer: "Within 14 days of purchase, open the three-dot menu next to UGO on Notion Marketplace and select “Request refund”. If Notion issues a refund, it removes your copies and anything you added to them. Start with the sample project while you try UGO. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Read Notion’s refund policy</a>."
     - question: Can we use UGO as a team?
       answer: "Yes. Share the project in Notion and assign tasks to teammates. Everyone can see who’s doing what and flag blockers."
     - question: Can I customize UGO to fit my needs?
       answer: "Yes. Rearrange the dashboard, change the fields on a bug report or create views that fit how you work."
-    - question: Does UGO work with Notion's free plan?
-      answer: "Yes. You can manage projects and tasks on the free plan. UGO doesn’t include a Notion subscription. Some automations require a paid plan. Database page-level access rules require Notion Business or Enterprise."
-    - question: How do I request a refund?
-      answer: "Within 14 days of purchase, open the ••• menu next to your purchased template on Notion Marketplace and select “Request refund”. If Notion issues a refund, it removes your copies and anything you added to them. Start with the sample project while you try UGO. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Read Notion’s refund policy</a>."
+    - question: Where do I start as a solo developer?
+      answer: "Explore the sample project, then create your own. Pick one thing a player should be able to test by the end of the week. Add the tasks that make that test possible and keep the other ideas in your backlog."
 
 fr:
+  product_alt: UGO sur ordinateur et mobile, avec le tableau de bord et les raccourcis du projet
   hero_lead: "Tout semble urgent."
   hero_accent: "Par où commencer ?"
   subtitle: "Corriger un bug, finir un niveau ou écrire votre prochain devlog ? UGO réunit tâches, jalons et calendrier marketing dans un modèle Notion pour les développeurs solo et les studios."
@@ -165,9 +166,8 @@ fr:
   rating_label: 5 étoiles sur 5
   zoom: Agrandir
   dashboard_alt: Accueil UGO avec les raccourcis vers les tâches, les projets, les jalons et le CRM
-  tour_link: "Voir les 3 étapes"
-  tour_title: "<span>Votre backlog s’allonge.</span> Que gardez-vous pour la prochaine version jouable ?"
-  tour_label: "Exemple · Vertical Slice"
+  tour_title: "Votre backlog s’allonge. <em>Que garder pour la prochaine démo ?</em>"
+  tour_label: "Exemple <span class='ugo-gem' aria-hidden='true'></span> Vertical Slice"
   tour:
     - title: "Définissez le périmètre"
       text: "Dans ce jeu en réalité virtuelle, le joueur doit repérer une créature dans un appartement. Une seule mission suffit pour tester le signal de détection. Le deuxième niveau peut attendre."
@@ -180,21 +180,21 @@ fr:
       caption: "Calendrier du sprint"
       alt: "Diagramme de Gantt de septembre 2026 montrant les cinq tâches et le chevauchement de la détection et de l’éclairage"
     - title: "Suivez l’avancement"
-      text: "Le brief est terminé. La vérification des blocages est encore en cours et marquée urgente. Terminez-la avant de commencer l’équilibrage de la mission."
+      text: "Le brief est terminé. Faites glisser la tâche urgente de « To do » à « Doing ». Vérifiez ce qui pourrait bloquer la démo avant de commencer l’équilibrage de la mission."
       image: board-proof
       caption: "Avancement du projet"
       alt: "Tableau des tâches du projet, de l’équilibrage à faire au brief terminé"
-  modules_title: 11 modules pour créer et lancer votre jeu
-  modules_intro: "Commencez par un projet et quelques tâches. Ajoutez les autres modules à votre rythme."
-  author_heading: Pourquoi j’ai créé UGO
+  modules_title: Tout pour lancer votre jeu
+  modules_intro: "Choisissez parmi 11 modules. Commencez par un projet et quelques tâches."
+  author_heading: Pourquoi ai-je créé UGO ?
   author_role: Fondateur de Mineo Games et développeur de jeux en réalité virtuelle
   author_intro: Quand j’étais ingénieur, je parvenais à livrer mes logiciels dans les délais. Mais sur mes propres jeux, j’avais toujours une mécanique de plus à ajouter. Les prototypes s’accumulaient dans mes dossiers.
   author_method: Aujourd’hui, je choisis ce que les joueurs pourront tester à la fin du sprint. Je découpe le travail en tâches et je compare mes estimations au temps réellement passé.
   author_result: Finie la dérive ! J’ai repris le contrôle de mon temps et de mes priorités.
-  review_context: "Le point quotidien en solo"
+  review_context: "Le mot d’une utilisatrice solo"
   quote: "« Je pensais que c’était réservé aux équipes, mais l’utiliser pour moi seule booste à fond ma motivation et ma productivité. »"
   review_source: "Avis sur Notion"
-  final: "Reprenez le contrôle du développement de votre jeu."
+  final: "Reprenez la main sur votre prochaine démo"
   fit: "Vue entière"
   detail: "Voir les détails"
   close: "Fermer"
@@ -204,7 +204,7 @@ fr:
   included_title: "Ce que vous obtenez avec UGO"
   included_points:
     - "Les 11 modules d’UGO dans un seul espace Notion"
-    - "Des bases déjà reliées pour suivre vos projets, jalons et tâches"
+    - "Des tableaux de bord et des bases de données liées pour la production, le CRM et le marketing"
     - "Un projet de jeu d’exemple avec son planning"
     - "Des tutoriels pas à pas pour démarrer"
     - "Ma documentation sur les méthodes et les outils que j’utilise"
@@ -291,13 +291,13 @@ fr:
       answer: "Vous pouvez créer ces bases vous-même. Avec UGO, les projets, les jalons et les tâches sont déjà reliés. Ouvrez un jalon pour voir les tâches qui restent, puis passez au calendrier pour repérer les conflits de dates."
     - question: Quand choisir TGO plutôt qu’UGO ?
       answer: "Pour une game jam ou un prototype court, <a href=\"https://www.notion.com/templates/tiny-gamedev-organizer\">Tiny GameDev Organizer</a> regroupe le game design, les notes et les tâches sur un tableau de bord. Choisissez UGO si vous devez aussi coordonner plusieurs jalons, comparer les estimations au temps passé ou suivre les échanges avec des éditeurs."
-    - question: Par où commencer si je travaille en solo ?
-      answer: "Ouvrez le projet d’exemple, puis créez le vôtre. Choisissez ce qu’un joueur doit pouvoir tester à la fin de la semaine. Ajoutez les tâches nécessaires à ce test et gardez les autres idées dans le backlog."
+    - question: UGO fonctionne-t-il avec le plan gratuit de Notion ?
+      answer: "Oui, vous pouvez suivre vos projets et vos tâches avec le forfait gratuit. L’achat d’UGO ne comprend pas d’abonnement Notion. Certaines automatisations nécessitent un forfait payant. Pour définir des droits d’accès par fiche, il faut Notion Business ou Enterprise."
+    - question: Comment demander un remboursement ?
+      answer: "Dans Notion Marketplace, ouvrez le menu à trois points à côté d’UGO et sélectionnez « Demander un remboursement » dans les 14 jours suivant l’achat. Si Notion vous rembourse, les copies du modèle et vos ajouts seront supprimés. Pour essayer UGO, utilisez d’abord le projet d’exemple. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Lire les conditions de Notion</a>."
     - question: Peut-on utiliser UGO en équipe ?
       answer: "Oui. Partagez le projet dans Notion et attribuez les tâches à chaque membre. Chacun peut voir qui fait quoi et signaler les blocages."
     - question: Puis-je adapter UGO à mes besoins ?
       answer: "Oui. Vous pouvez réorganiser votre tableau de bord, modifier les champs des fiches de bug et créer des vues adaptées à votre façon de travailler."
-    - question: UGO fonctionne-t-il avec le plan gratuit de Notion ?
-      answer: "Oui, vous pouvez suivre vos projets et vos tâches avec le forfait gratuit. L’achat d’UGO ne comprend pas d’abonnement Notion. Certaines automatisations nécessitent un forfait payant. Pour définir des droits d’accès par fiche, il faut Notion Business ou Enterprise."
-    - question: Comment demander un remboursement ?
-      answer: "Dans Notion Marketplace, ouvrez le menu « ••• » du modèle acheté et sélectionnez « Demander un remboursement » dans les 14 jours suivant l’achat. Si Notion vous rembourse, les copies du modèle et vos ajouts seront supprimés. Pour essayer UGO, utilisez d’abord le projet d’exemple. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Lire les conditions de Notion</a>."
+    - question: Par où commencer si je travaille en solo ?
+      answer: "Ouvrez le projet d’exemple, puis créez le vôtre. Choisissez ce qu’un joueur doit pouvoir tester à la fin de la semaine. Ajoutez les tâches nécessaires à ce test et gardez les autres idées dans le backlog."

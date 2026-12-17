@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title">
   <title id="title">Production • Jalons validés</title>
-  <path id="top" fill="#E5E5E5" d="M8 45L72 12L136 45L72 79ZM39 44L65 62L107 36L95 30L65 48L52 38Z" fill-rule="evenodd"/>
-  <path id="middle" fill="#E5E5E5" d="M10 58L72 90L134 58L130 78L72 108L14 78Z"/>
+  <path id="top" fill="#edf4ff" d="M8 45L72 12L136 45L72 79ZM39 44L65 62L107 36L95 30L65 48L52 38Z" fill-rule="evenodd"/>
+  <path id="middle" fill="#edf4ff" d="M10 58L72 90L134 58L130 78L72 108L14 78Z"/>
   <path id="left-facet" fill="#3E82FC" d="M16 91L68 118V136L20 111Z"/>
   <path id="right-facet" fill="#FF384B" d="M128 91L76 118V136L124 111Z"/>
+  <path fill="#849abb" d="M72 90L134 58L130 78L72 108Z"/>
+  <path fill="#bdd0ed" d="M8 45L72 79L136 45L134 51L72 85L10 51Z"/>
+  <path fill="#649bff" d="M16 91L68 118L20 111Z"/>
+  <path fill="#db2142" d="M76 118L124 111L76 136Z"/>
 </svg>

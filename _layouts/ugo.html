@@ -12,14 +12,10 @@
           <p class="ugo-label">{{ site.data.ugo.name }}</p>
           <h1>{{ t.hero_lead }} <em>{{ t.hero_accent }}</em></h1>
           <p class="ugo-intro">{{ t.subtitle }}</p>
-          <div class="ugo-actions">
-            {% include ugo/cta.html %}
-            <a class="ugo-tour-link" href="#tour">{{ t.tour_link }} <span aria-hidden="true">↓</span></a>
-          </div>
+          {% include ugo/cta.html %}
           {% include ugo/proof.html %}
         </div>
         <a class="ugo-screen ugo-frame" href="{{ '/img/ugo/dashboard.webp' | relative_url }}" target="_blank" rel="noopener">
-          <span class="ds-frame ugo-frame__surface" aria-hidden="true"></span>
           <img src="{{ '/img/ugo/dashboard.webp' | relative_url }}" alt="{{ t.dashboard_alt }}" width="1440" height="1240" fetchpriority="high">
           <span class="ugo-screen__caption">
             <span>{{ site.data.ugo.name }}</span>
@@ -40,7 +36,6 @@
             <summary><span>0{{ forloop.index }}</span>{{ step.title }}</summary>
             <p>{{ step.text }}</p>
             <a class="ugo-screen ugo-frame" href="{{ '/img/ugo/' | append: step.image | append: '.png' | relative_url }}" target="_blank" rel="noopener">
-              <span class="ds-frame ugo-frame__surface" aria-hidden="true"></span>
               <img src="{{ '/img/ugo/' | append: step.image | append: '.png' | relative_url }}" alt="{{ step.alt }}" width="{{ size.width }}" height="{{ size.height }}" loading="lazy">
               <span class="ugo-screen__caption">
                 <span>{{ step.caption }}</span>
@@ -63,7 +58,7 @@
               <h3>{{ group.title }}</h3>
             </div>
             {% for item in group.modules %}
-            <details class="ugo-module">
+            <details class="ugo-module" data-module="{{ item.icon }}">
               <summary>
                 {% include ugo/icon.html icon=item.icon %}
                 {{ item.title }}
@@ -82,9 +77,9 @@
       </section>
 
       <figure class="ds-container ugo-review">
-        <p class="ugo-label">{{ t.review_context }}</p>
+        <span class="ds-badge">{{ t.review_context }}</span>
         <blockquote cite="{{ site.data.ugo.purchase_url }}">{{ t.quote }}</blockquote>
-        <figcaption><a href="{{ site.data.ugo.purchase_url }}" target="_blank" rel="noopener noreferrer">{{ t.review_source }} ↗</a></figcaption>
+        <figcaption><strong>Mélissa</strong> <span class="ugo-gem" aria-hidden="true"></span> <a href="{{ site.data.ugo.purchase_url }}" target="_blank" rel="noopener noreferrer">{{ t.review_source }} ↗</a></figcaption>
       </figure>
 
       <section class="ds-container ugo-author" aria-labelledby="author-title">
@@ -118,12 +113,13 @@
         </div>
         <div class="ugo-order">
           {% include ugo/cta.html %}
-          <a href="#ugo-faq-trigger-6">{{ t.plan_note }}</a>
-          <a href="#ugo-faq-trigger-7">{{ t.refund }}</a>
+          <a href="#ugo-faq-trigger-3">{{ t.plan_note }}</a>
+          <a href="#ugo-faq-trigger-4">{{ t.refund }}</a>
         </div>
       </section>
 
-      <section class="ds-container ugo-faq" id="faq">
+      <section class="ds-container ugo-faq ugo-frame" id="faq">
+        <div class="ds-frame ugo-frame__surface" aria-hidden="true"></div>
         <h2>{{ t.faq_title }}</h2>
         <div class="ds-accordion ds-accordion--flush" data-accordion>
           {% for item in t.faq %}
@@ -141,8 +137,15 @@
       </section>
 
       <section class="ds-container ugo-final">
-        <h2>{{ t.final }}</h2>
-        {% include ugo/cta.html %}
+        <div class="ugo-devices" role="img" aria-label="{{ t.product_alt | escape }}">
+          <img src="{{ '/img/ugo/cta-content.webp' | relative_url }}" alt="" loading="lazy" width="1280" height="800">
+          <img src="{{ '/img/ugo/cta-daily.webp' | relative_url }}" alt="" loading="lazy" width="384" height="768">
+          <img src="{{ '/img/ugo/cta-home.webp' | relative_url }}" alt="" loading="lazy" width="384" height="768">
+        </div>
+        <div>
+          <h2>{{ t.final }}</h2>
+          {% include ugo/cta.html %}
+        </div>
       </section>
     </main>
     <dialog class="ugo-viewer" aria-labelledby="ugo-image-title">
@@ -153,8 +156,11 @@
       </div>
       <div class="ugo-viewport"><img alt=""></div>
     </dialog>
+    {% include ugo/consent.html %}
     {% include footer.html %}
     {% include js.html %}
     <script src="{{ '/js/ugo.js' | relative_url }}?v={{ page.asset_version }}"></script>
+    <script src="{{ '/js/ugo-tour.js' | relative_url }}?v={{ page.asset_version }}"></script>
+    <script src="{{ '/js/ugo-analytics.js' | relative_url }}?v={{ page.asset_version }}"></script>
   </body>
 </html>

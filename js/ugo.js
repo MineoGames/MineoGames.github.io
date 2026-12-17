@@ -127,7 +127,7 @@
       } else {
         link.setAttribute('href', available);
         link.setAttribute('aria-haspopup', 'dialog');
-        link.setAttribute('aria-label', label+' · '+caption);
+        link.setAttribute('aria-label', label+', '+caption);
       }
     }
     new ResizeObserver(sync).observe(source);
@@ -136,13 +136,59 @@
       event.preventDefault();
       title.textContent = caption;
       image.alt = source.alt;
-      image.src = source.currentSrc || source.src;
+      const frame = link.querySelector('canvas:not([hidden])');
+      let url = source.currentSrc || source.src;
+      if (frame) {
+        try { url = frame.toDataURL(); } catch { /* Local file previews can block canvas export. */ }
+      }
+      image.src = url;
       setDetail(false);
       zoom.hidden = true;
       dialog.showModal();
       image.decode().then(() => {
         if (dialog.open) zoom.hidden = image.width >= image.naturalWidth - 1;
       }).catch(() => {});
+    });
+  });
+})();
+
+(() => {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (!motion.matches || !window.IntersectionObserver) return;
+  const quote = document.querySelector('.ugo-review blockquote');
+  if (quote) {
+    // Let the quote come into view before the two fragments arrive.
+    const arrival = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.intersectionRatio >= 0.45)) return;
+      arrival.disconnect();
+      quote.classList.replace('awaiting-entry', 'entering');
+    }, {threshold: 0.45});
+    quote.classList.add('awaiting-entry');
+    arrival.observe(quote);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!motion.matches) continue;
+      target.animate([{opacity: 0.3, translate: '0 16px', scale: '.985'}, {opacity: 1, translate: '0 0', scale: '1'}],
+        {duration: 440, delay: Number(target.dataset.stagger || 0), easing: 'ease-out', fill: 'backwards'});
+    }
+  });
+  document.querySelectorAll('.ugo-review, .ugo-author__frame, .ugo-devices').forEach(el => observer.observe(el));
+  document.querySelectorAll('.ugo-group__cover').forEach((el, i) => {
+    if (matchMedia('(min-width: 57rem)').matches) el.dataset.stagger = i * 95;
+    observer.observe(el);
+    el.addEventListener('pointermove', e => {
+      if (!motion.matches || e.pointerType !== 'mouse') return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--tilt-x', (0.5 - (e.clientY - r.top) / r.height) * 7 + 'deg');
+      el.style.setProperty('--tilt-y', ((e.clientX - r.left) / r.width - 0.5) * 8 + 'deg');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.removeProperty('--tilt-x');
+      el.style.removeProperty('--tilt-y');
     });
   });
 })();

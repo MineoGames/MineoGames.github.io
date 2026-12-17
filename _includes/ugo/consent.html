@@ -1,0 +1,12 @@
+{% assign french = false %}
+{% if lang == 'fr' %}{% assign french = true %}{% endif %}
+<aside id="ugo-consent" aria-labelledby="ugo-consent-title" hidden>
+  <div>
+    <strong id="ugo-consent-title">{% if french %}Cookies de mesure d’audience{% else %}Analytics cookies{% endif %}</strong>
+    <p>{% if french %}Avec votre accord, Google Analytics mesure les visites et les clics. Microsoft Clarity enregistre les interactions pour repérer les difficultés de navigation. Vous pouvez changer votre choix en bas de page.{% else %}With your permission, Google Analytics measures visits and clicks. Microsoft Clarity records interactions to identify navigation issues. Change your choice at the bottom of the page.{% endif %}</p>
+  </div>
+  <div>
+    <button type="button" value="no">{% if french %}Refuser{% else %}Decline{% endif %}</button>
+    <button type="button" value="yes">{% if french %}Accepter{% else %}Accept{% endif %}</button>
+  </div>
+</aside>

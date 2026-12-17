@@ -3,7 +3,12 @@
   <g transform="translate(0 5) rotate(45 72 72)">
     <path id="bleu" fill="#3E82FC" d="M37 1H69L58 17H37Z"/>
     <path id="rouge" fill="#FF384B" d="M75 1H107V17H64Z"/>
-    <path id="bague" fill="#E5E5E5" d="M37 23H107V34H37Z"/>
-    <path id="plume" fill="#E5E5E5" d="M38 40H106L122 74L79 143V89L100 56H44L65 89V143L22 74Z"/>
-  </g>
+    <path id="bague" fill="#edf4ff" d="M37 23H107V34H37Z"/>
+    <path id="plume" fill="#edf4ff" d="M38 40H106L122 74L79 143V89L100 56H44L65 89V143L22 74Z"/>
+    <path fill="#fff" d="M38 40H106L100 56H44Z"/>
+  <path fill="#b9c9e6" d="M22 74L44 56L65 89V143Z"/>
+  <path fill="#899dbf" d="M122 74L100 56L79 89V143Z"/>
+  <path fill="#ebf3ff" d="M22 74L65 89V143Z"/>
+  <path fill="#cad7ec" d="M122 74L79 89V143Z"/>
+</g>
 </svg>
