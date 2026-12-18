@@ -36,19 +36,19 @@ en:
 
   features_title: Discover the Power of TGO features
   features:
-    - icon: /img/tgo/feature-templates.png
-      width: 540
-      height: 540
+    - icon: /img/tgo/feature-templates.webp
+      width: 390
+      height: 390
       title: Built-in Templates for Seamless Development
       text: Utilize ready-to-fill entries like <strong>GDD, bug reports, and more.</strong> <strong>Team members</strong> can share their contact details, skills, and presence.
-    - icon: /img/tgo/feature-views.png
-      width: 440
-      height: 410
+    - icon: /img/tgo/feature-views.webp
+      width: 390
+      height: 390
       title: Smart Views for Enhanced Project Management
       text: Visualize your progress with <strong>priority lists, Kanban boards, calendars, and Gantt timelines.</strong>
-    - icon: /img/tgo/feature-automation.png
-      width: 393
-      height: 331
+    - icon: /img/tgo/feature-automation.webp
+      width: 390
+      height: 390
       title: Archive System and Automations
       text: Hide no more relevant data in another page <strong>without deleting it.</strong> <strong>TGO handles sub-items for you.</strong>
 
@@ -120,19 +120,19 @@ fr:
 
   features_title: Découvrez la puissance de TGO
   features:
-    - icon: /img/tgo/feature-templates.png
-      width: 540
-      height: 540
+    - icon: /img/tgo/feature-templates.webp
+      width: 390
+      height: 390
       title: Des modèles intégrés pour développer sans friction
       text: "Des fiches prêtes à remplir : <strong>GDD, rapports de bugs et bien d'autres.</strong> <strong>Vos coéquipiers</strong> y renseignent leurs coordonnées, compétences et disponibilités."
-    - icon: /img/tgo/feature-views.png
-      width: 440
-      height: 410
+    - icon: /img/tgo/feature-views.webp
+      width: 390
+      height: 390
       title: Des vues intelligentes pour piloter votre projet
       text: Suivez votre progression avec des <strong>listes de priorités, tableaux Kanban, calendriers et diagrammes de Gantt.</strong>
-    - icon: /img/tgo/feature-automation.png
-      width: 393
-      height: 331
+    - icon: /img/tgo/feature-automation.webp
+      width: 390
+      height: 390
       title: Archivage et automatisations
       text: Rangez ce qui n'est plus d'actualité <strong>sans rien supprimer.</strong> <strong>TGO gère les sous-éléments pour vous.</strong>
 
