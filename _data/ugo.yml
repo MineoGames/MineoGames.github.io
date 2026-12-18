@@ -148,7 +148,7 @@ en:
   faq_title: "Frequently asked questions"
   faq:
     - question: "Why not build my own Notion workspace?"
-      answer: "You can build these databases yourself. In UGO, projects, milestones and tasks are already linked. Open a milestone to see what’s left, then switch to the timeline to spot scheduling conflicts."
+      answer: "You can. I spent years building a Notion workspace where all the modules work together. With UGO, everything is ready to use. You can start with tasks today and open the CRM when you contact your first publisher. Every module is yours to customize."
     - question: When should I choose TGO instead?
       answer: "For a game jam or a small prototype, <a href=\"https://www.notion.com/templates/tiny-gamedev-organizer\">Tiny GameDev Organizer</a> puts your game design document, notes and tasks on one dashboard. Choose UGO if you also need to coordinate milestones, compare estimates with time logged or follow up with publishers."
     - question: Does UGO work with Notion's free plan?
@@ -157,8 +157,12 @@ en:
       answer: "Within 14 days of purchase, open the three-dot menu next to UGO on Notion Marketplace and select “Request refund”. If Notion issues a refund, it removes your copies and anything you added to them. Start with the sample project while you try UGO. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Read Notion’s refund policy</a>."
     - question: Can we use UGO as a team?
       answer: "Yes. Share the project in Notion and assign tasks to teammates. Everyone can see who’s doing what and flag blockers."
+    - question: "What is the PARA method and how does UGO use it?"
+      answer: "Tiago Forte’s PARA method organizes your work into Projects, Areas, Resources and Archives. In UGO, publishing your Steam page is a project. Marketing is an area you manage over time. Your launch checklist is a resource. Once the page is live, you can archive the project and reuse the checklist for your next game."
     - question: Can I customize UGO to fit my needs?
       answer: "Yes. Rearrange the dashboard, change the fields on a bug report or create views that fit how you work."
+    - question: "Can I get help if I get stuck?"
+      answer: "Yes. UGO includes documentation for every module. If you still need help, ask the <a href=\"https://discord.gg/dquReyq\">Mineo Games community on Discord</a>."
     - question: Where do I start as a solo developer?
       answer: "Explore the sample project, then create your own. Pick one thing a player should be able to test by the end of the week. Add the tasks that make that test possible and keep the other ideas in your backlog."
 
@@ -301,7 +305,7 @@ fr:
   faq_title: "Questions fréquentes"
   faq:
     - question: "Pourquoi ne pas créer mon propre espace Notion ?"
-      answer: "Vous pouvez créer ces bases vous-même. Avec UGO, les projets, les jalons et les tâches sont déjà reliés. Ouvrez un jalon pour voir les tâches qui restent, puis passez au calendrier pour repérer les conflits de dates."
+      answer: "Bien sûr. J’ai mis des années à créer un espace Notion où tous les modules sont reliés. Avec UGO, tout est déjà prêt. Vous pouvez commencer par gérer vos tâches et n’ouvrir le CRM que le jour où vous contactez votre premier éditeur. Chaque module reste entièrement personnalisable."
     - question: Quand choisir TGO plutôt qu’UGO ?
       answer: "Pour une game jam ou un prototype court, <a href=\"https://www.notion.com/templates/tiny-gamedev-organizer\">Tiny GameDev Organizer</a> regroupe le game design, les notes et les tâches sur un tableau de bord. Choisissez UGO si vous devez aussi coordonner plusieurs jalons, comparer les estimations au temps passé ou suivre les échanges avec des éditeurs."
     - question: UGO fonctionne-t-il avec le plan gratuit de Notion ?
@@ -310,7 +314,11 @@ fr:
       answer: "Dans Notion Marketplace, ouvrez le menu à trois points à côté d’UGO et sélectionnez « Demander un remboursement » dans les 14 jours suivant l’achat. Si Notion vous rembourse, les copies du modèle et vos ajouts seront supprimés. Pour essayer UGO, utilisez d’abord le projet d’exemple. <a href=\"https://www.notion.com/help/finding-templates-on-marketplace#request-a-refund\">Lire les conditions de Notion</a>."
     - question: Peut-on utiliser UGO en équipe ?
       answer: "Oui. Partagez le projet dans Notion et attribuez les tâches à chaque membre. Chacun peut voir qui fait quoi et signaler les blocages."
+    - question: "Qu’est-ce que la méthode PARA et comment UGO l’utilise-t-il ?"
+      answer: "La méthode PARA de Tiago Forte organise votre travail en quatre catégories (Projects, Areas, Resources, Archives). Dans UGO, publier votre page Steam est un projet. Le marketing est un domaine dont vous vous occupez sur la durée. Votre liste de vérifications avant publication est une ressource. Une fois la page en ligne, vous pouvez archiver le projet et réutiliser la liste pour votre prochain jeu."
     - question: Puis-je adapter UGO à mes besoins ?
       answer: "Oui. Vous pouvez réorganiser votre tableau de bord, modifier les champs des fiches de bug et créer des vues adaptées à votre façon de travailler."
+    - question: "Puis-je obtenir de l’aide si je suis bloqué ?"
+      answer: "Oui. Chaque module d’UGO est accompagné de sa documentation. Si vous ne trouvez pas la réponse, posez votre question à la <a href=\"https://discord.gg/dquReyq\">communauté Mineo Games sur Discord</a>."
     - question: Par où commencer si je travaille en solo ?
       answer: "Ouvrez le projet d’exemple, puis créez le vôtre. Choisissez ce qu’un joueur doit pouvoir tester à la fin de la semaine. Ajoutez les tâches nécessaires à ce test et gardez les autres idées dans le backlog."
