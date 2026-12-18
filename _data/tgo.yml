@@ -5,11 +5,13 @@
 
 name: Tiny GameDev Organizer
 purchase_url: https://tinyurl.com/tgo-website
+price_usd: 11
 
 en:
   cta_label: Get TGO Dashboard
   social_proof_label: TGO social proof
-  purchase_note: $11 - one-time payment - lifetime access
+  purchase_note: One-time purchase
+  access_note: Lifetime access
 
   hero_lead: Still losing hours trying
   hero_accent: to manage your<br>game project?
@@ -93,7 +95,8 @@ en:
 fr:
   cta_label: Obtenir le dashboard TGO
   social_proof_label: Preuves sociales TGO
-  purchase_note: 11 $ - paiement unique - accès à vie
+  purchase_note: Achat unique
+  access_note: Accès à vie
 
   hero_lead: Vous perdez encore des heures à
   hero_accent: gérer votre<br>projet de jeu ?

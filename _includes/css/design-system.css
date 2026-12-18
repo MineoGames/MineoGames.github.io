@@ -350,7 +350,7 @@ body.ds-textured::before {
   outline-offset: 2px;
 }
 
-/* Scroll affordance. Two CSS chevrons — no icon font, no border radius. */
+/* Shared scroll hint. */
 .ds-scroll-hint {
   display: inline-grid;
   justify-items: center;
@@ -369,10 +369,7 @@ body.ds-textured::before {
   outline-offset: 3px;
 }
 
-/* The double chevron from the art direction, inlined so currentColor drives it
-   and the hover keeps animating the colour. Ratio is the artwork's own 98:99.
-   aspect-ratio reserves the height up front, so the icon cannot render at full
-   viewport size while the stylesheet is still loading. */
+/* Keep the same aspect ratio as the inline icon. */
 .ds-scroll-hint__icon {
   display: block;
   width: 4.8rem;
@@ -470,15 +467,61 @@ body.ds-textured::before {
   color: var(--mg-color-text-muted);
 }
 
-/* Chevron, promoted from the TGO FAQ. Points down when the item is closed. */
-.ds-accordion__icon {
+a:is(.ds-button, .button) {
+  gap: var(--mg-space-3);
+}
+
+:is(.tgo-cta, .ugo-cta) p.ds-purchase-note {
+  margin: var(--mg-space-3) 0 0;
+  color: #fff;
+  font: 700 var(--mg-text-sm)/var(--mg-leading-body) var(--mg-font-body);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ds-gem,
+.ugo-gem {
+  display: inline-block;
+  width: .28em;
+  height: .28em;
+  vertical-align: .21em;
+  margin-inline: .22em;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* The folded V from the Mineo mark points right when collapsed. */
+.ds-accordion__icon,
+.ds-chevron,
+a:is(.ds-button, .button)::after {
+  display: inline-block;
   flex: 0 0 auto;
-  width: 1.2rem;
-  height: 1.2rem;
-  border-top: 0.25rem solid var(--mg-color-text);
-  border-left: 0.25rem solid var(--mg-color-text);
-  transform: rotate(225deg);
-  transition: transform var(--mg-transition-fast);
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  clip-path: polygon(0 21%, 49% 59%, 100% 21%, 94% 46%, 49% 80%, 5% 46%);
+  transform: rotate(-90deg);
+}
+a:is(.ds-button, .button)::after {
+  content: "";
+}
+.ds-chevron--external {
+  width: .8em;
+  height: .8em;
+  margin-left: .2em;
+  vertical-align: .05em;
+  transform: rotate(-135deg);
+}
+.ds-accordion__icon {
+  margin-left: auto;
+  transition: transform .18s ease-out;
+}
+.ds-accordion__trigger:is(:focus-visible, [aria-expanded="true"]),
+.ds-accordion__item[open] > .ds-accordion__trigger {
+  color: var(--mg-color-action-text);
+}
+@media (hover: hover) {
+  .ds-accordion__trigger:hover { color: var(--mg-color-action-text); }
 }
 
 /* Flush variant: rules between rows instead of a boxed surface, as on TGO.
@@ -514,8 +557,9 @@ body.ds-textured::before {
   content: "";
 }
 
-.ds-accordion--flush .ds-accordion__item[open] .ds-accordion__icon {
-  transform: rotate(45deg);
+.ds-accordion__trigger[aria-expanded="true"] .ds-accordion__icon,
+details[open] > summary .ds-accordion__icon {
+  transform: rotate(0deg);
 }
 
 .ds-accordion--flush .ds-accordion__panel {

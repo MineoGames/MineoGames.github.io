@@ -258,15 +258,9 @@ body.tgo {
   padding-inline: 3rem;
 }
 
-.tgo-cta__hint {
-  margin: 1.4rem 0 0;
-  color: rgba(229, 229, 229, 0.78);
-  font-size: var(--mg-text-sm);
-}
-
-.tgo-cta__hint::before {
-  margin-right: 1rem;
-  content: "\21B3";
+@media (max-width: 359px) {
+  .tgo-cta__access { display: block; }
+  .tgo-cta__access .ds-gem { display: none; }
 }
 
 /* Asymmetric by design, expressed as a proportion of the token to stay fluid.
@@ -654,13 +648,6 @@ body.tgo {
 .tgo .ds-accordion__panel p {
   max-width: var(--mg-measure);
   margin: 0;
-}
-
-/* The chevron itself now comes from .ds-accordion__icon, which defaults to the
-   closed direction. Here the state is scripted, so it reads aria-expanded
-   rather than [open]. */
-.tgo .ds-accordion__trigger[aria-expanded="true"] .ds-accordion__icon {
-  transform: rotate(45deg);
 }
 
 /* Layout, button shape and copyright type now come from the base footer. Only

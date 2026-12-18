@@ -34,7 +34,7 @@
           {% if step.preview and site.serving != true %}{% continue %}{% endif %}
           {% assign size = site.data.ugo.tour_sizes[step.image] %}
           <details class="ugo-step" name="tour" {% if forloop.first %}open{% endif %}>
-            <summary><span>0{{ forloop.index }}</span>{{ step.title }}</summary>
+            <summary><span>0{{ forloop.index }}</span>{{ step.title }} <span class="ds-accordion__icon" aria-hidden="true"></span></summary>
             <p>{{ step.text }}</p>
             <a class="ugo-screen ugo-frame" href="{{ '/img/ugo/' | append: step.image | append: '.png' | relative_url }}" target="_blank" rel="noopener">
               <img src="{{ '/img/ugo/' | append: step.image | append: '.png' | relative_url }}" alt="{{ step.alt }}" width="{{ size.width }}" height="{{ size.height }}" loading="lazy">
@@ -63,6 +63,7 @@
               <summary>
                 {% include ugo/icon.html icon=item.icon %}
                 {{ item.title }}
+                <span class="ds-accordion__icon" aria-hidden="true"></span>
               </summary>
               <p>{{ item.text }}</p>
               {% assign shot = '/img/ugo/modules/' | append: item.icon | append: '.webp' | relative_url %}
@@ -80,7 +81,7 @@
       <figure class="ds-container ugo-review">
         <span class="ds-badge">{{ t.review_context }}</span>
         <blockquote cite="{{ site.data.ugo.purchase_url }}">{{ t.quote }}</blockquote>
-        <figcaption><strong>Mélissa</strong> <span class="ugo-gem" aria-hidden="true"></span> <a href="{{ site.data.ugo.purchase_url }}" target="_blank" rel="noopener noreferrer">{{ t.review_source }} ↗</a></figcaption>
+        <figcaption><strong>Mélissa</strong> <span class="ugo-gem" aria-hidden="true"></span> <a href="{{ site.data.ugo.purchase_url }}" target="_blank" rel="noopener noreferrer">{{ t.review_source }} <span class="ds-chevron ds-chevron--external" aria-hidden="true"></span></a></figcaption>
       </figure>
 
       <section class="ds-container ugo-author" aria-labelledby="author-title">

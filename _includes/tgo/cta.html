@@ -1,5 +1,5 @@
 {% assign cta_lang = page.lang | default: 'en' %}{% assign cta = site.data.tgo[cta_lang] %}
 <div class="tgo-cta">
   <a class="ds-button ds-button--primary" href="{{ site.data.tgo.purchase_url }}" target="_blank" rel="noopener noreferrer">{{ cta.cta_label }}</a>
-  <p class="tgo-cta__hint">{{ cta.purchase_note }}</p>
+  <p class="ds-purchase-note">{{ site.data.tgo.price_usd }} USD <span class="ds-gem" aria-hidden="true"></span> {{ cta.purchase_note }} <span class="tgo-cta__access"><span class="ds-gem" aria-hidden="true"></span> {{ cta.access_note }}</span></p>
 </div>

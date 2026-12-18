@@ -66,11 +66,6 @@ body.ugo {
   padding-inline: var(--mg-space-5);
 }
 
-.ugo :is(header,main) .ugo-cta p {
-  margin-top: var(--mg-space-3);
-  font-weight: 700;
-}
-
 .ugo-proof, .ugo-offer a:not(.ds-button), .ugo-faq a {
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -196,15 +191,6 @@ body.ugo {
   --shape: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
   clip-path: var(--shape);
 }
-.ugo-gem {
-  display: inline-block;
-  width: .28em;
-  height: .28em;
-  vertical-align: .21em;
-  margin-inline: .22em;
-  background: currentColor;
-  transform: rotate(45deg);
-}
 .ugo-review figcaption > .ugo-gem { align-self: center; margin: 0; }
 .ugo .ugo-screen__caption, .ugo .ugo-example > span { display: none; }
 .ugo-screen[data-static] { cursor: auto; }
@@ -267,7 +253,7 @@ body.ugo {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .ugo-step { transition: border-color var(--mg-transition-fast); }
-  .ugo-step summary span { transition: color var(--mg-transition-fast); }
+  .ugo-step summary span:first-child { transition: color var(--mg-transition-fast); }
 }
 
 
@@ -482,7 +468,6 @@ body.ugo {
 .ugo main .ugo-step p { max-width: none; }
 .ugo .ugo-example[data-static] { display: block; }
 .ugo main .ugo-review { text-wrap: pretty; }
-.ugo .ugo-cta p { font-size: var(--mg-text-sm); }
 .ugo .ugo-hero .ugo-cta { width: fit-content; max-width: 100%; text-align: center; }
 .ugo .ugo-hero .ugo-proof { margin-top: var(--mg-space-4); }
 .ugo .ugo-step summary { padding-block: var(--mg-space-5); line-height: 1.3; }
@@ -736,27 +721,6 @@ html:has(.ugo-viewer[open]) { overflow: hidden; }
   .ugo .ugo-module summary:hover { background: var(--ugo-active); }
 }
 .ugo .ugo-faq .ds-accordion__trigger, .ugo .ugo-faq .ds-accordion__panel { padding-inline:1.2rem; }
-/* Folded V from the Mineo mark. */
-.ugo :is(.ugo-step, .ugo-module) summary::after,
-.ugo .ugo-faq .ds-accordion__icon {
-  content: "";
-  flex: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-left: auto;
-  border: none;
-  background: currentColor;
-  clip-path: polygon(0 21%, 49% 59%, 100% 21%, 94% 46%, 49% 80%, 5% 46%);
-  transform: rotate(-90deg);
-}
-.ugo :is(.ugo-step, .ugo-module)[open] summary::after,
-.ugo .ugo-faq [aria-expanded="true"] .ds-accordion__icon {
-  transform: rotate(0deg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ugo :is(.ugo-step, .ugo-module) summary::after,
-  .ugo .ugo-faq .ds-accordion__icon { transition: transform .18s ease-out; }
-}
 .ugo main .ugo-modules h2, .ugo main .ugo-modules-intro {text-align:center}
 .ugo main .ugo-modules-intro { margin:1.6rem auto 4rem; max-width:66ch; }
 .ugo-group__cover::before { background:radial-gradient(ellipse at 80% 75%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 55%),linear-gradient(120deg,#0d131e,#171e29); }
