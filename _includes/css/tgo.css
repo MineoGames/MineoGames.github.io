@@ -389,9 +389,7 @@ body.tgo {
   box-shadow: 0 1.6rem 3.6rem rgba(0, 0, 0, 0.28), 6rem 5rem 11rem -8rem rgba(255, 36, 66, 0.09);
 }
 
-/* Sized by height, not by a square box. The icons are 1.00, 1.07 and 1.19 in
-   ratio, so a square box plus object-fit letterboxed the widest one down to
-   109px tall against 130px for the first — it read as undersized. */
+/* The three objects share a transparent canvas centered on the card edge. */
 .tgo-feature__icon {
   position: absolute;
   z-index: 2;
@@ -400,7 +398,8 @@ body.tgo {
   display: block;
   width: auto;
   height: 13rem;
-  filter: drop-shadow(0 0 1.8rem rgba(255, 56, 75, 0.15)) drop-shadow(0 0 1.2rem rgba(47, 110, 229, 0.12));
+  --tgo-icon-shadow: drop-shadow(0 .3rem .1rem #405070) drop-shadow(0 .9rem 1rem #01030a99);
+  filter: var(--tgo-icon-shadow);
   transform: translateX(-50%);
 }
 
@@ -1145,11 +1144,10 @@ body.tgo {
   }
   .tgo-feature.is-tilting .tgo-feature__icon {
     translate: 0 -.5rem;
-    filter: drop-shadow(0 .8rem 1.5rem rgba(255, 56, 75, .24)) drop-shadow(0 0 1.8rem rgba(47, 110, 229, .2));
   }
   .tgo-feature:last-child.is-tilting { --spin: 14deg; }
   .tgo-feature.is-tilting:nth-child(2) .tgo-feature__icon {
-    filter: brightness(1.16) drop-shadow(0 .6rem 1.5rem rgba(47, 110, 229, .26));
+    filter: var(--tgo-icon-shadow) brightness(1.16);
   }
 
   .tgo-chevrons.in-view svg { animation: tgo-bounce 2.2s ease-in-out .45s 2; }
