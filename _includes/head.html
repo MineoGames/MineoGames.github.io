@@ -18,6 +18,7 @@
   <meta property="og:description" content="{{ meta_description | strip | escape }}">
   <meta property="og:type" content="website">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
+  {% if page.layout == "tgo" %}{% include tgo/metadata.html %}{% endif %}
   <meta name="creator" content="{{ site.organization }}">
 
   <!-- CSP: updated to include needed hosts and elements. -->
