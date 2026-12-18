@@ -526,12 +526,12 @@ body.tgo {
 
 .tgo-character {
   position: relative;
-  width: min(100%, 110rem);
+  width: min(calc(100vw - 15rem), 110rem);
   min-height: 79.5rem;
   margin: 4rem auto 0;
 }
 
-.tgo-character > img {
+.tgo-character__art {
   position: absolute;
   top: 0;
   left: 50%;
@@ -577,7 +577,7 @@ body.tgo {
 }
 
 .tgo-character__callout--left-bottom {
-  top: 44%;
+  top: 48%;
   left: 0;
   transform: rotate(-7deg);
 }
@@ -589,7 +589,7 @@ body.tgo {
 }
 
 .tgo-character__callout--right-bottom {
-  top: 47%;
+  top: 51%;
   right: 0;
   transform: rotate(9deg);
 }
@@ -779,6 +779,12 @@ body.tgo {
   .tgo-character__callout--right-bottom {
     right: 6rem;
   }
+}
+
+/* Leave room for longer French reviews at intermediate widths. */
+@media (min-width: 48.01rem) and (max-width: 72rem) {
+  .tgo-character__callout--left-bottom { top: 52%; }
+  .tgo-character__callout--right-bottom { top: 55%; }
 }
 
 @media (max-width: 60rem) {
@@ -1030,7 +1036,7 @@ body.tgo {
     gap: 1rem;
   }
 
-  .tgo-character > img {
+  .tgo-character__art {
     position: relative;
     top: auto;
     left: auto;
@@ -1097,3 +1103,128 @@ body.tgo {
 
 }
 
+/* TGO motion. The static layout also works without JS or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .tgo .awaiting-entry:not(:focus-within) { opacity: 0; }
+  .tgo-hero__lead, .tgo-hero__accent { animation: tgo-rise 380ms ease-out backwards; }
+  .tgo-hero__accent { animation-delay: 90ms; }
+  .tgo .ds-accordion__trigger { transition: color var(--mg-transition-fast); }
+  .tgo .ds-accordion__panel:not([hidden]) { animation: tgo-rise 170ms ease-out; }
+  @keyframes tgo-rise {
+    from { opacity: 0; translate: 0 .7rem; }
+  }
+
+  /* Same timing as UGO. Only the surface changes size, never the text or portrait. */
+  .tgo .ds-frame.is-opening {
+    --opening: 320ms cubic-bezier(.27,.64,.28,1);
+    --start: calc(50% - 5rem - var(--tgo-frame-overhang));
+  }
+  .tgo .ds-frame.is-opening::before { animation: tgo-open-start var(--opening); }
+  .tgo .ds-frame.is-opening::after { animation: tgo-open-end var(--opening); }
+  .is-opening > .tgo-frame__surface { animation: tgo-open-surface var(--opening); }
+  .tgo .ds-frame.is-opening > :not(.tgo-frame__surface) {
+    animation: tgo-open-content 320ms ease-out;
+  }
+  @keyframes tgo-open-start {
+    from { top: var(--start); left: var(--start); }
+  }
+  @keyframes tgo-open-end {
+    from { bottom: var(--start); right: var(--start); }
+  }
+  @keyframes tgo-open-surface {
+    from { inset: calc(50% - 5rem); }
+  }
+  @keyframes tgo-open-content {
+    0%, 40% { opacity: 0; }
+  }
+
+  .tgo-feature__icon {
+    transform: translateX(-50%) perspective(55rem) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg)) rotateZ(var(--spin, 0deg));
+    transition: transform 280ms ease-out, translate 280ms ease-out, filter 280ms ease-out;
+  }
+  .tgo-feature.is-tilting .tgo-feature__icon {
+    translate: 0 -.5rem;
+    filter: drop-shadow(0 .8rem 1.5rem rgba(255, 56, 75, .24)) drop-shadow(0 0 1.8rem rgba(47, 110, 229, .2));
+  }
+  .tgo-feature:last-child.is-tilting { --spin: 14deg; }
+  .tgo-feature.is-tilting:nth-child(2) .tgo-feature__icon {
+    filter: brightness(1.16) drop-shadow(0 .6rem 1.5rem rgba(47, 110, 229, .26));
+  }
+
+  .tgo-chevrons.in-view svg { animation: tgo-bounce 2.2s ease-in-out .45s 2; }
+  @keyframes tgo-bounce {
+    0%, 34%, 100% { translate: 0 0; }
+    10% { translate: 0 .9rem; }
+    19% { translate: 0 -.2rem; }
+    26% { translate: 0 .4rem; }
+  }
+
+  /* Highlights stay registered with the artwork at every responsive size. */
+  .tgo-character__art.in-view::before,
+  .tgo-character__art.in-view::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse 13% 3.6% at 43% 14%, #ff684d99, #ff102855 50%, transparent);
+    mix-blend-mode: screen;
+    animation: tgo-power 540ms ease-out;
+  }
+  .tgo-character__art.in-view::after {
+    background: radial-gradient(ellipse 14% 8% at 39% 35.5%, #ff806688, #ff243c44 55%, transparent);
+    animation-delay: 260ms;
+  }
+  @keyframes tgo-power {
+    0%, 100% { opacity: 0; }
+    32% { opacity: 1; }
+  }
+
+  .tgo-character__callout.in-view {
+    --drift: .45rem;
+    animation: tgo-drift 3.3s ease-in-out var(--phase, 0s) infinite alternate;
+  }
+  .tgo-character__callout--left-bottom { --phase: -2.7s; }
+  .tgo-character__callout--right-top { --phase: -3.8s; }
+  .tgo-character__callout--right-bottom { --phase: -1.2s; }
+  .tgo-character__callout.in-view:hover,
+  .tgo-character.is-still .tgo-character__callout.in-view { animation-play-state: paused; }
+  @keyframes tgo-drift {
+    from { translate: 0 calc(-1 * var(--drift)); }
+    to { translate: 0 var(--drift); }
+  }
+  @media (max-width: 48rem) {
+    .tgo-character__callout.in-view { --drift: .2rem; }
+  }
+}
+
+.tgo-character__art img { display: block; width: 100%; height: auto; }
+.tgo-motion-toggle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: none;
+  background: transparent;
+  color: var(--mg-color-text-muted);
+  cursor: pointer;
+}
+.tgo-motion-toggle::before {
+  content: "";
+  width: 1rem;
+  height: 1.4rem;
+  border-inline: .3rem solid currentColor;
+}
+.tgo-character.is-still .tgo-motion-toggle::before {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.tgo-motion-toggle:is(:focus-visible, :hover) { color: var(--mg-color-action-text); }
+@media (prefers-reduced-motion: reduce) {
+  .tgo-motion-toggle { display: none; }
+}

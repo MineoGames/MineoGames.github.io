@@ -140,6 +140,40 @@ body.ugo {
 }
 .ugo-frame::before { top: var(--corner-offset); left: var(--corner-offset); transform: rotate(180deg); }
 .ugo-frame::after { bottom: var(--corner-offset); right: var(--corner-offset); }
+@media (prefers-reduced-motion: no-preference) {
+  .ugo-frame.corners-waiting:not(:focus-within) { opacity: 0; }
+  .ugo-frame.corners-opening {
+    --open-motion: 320ms cubic-bezier(.27,.64,.28,1);
+    animation: ugo-open-window var(--open-motion);
+  }
+  /* Move the chamfered surface and both corners the same distance. */
+  .corners-opening > .ugo-frame__surface { animation: ugo-open-surface var(--open-motion); }
+  .corners-opening > :not(.ugo-frame__surface) { animation: ugo-open-content 320ms ease-out; }
+  .ugo-frame.corners-opening::before, .ugo-frame.corners-opening::after {
+    --direction: 1;
+    animation: ugo-open-corners var(--open-motion);
+  }
+  .ugo-frame.corners-opening::after { --direction: -1; }
+  @keyframes ugo-open-surface {
+    from { inset: calc(50% - var(--corner-size)); }
+    to { inset: 0; }
+  }
+  @keyframes ugo-open-corners {
+    from {
+      translate: calc(var(--direction) * (var(--half-width) - 100%))
+                 calc(var(--direction) * (var(--half-height) - 100%));
+    }
+    to { translate: 0 0; }
+  }
+  @keyframes ugo-open-window {
+    from { clip-path: inset(calc(50% - var(--corner-size) + var(--corner-offset) - 1px)); }
+    to { clip-path: inset(calc(var(--corner-offset) - 1px)); }
+  }
+  @keyframes ugo-open-content {
+    0%, 40% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+}
 
 /* One TGO hairline, including both chamfers, at all viewport widths. */
 .ugo-screen {
@@ -397,12 +431,11 @@ body.ugo {
 .ugo-faq .ds-accordion__panel { padding-top: var(--mg-space-4); }
 .ugo footer { margin: 0; }
 
-/* Use the same three disclosures inline on mobile, with the selected image alongside on desktop. */
+/* Use the same disclosures inline on mobile, with the selected image alongside on desktop. */
 @media (min-width: 60rem) {
   .ugo-steps {
     position: relative;
     min-height: min(calc(36vw + 5rem), 53rem);
-    grid-template-rows: repeat(3, auto);
     align-content: center;
   }
   .ugo-step { grid-column: 1; }
@@ -554,6 +587,19 @@ body.ugo {
   padding:clamp(2px,.34vw,5px);
 }
 .ugo-devices img:last-child {left:auto;right:0;transform:rotate(4deg)}
+@media (prefers-reduced-motion: no-preference) {
+  .ugo-devices img + img {
+    animation: ugo-phone-float 5.6s ease-in-out infinite;
+  }
+  .ugo-devices img:last-child { animation-delay: -2.1s; }
+  .ugo:has(.ugo-playback.is-paused) .ugo-devices img + img {
+    animation-play-state: paused;
+  }
+}
+@keyframes ugo-phone-float {
+  0%, 100% { translate: 0 1.5%; }
+  50% { translate: 0 -2.8%; }
+}
 @media(max-width:59.99rem){
   .ugo .ugo-final {max-width:66rem;grid-template-columns:100%;gap:3rem;padding:3rem clamp(1.8rem,5vw,4rem);text-align:center}
   .ugo-final .ugo-devices {grid-column:1;max-width:46rem;justify-self:center}
@@ -810,7 +856,7 @@ html:has(.ugo-viewer[open]) { overflow: hidden; }
 
 .ugo main .ugo-offer .ugo-terms {margin-top:1.8rem; margin-bottom:2.8rem; line-height:1.4}
 @media(min-width:60rem){
-  .ugo .ugo-steps {min-height:clamp(34rem,32vw,40rem)}
+  .ugo .ugo-steps {min-height:clamp(34rem,32vw,46rem)}
 }
 @media(max-width:59.99rem){
   .ugo main .ugo-review {padding-inline:3rem}
@@ -854,7 +900,39 @@ html:has(#ugo-consent:not([hidden])) {scroll-padding-bottom:16rem}
 }
 
 .ugo-screen [hidden] { display: none; }
+.ugo-screen img[src$="review-proof.png"] {
+  aspect-ratio: 1368 / 800;
+  object-fit: cover;
+  object-position: bottom;
+}
 .ugo-screen:has(canvas:not([hidden])) img { position: absolute; inset: 0; opacity: 0; }
 @media (hover: none) {
   .ugo .ugo-screen[href]:has(canvas) .ugo-screen__caption { top: auto; right: 4px; bottom: 3px; width: 18px; height: 18px; }
+}
+
+.ugo-tour .ugo-label { display: flex; align-items: center; gap: .55em; }
+.ugo-playback {
+  margin: -.6rem 0 -.6rem auto;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--mg-color-text-muted);
+}
+.ugo-playback::before {
+  content: "";
+  width: 1rem;
+  height: 1.2rem;
+  border-inline: .3rem solid currentColor;
+}
+.ugo-playback.is-paused::before {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.ugo-playback:is(:hover, :focus-visible) { color: var(--mg-color-link-hover); }
+@media (prefers-reduced-motion: reduce) {
+  .ugo-playback { display: none; }
 }

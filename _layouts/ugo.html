@@ -31,6 +31,7 @@
         <h2>{{ t.tour_title }}</h2>
         <div class="ugo-grid ugo-steps">
           {% for step in t.tour %}
+          {% if step.preview and site.serving != true %}{% continue %}{% endif %}
           {% assign size = site.data.ugo.tour_sizes[step.image] %}
           <details class="ugo-step" name="tour" {% if forloop.first %}open{% endif %}>
             <summary><span>0{{ forloop.index }}</span>{{ step.title }}</summary>

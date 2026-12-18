@@ -4,8 +4,9 @@ price_usd: 289
 
 author: Guillaume Escarieux
 tour_sizes:
-  scope-proof: { width: 1080, height: 548 }
+  priority-proof: { width: 1080, height: 548 }
   gantt1-proof: { width: 1456, height: 546 }
+  review-proof: { width: 1368, height: 1280 }
   board-proof: { width: 1776, height: 516 }
 
 en:
@@ -23,10 +24,10 @@ en:
   tour_label: "Example <span class='ugo-gem' aria-hidden='true'></span> Vertical Slice"
   tour:
     - title: "Define the scope"
-      text: "In this VR game, players need to spot a creature in an apartment. One mission is enough to test whether they notice the detection cue. The second level can wait."
-      image: scope-proof
+      text: "Can players spot the creature in VR? To test that, move two tasks from normal to high priority. Build the apartment mission and add the detection cue. Lighting and the second level can wait."
+      image: priority-proof
       caption: "Demo scope"
-      alt: "Demo checklist covering the apartment mission, detection cue and internal playtest"
+      alt: "The apartment mission and detection feedback move from normal to high priority. Lighting and the second level can wait."
     - title: "Plan the sprint"
       text: "The detection cue and the lighting pass overlap from September 11 to 15. Working solo? Move the lighting pass back so you can finish the higher-priority detection cue first."
       image: gantt1-proof
@@ -37,6 +38,12 @@ en:
       image: board-proof
       caption: "Project progress"
       alt: "Project board with mission balancing to do, blocker review in progress and the gameplay brief done"
+    - title: "Improve the next cycle"
+      preview: true
+      text: "Our Sprint 2 tasks show 130 hours logged against a current estimate of 98.5. The chart includes work outside the sprint. Check the 8.7 hours on July 11 before you cut scope for the next build."
+      image: review-proof
+      caption: "Sprint review · Studio preview"
+      alt: "Sprint 2 in Mineo Games’ workspace. The daily chart shows 130 logged hours in total, including sessions outside the sprint dates."
   modules_title: Everything to launch your game
   modules_intro: "Choose from 11 modules. Start with one project and a few tasks."
   author_heading: Why did I build UGO?
@@ -170,10 +177,10 @@ fr:
   tour_label: "Exemple <span class='ugo-gem' aria-hidden='true'></span> Vertical Slice"
   tour:
     - title: "Définissez le périmètre"
-      text: "Dans ce jeu en réalité virtuelle, le joueur doit repérer une créature dans un appartement. Une seule mission suffit pour tester le signal de détection. Le deuxième niveau peut attendre."
-      image: scope-proof
+      text: "Les joueurs repèrent-ils la créature en VR ? Pour le vérifier, passez deux tâches en priorité haute. Créez la mission dans l’appartement et ajoutez le signal de détection. L’éclairage et le deuxième niveau peuvent attendre."
+      image: priority-proof
       caption: "Périmètre de la démo"
-      alt: "Liste des éléments de la démo, dont la mission dans l’appartement, le signal de détection et le test interne"
+      alt: "La mission dans l’appartement et le signal de détection passent en priorité haute. L’éclairage et le deuxième niveau restent en priorité normale."
     - title: "Planifiez le sprint"
       text: "Du 11 au 15 septembre, le travail sur le signal de détection et les retouches d’éclairage se chevauchent. Si vous travaillez seul, décalez l’éclairage pour finir le signal en priorité."
       image: gantt1-proof
@@ -184,6 +191,12 @@ fr:
       image: board-proof
       caption: "Avancement du projet"
       alt: "Tableau des tâches du projet, de l’équilibrage à faire au brief terminé"
+    - title: "Améliorez le prochain cycle"
+      preview: true
+      text: "Les tâches de notre sprint 2 totalisent 130 h pour une estimation actuelle de 98,5 h. Le bilan inclut aussi le travail hors sprint. Avant de réduire le périmètre de la prochaine démo, vérifiez les 8,7 h du 11 juillet."
+      image: review-proof
+      caption: "Bilan de sprint · Aperçu du studio"
+      alt: "Sprint 2 de Mineo Games. Le graphique par jour détaille les 130 h enregistrées, y compris les sessions hors sprint."
   modules_title: Tout pour lancer votre jeu
   modules_intro: "Choisissez parmi 11 modules. Commencez par un projet et quelques tâches."
   author_heading: Pourquoi ai-je créé UGO ?

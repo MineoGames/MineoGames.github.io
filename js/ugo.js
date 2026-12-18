@@ -27,6 +27,20 @@
   var wideTour = window.matchMedia("(min-width: 60rem)");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  function revealContent(item) {
+    if (reduceMotion.matches || !item.animate) return;
+    item.animate(
+      [{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "0 0" }],
+      { duration: 220, easing: "ease-out" }
+    );
+  }
+
+  document.querySelectorAll(".ugo-module").forEach(function (module) {
+    module.addEventListener("toggle", function () {
+      if (module.open) module.querySelectorAll("p, .ugo-example").forEach(revealContent);
+    });
+  });
+
   document.querySelectorAll(".ugo-step").forEach(function (step) {
     step.querySelector("summary").addEventListener("click", function (event) {
       // Keep the preview pane populated on wide screens.
@@ -44,13 +58,7 @@
             step.scrollIntoView({ block: "start" });
           }
         }
-        if (reduceMotion.matches || !step.animate) return;
-        step.querySelectorAll("p, .ugo-screen").forEach(function (item) {
-          item.animate(
-            [{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "0 0" }],
-            { duration: 220, easing: "ease-out" }
-          );
-        });
+        step.querySelectorAll("p, .ugo-screen").forEach(revealContent);
       });
     });
   });
@@ -67,6 +75,7 @@
         var expanded = trigger.getAttribute("aria-expanded") === "true";
         trigger.setAttribute("aria-expanded", String(!expanded));
         panel.hidden = expanded;
+        if (!expanded) revealContent(panel);
       });
     });
   });
@@ -167,19 +176,52 @@
     arrival.observe(quote);
   }
 
+  // Reveal early enough that even a tall FAQ never leaves a large blank area.
+  const corners = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, boundingClientRect: rect} of entries) {
+      if (!isIntersecting) continue;
+      corners.unobserve(target);
+      target.classList.remove('corners-waiting');
+      if (!motion.matches || target.matches(':focus-within') || document.querySelector('.ugo-playback.is-paused')) continue;
+      target.style.setProperty('--half-width', rect.width / 2 + 'px');
+      target.style.setProperty('--half-height', rect.height / 2 + 'px');
+      target.classList.add('corners-opening');
+    }
+  }, {rootMargin: '-110px 0px'});
+  document.querySelectorAll('.ugo-author__frame, .ugo-faq').forEach(frame => {
+    frame.addEventListener('focusin', () => {
+      corners.unobserve(frame);
+      frame.classList.remove('corners-waiting', 'corners-opening');
+    }, {once: true});
+    frame.classList.add('corners-waiting');
+    corners.observe(frame);
+  });
+
+  const columns = [...document.querySelectorAll('.ugo-group')];
+  const stacked = matchMedia('(max-width: 56rem)');
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (!motion.matches) continue;
-      target.animate([{opacity: 0.3, translate: '0 16px', scale: '.985'}, {opacity: 1, translate: '0 0', scale: '1'}],
-        {duration: 440, delay: Number(target.dataset.stagger || 0), easing: 'ease-out', fill: 'backwards'});
+      if (!motion.matches || target.matches(':focus-within')) continue;
+      const column = columns.indexOf(target);
+      const stagger = column >= 0 && !stacked.matches;
+      const entrance = target.animate([
+        {opacity: stagger ? 0 : .3, translate: stagger ? '0 26px' : '0 14px'},
+        {opacity: 1, translate: '0 0'}
+      ], {
+        duration: stagger ? 600 : 440,
+        delay: stagger ? column * 140 : 0,
+        easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'backwards'
+      });
+      const skip = () => entrance.cancel();
+      target.addEventListener('focusin', skip, {once: true});
+      entrance.onfinish = () => target.removeEventListener('focusin', skip);
     }
   });
-  document.querySelectorAll('.ugo-review, .ugo-author__frame, .ugo-devices').forEach(el => observer.observe(el));
-  document.querySelectorAll('.ugo-group__cover').forEach((el, i) => {
-    if (matchMedia('(min-width: 57rem)').matches) el.dataset.stagger = i * 95;
-    observer.observe(el);
+  document.querySelectorAll('.ugo-group, .ugo-review, .ugo-devices, .ugo-offer > div')
+    .forEach(el => observer.observe(el));
+  document.querySelectorAll('.ugo-group__cover').forEach(el => {
     el.addEventListener('pointermove', e => {
       if (!motion.matches || e.pointerType !== 'mouse') return;
       const r = el.getBoundingClientRect();

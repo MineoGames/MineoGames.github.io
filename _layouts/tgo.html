@@ -88,7 +88,9 @@
           {% include tgo/cta.html %}
           {% include tgo/proof.html modifier="tgo-proof--conversion" %}
           <div class="tgo-character">
-            <img src="{{ '/img/tgo/Character.png' | relative_url }}?v={{ page.asset_version }}" width="563" height="979" loading="lazy" decoding="async" alt="">
+            <div class="tgo-character__art" aria-hidden="true">
+              <img src="{{ '/img/tgo/Character.png' | relative_url }}?v={{ page.asset_version }}" width="563" height="979" loading="lazy" decoding="async" alt="">
+            </div>
             {% for callout in t.callouts %}
             <div class="tgo-character__callout tgo-character__callout--{{ callout.position }}">
               <img src="{{ callout.avatar | relative_url }}" width="168" height="168" loading="lazy" decoding="async" alt="">
