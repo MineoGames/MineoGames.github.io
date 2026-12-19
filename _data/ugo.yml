@@ -6,7 +6,7 @@ author: Guillaume Escarieux
 tour_sizes:
   priority-proof: { width: 1080, height: 548 }
   gantt1-proof: { width: 1456, height: 546 }
-  review-proof: { width: 1392, height: 1712 }
+  review-proof: { width: 1832, height: 1516 }
   board-proof: { width: 1776, height: 516 }
 
 en:
@@ -39,11 +39,10 @@ en:
       caption: "Project progress"
       alt: "Project board with mission balancing to do, blocker review in progress and the gameplay brief done"
     - title: "Improve the next cycle"
-      preview: true
-      text: "We finished 2 of 4 items in Sprint 2. The 130 hours logged include subtasks and work outside the sprint. Before taking on more, estimate the time needed to finish the other two items."
+      text: "The detection cue took 28 hours instead of 21. The estimate left out 7 hours of VR playtesting. Next sprint, add a separate task for playtesting before scheduling the lighting pass."
       image: review-proof
-      caption: "Sprint review · Studio preview"
-      alt: "Mineo Games’ Sprint 2 review shows 2 items complete and 2 in progress, with 98.5 hours estimated and 130 logged, including time outside the sprint."
+      caption: "Sprint review · Vertical slice"
+      alt: "The detection cue used 133.3% of the estimate. The review notes account for the difference between 21 hours planned and 28 logged with 7 hours of VR playtesting."
   modules_title: Everything to launch your game
   modules_intro: "Choose from 11 modules. Start with one project and a few tasks."
   author_heading: Why did I build UGO?
@@ -196,11 +195,10 @@ fr:
       caption: "Avancement du projet"
       alt: "Tableau des tâches du projet, de l’équilibrage à faire au brief terminé"
     - title: "Améliorez le prochain cycle"
-      preview: true
-      text: "Au sprint 2, nous avons terminé 2 tâches sur 4. Les 130 h enregistrées incluent les sous-tâches et le travail hors sprint. Avant de vous engager sur la suite, estimez le temps nécessaire pour finir les deux autres."
+      text: "Le signal de détection a pris 28 h au lieu de 21 h. L’estimation ne couvrait pas les 7 h de tests en VR. Au prochain sprint, créez une tâche dédiée aux tests avant de planifier l’éclairage."
       image: review-proof
-      caption: "Bilan de sprint · Aperçu du studio"
-      alt: "Bilan du sprint 2 de Mineo Games. Deux éléments terminés et deux en cours, 98,5 h estimées et 130 h enregistrées, temps hors sprint compris."
+      caption: "Bilan de sprint · Vertical slice"
+      alt: "Le signal de détection a consommé 133,3 % du temps prévu. La note de bilan explique l’écart entre les 21 h prévues et les 28 h passées par 7 h de tests en VR."
   modules_title: Tout pour lancer votre jeu
   modules_intro: "Choisissez parmi 11 modules. Commencez par un projet et quelques tâches."
   author_heading: Pourquoi ai-je créé UGO ?

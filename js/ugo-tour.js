@@ -74,23 +74,14 @@
     }
   }
   // Pan from the four Sprint Review metrics to the status chart in the same capture.
-  function sprintReview(c, img, t, [hover]) {
+  function sprintReview(c, img, t) {
+    // Zoom in on the hours, estimate status and VR playtest note together.
     const {width, height} = c.canvas;
-    const pan = ease((t-2500)/1050) - ease((t-5750)/850);
-    const scale = 1 + .68*pan;
-    const w = width/scale, h = height/scale;
-    const left = (width-w)/2, top = pan*(img.naturalHeight-h);
-    c.drawImage(t >= 4300 && t < 5630 ? hover : img, left, top, w, h, 0, 0, width, height);
-
-    if (t > 3550 && t < 5750) {
-      // The blue In progress segment is at (810, 1390) in the 2x screenshot.
-      const travel = ease((t-3550)/750);
-      c.save();
-      c.globalAlpha = ease((t-3550)/220) * (1-ease((t-5510)/240));
-      pointer(c, (810-left)*scale + 260*(1-travel), (1390-top)*scale + 235*(1-travel), false);
-      c.restore();
-    }
+    const focus = ease((t-3000)/1150) - ease((t-6650)/1050);
+    const w = width - 816*focus, h = w*height/width;
+    c.drawImage(img, 684*focus, height-h, w, h, 0, 0, width, height);
   }
+
   function timeline(c,img,t) {
     // The screenshot uses 80 px per day. Extend the visible range for the label.
     c.fillStyle='white'; c.fillRect(0,0,1616,546);
@@ -180,9 +171,7 @@
     if (!ctx) continue;
     img.after(canvas);
     const review = kind === 'review';
-    const duration = review ? 6600 : 3900;
-    if (review) canvas.height = 1032;
-    const extras = review ? [new Image()] : [];
+    const duration = review ? 8900 : 3900;
     let id, replay, revision = 0, visible = false;
     function stop() {
       revision++;
@@ -198,7 +187,7 @@
       const start = performance.now();
       function tick(now) {
         const elapsed = Math.max(0, now - start);
-        paint(ctx, img, elapsed, extras);
+        paint(ctx, img, elapsed);
         canvas.hidden = false;
         if (elapsed < duration) id = requestAnimationFrame(tick);
         else replay = setTimeout(cycle, 1600);
@@ -211,8 +200,7 @@
       if (!visible || !step.open || reduced.matches || paused || document.hidden || viewer?.open) return;
       const current = revision;
       try {
-        if (review && !extras[0].src) extras[0].src = new URL('review-status.png', img.src).href;
-        await Promise.all([img, ...extras].map(frame => frame.decode()));
+        await img.decode();
       } catch { return; }
       if (current !== revision || img.naturalWidth !== +img.getAttribute('width')) return;
       cycle();
