@@ -865,9 +865,9 @@ html:has(#ugo-consent:not([hidden])) {scroll-padding-bottom:16rem}
 
 .ugo-screen [hidden] { display: none; }
 .ugo-screen img[src$="review-proof.png"] {
-  aspect-ratio: 1368 / 800;
+  aspect-ratio: 1392 / 1032;
   object-fit: cover;
-  object-position: bottom;
+  object-position: top;
 }
 .ugo-screen:has(canvas:not([hidden])) img { position: absolute; inset: 0; opacity: 0; }
 @media (hover: none) {

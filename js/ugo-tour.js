@@ -73,32 +73,21 @@
       c.globalAlpha=1;
     }
   }
-  // Two excerpts from the studio review, followed by the native chart tooltip.
-  function sprintReview(c, img, t, [estimate, day]) {
-    const scroll = ease((t-2500)/940);
+  // Pan from the four Sprint Review metrics to the status chart in the same capture.
+  function sprintReview(c, img, t, [hover]) {
     const {width, height} = c.canvas;
-    const cardHeight = estimate.naturalHeight;
-    const scale = height / (2 * cardHeight);
-    const offset = Math.round(scroll * height);
-    c.fillStyle = '#fff';
-    c.fillRect(0, 0, width, height);
+    const pan = ease((t-2500)/1050) - ease((t-5750)/850);
+    const scale = 1 + .68*pan;
+    const w = width/scale, h = height/scale;
+    const left = (width-w)/2, top = pan*(img.naturalHeight-h);
+    c.drawImage(t >= 4300 && t < 5630 ? hover : img, left, top, w, h, 0, 0, width, height);
 
-    // Keep the two original cards legible together, then pan to the full chart.
-    const inset = (width - width*scale)/2;
-    c.drawImage(estimate, inset, -offset, width*scale, height/2);
-    c.drawImage(img, 0, 0, width, cardHeight, inset, height/2-offset, width*scale, height/2);
-    const chartHeight = img.naturalHeight - cardHeight;
-    c.drawImage(t >= 4480 ? day : img, 0, cardHeight, width, chartHeight,
-      0, height-offset+(height-chartHeight)/2, width, chartHeight);
-
-    if (t > 3370) {
-      const travel = ease((t-3370)/1110);
+    if (t > 3550 && t < 5750) {
+      // The blue In progress segment is at (810, 1390) in the 2x screenshot.
+      const travel = ease((t-3550)/750);
       c.save();
-      c.globalAlpha = ease((t-3370)/260);
-      c.translate(1140-186*travel, 452-260*travel);
-      c.scale(.75,.75);
-      c.rotate(-.64);
-      pointer(c, 0, 0, false);
+      c.globalAlpha = ease((t-3550)/220) * (1-ease((t-5510)/240));
+      pointer(c, (810-left)*scale + 260*(1-travel), (1390-top)*scale + 235*(1-travel), false);
       c.restore();
     }
   }
@@ -191,9 +180,9 @@
     if (!ctx) continue;
     img.after(canvas);
     const review = kind === 'review';
-    const duration = review ? 4800 : 3900;
-    if (review) canvas.height = 800;
-    const extras = review ? [new Image(), new Image()] : [];
+    const duration = review ? 6600 : 3900;
+    if (review) canvas.height = 1032;
+    const extras = review ? [new Image()] : [];
     let id, replay, revision = 0, visible = false;
     function stop() {
       revision++;
@@ -222,9 +211,7 @@
       if (!visible || !step.open || reduced.matches || paused || document.hidden || viewer?.open) return;
       const current = revision;
       try {
-        extras.forEach((frame, i) => {
-          if (!frame.src) frame.src = new URL(i ? 'review-day.png' : 'review-estimate.png', img.src).href;
-        });
+        if (review && !extras[0].src) extras[0].src = new URL('review-status.png', img.src).href;
         await Promise.all([img, ...extras].map(frame => frame.decode()));
       } catch { return; }
       if (current !== revision || img.naturalWidth !== +img.getAttribute('width')) return;

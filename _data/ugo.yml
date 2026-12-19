@@ -6,7 +6,7 @@ author: Guillaume Escarieux
 tour_sizes:
   priority-proof: { width: 1080, height: 548 }
   gantt1-proof: { width: 1456, height: 546 }
-  review-proof: { width: 1368, height: 1280 }
+  review-proof: { width: 1392, height: 1712 }
   board-proof: { width: 1776, height: 516 }
 
 en:
@@ -40,10 +40,10 @@ en:
       alt: "Project board with mission balancing to do, blocker review in progress and the gameplay brief done"
     - title: "Improve the next cycle"
       preview: true
-      text: "Our Sprint 2 tasks show 130 hours logged against a current estimate of 98.5. The chart includes work outside the sprint. Check the 8.7 hours on July 11 before you cut scope for the next build."
+      text: "We finished 2 of 4 items in Sprint 2. The 130 hours logged include subtasks and work outside the sprint. Before taking on more, estimate the time needed to finish the other two items."
       image: review-proof
       caption: "Sprint review · Studio preview"
-      alt: "Sprint 2 in Mineo Games’ workspace. The daily chart shows 130 logged hours in total, including sessions outside the sprint dates."
+      alt: "Mineo Games’ Sprint 2 review shows 2 items complete and 2 in progress, with 98.5 hours estimated and 130 logged, including time outside the sprint."
   modules_title: Everything to launch your game
   modules_intro: "Choose from 11 modules. Start with one project and a few tasks."
   author_heading: Why did I build UGO?
@@ -197,10 +197,10 @@ fr:
       alt: "Tableau des tâches du projet, de l’équilibrage à faire au brief terminé"
     - title: "Améliorez le prochain cycle"
       preview: true
-      text: "Les tâches de notre sprint 2 totalisent 130 h pour une estimation actuelle de 98,5 h. Le bilan inclut aussi le travail hors sprint. Avant de réduire le périmètre de la prochaine démo, vérifiez les 8,7 h du 11 juillet."
+      text: "Au sprint 2, nous avons terminé 2 tâches sur 4. Les 130 h enregistrées incluent les sous-tâches et le travail hors sprint. Avant de vous engager sur la suite, estimez le temps nécessaire pour finir les deux autres."
       image: review-proof
       caption: "Bilan de sprint · Aperçu du studio"
-      alt: "Sprint 2 de Mineo Games. Le graphique par jour détaille les 130 h enregistrées, y compris les sessions hors sprint."
+      alt: "Bilan du sprint 2 de Mineo Games. Deux éléments terminés et deux en cours, 98,5 h estimées et 130 h enregistrées, temps hors sprint compris."
   modules_title: Tout pour lancer votre jeu
   modules_intro: "Choisissez parmi 11 modules. Commencez par un projet et quelques tâches."
   author_heading: Pourquoi ai-je créé UGO ?
