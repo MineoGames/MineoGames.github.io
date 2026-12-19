@@ -100,10 +100,11 @@ en:
           height: 153
         - title: Sprints & backlog
           icon: sprint
+          screenshot: /img/ugo/priority-proof.png
           text: "Plan the work for each sprint. Keep ideas that can wait in your backlog."
-          alt: Six sprints linked to the pre-production milestone
-          width: 251
-          height: 235
+          alt: "The apartment mission and detection cue have high priority. Lighting and level two have normal priority."
+          width: 1080
+          height: 548
         - title: Tasks & subtasks
           icon: tasks
           text: Break the build into steps and flag the issues blocking your playtest.
@@ -256,10 +257,11 @@ fr:
           height: 153
         - title: Sprints et backlog
           icon: sprint
+          screenshot: /img/ugo/priority-proof.png
           text: "Répartissez le travail entre les sprints. Gardez les idées qui peuvent attendre dans le backlog."
-          alt: Six sprints associés au jalon de préproduction
-          width: 251
-          height: 235
+          alt: "La mission et le signal de détection sont en priorité haute. L’éclairage et le second niveau restent en priorité normale."
+          width: 1080
+          height: 548
         - title: Tâches et sous-tâches
           icon: tasks
           text: Découpez la préparation du build en étapes et signalez les bugs qui bloquent les tests.

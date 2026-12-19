@@ -66,7 +66,8 @@
                 <span class="ds-accordion__icon" aria-hidden="true"></span>
               </summary>
               <p>{{ item.text }}</p>
-              {% assign shot = '/img/ugo/modules/' | append: item.icon | append: '.webp' | relative_url %}
+              {% assign shot = '/img/ugo/modules/' | append: item.icon | append: '.webp' %}
+              {% assign shot = item.screenshot | default: shot | relative_url %}
               <a class="ugo-example" href="{{ shot }}" target="_blank" rel="noopener">
                 <img src="{{ shot }}" alt="{{ item.alt | escape }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
                 <span>{{ t.zoom }} {% include ugo/zoom.html %}</span>
