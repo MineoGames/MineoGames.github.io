@@ -10,12 +10,12 @@ description: "Vermin Exterminator fonctionne désormais sur tous les casques Ste
 
 Dorénavant, tous les casques compatibles SteamVR peuvent être utilisés! Il est même possible de voir et customiser ses touches via le menu controller de SteamVR.
 
-<img src="https://imgur.com/3ze9GVR.gif" alt="Steam version" />
+<img src="/img/vermin-exterminator/steamvr-controls.gif" alt="Configuration des commandes de Vermin Exterminator dans le menu des manettes SteamVR." width="600" height="338" loading="lazy" />
 
 
 La version Oculus native reste toujours à disposition et inclus un remapping des touches intégré!
 
-<img src="https://imgur.com/IOP9qTl.gif" alt="Oculus version" />
+<img src="/img/vermin-exterminator/oculus-controls.gif" alt="Réattribution des commandes dans le menu intégré à la version Oculus de Vermin Exterminator." width="600" height="338" loading="lazy" />
 
 En plus de cela, il y a eu tout un tas d'améliorations et de corrections de bugs :
 * Des touches plus faciles (même touche pour le tir et le clic laser...)
