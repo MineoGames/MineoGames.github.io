@@ -1,0 +1,166 @@
+{
+  "scenes": [
+    {
+      "image": "/img/vermin-exterminator/apartment.jpg",
+      "clip": "/video/vermin-exterminator-apartment.mp4"
+    },
+    {
+      "image": "/img/vermin-exterminator/books.jpg",
+      "clip": "/video/vermin-exterminator-books.mp4"
+    },
+    {
+      "image": "/img/vermin-exterminator/pests.jpg",
+      "clip": "/video/vermin-exterminator-pests.mp4"
+    },
+    {
+      "image": "/img/vermin-exterminator/gauntlet.jpg",
+      "clip": "/video/vermin-exterminator-gauntlet.mp4"
+    },
+    {
+      "image": "/img/vermin-exterminator/spider.jpg",
+      "clip": "/video/vermin-exterminator-spider.mp4"
+    }
+  ],
+  "store": "https://mineogames.itch.io/vermin-exterminator",
+  "trailer": "https://youtu.be/P_mEp9Ki7vg",
+  "feature": "https://thegdwc.com/pages/game.php?game_guid=dc2987b6-f099-421d-936a-7919a3c7161b",
+  "badge": "/img/vermin-exterminator/GDWC_2021-Finalist_Badges-White-500x500-VR_Proto.png",
+  "fr": {
+    "status": "En développement",
+    "action": "Essayer sur itch.io",
+    "final_action": "Essayer le prototype sur itch.io",
+    "feature": "Finaliste GDWC 2021",
+    "prize": "Meilleur prototype VR",
+    "episodes": [
+      {
+        "label": "L’histoire",
+        "title": "La ville a besoin d’un dératiseur.",
+        "body": "En 2040, le dérèglement climatique pousse les animaux à chercher leur nourriture en ville. Quand ils s’installent chez les gens, c’est vous qu’on appelle.",
+        "close": "Les occupants ont quitté l’appartement. Alors, d’où vient ce bruit dans la chambre ?",
+        "alt": "Le faisceau de la lampe balaie un appartement plongé dans le noir."
+      },
+      {
+        "label": "La fouille en VR",
+        "title": "Le bruit vient de la bibliothèque.",
+        "body": "Vous tendez la main vers l’étagère. Vous retirez un livre, puis un autre. Chaque fois, vos doigts se rapprochent de ce qui se cache derrière.",
+        "close": "Et si ça vous saute dessus ? Gardez le livre en main. Vous pouvez vous en servir pour vous défendre.",
+        "alt": "Une main gantée retire un livre de la bibliothèque de la chambre."
+      },
+      {
+        "label": "Le bestiaire",
+        "title": "Combien vous en voyez ?",
+        "body": "Sur le coussin orange, il y en a un qui se cache plutôt mal. Et les autres ? Regardez entre les coussins, puis au-dessus du dossier.",
+        "close": "Rats, serpents, araignées… Certains détalent, d’autres vous attaquent. Et si vous perdez une araignée de vue, pensez à vérifier le plafond.",
+        "alt": "Des animaux se déplacent sur le canapé et entre les coussins."
+      },
+      {
+        "label": "Le gantelet",
+        "title": "Tout un arsenal au poignet.",
+        "body": "Votre collègue vous a fabriqué un gantelet. Pour changer d’arme, levez le poignet et actionnez le mécanisme de l’autre main.",
+        "close": "Essayez de le faire sans perdre l’araignée de vue.",
+        "alt": "Le joueur actionne le mécanisme du gantelet pour changer d’arme."
+      },
+      {
+        "label": "L’enquête",
+        "title": "Vous avez déjà vu une araignée de cette taille ?",
+        "body": "D’une intervention à l’autre, vous remarquez des couleurs inhabituelles, des bêtes plus grosses, plus agressives. Quelque chose les fait muter.",
+        "close": "Qu’est-ce qui se passe en ville ?",
+        "alt": "Une araignée surgit près de la table. Le joueur riposte avec son gantelet."
+      }
+    ],
+    "platform": "Le jeu nécessite un PC et un casque VR compatible OpenXR. Choisissez entre déplacement standard et téléportation dans le menu Gameplay.",
+    "controls": [
+      {
+        "title": "Déplacements",
+        "items": {
+          "Stick gauche": "Déplacez-vous en mode standard.",
+          "Stick droit": "Tournez par paliers. Vous pouvez régler l’angle dans le menu du jeu.",
+          "Téléportation": "Orientez le stick, visez votre destination avec la main et relâchez le stick pour vous téléporter."
+        }
+      },
+      {
+        "title": "Interactions",
+        "items": {
+          "Bouton Grip": "Manipulez le gantelet ou ouvrez une porte.",
+          "Gâchette": "Tirez ou cliquez sur le bouton que vous pointez avec le laser."
+        }
+      },
+      {
+        "title": "Réglages",
+        "items": {
+          "Deuxième bouton droit": "Ouvrez le menu pour régler les déplacements, la rotation, le son et les graphismes.",
+          "Deuxième bouton gauche": "Recentrez la vue. Selon vos réglages, le jeu ajuste aussi votre hauteur."
+        }
+      }
+    ]
+  },
+  "en": {
+    "status": "In development",
+    "action": "Try on itch.io",
+    "final_action": "Try the prototype on itch.io",
+    "feature": "GDWC 2021 finalist",
+    "prize": "Best VR Prototype",
+    "episodes": [
+      {
+        "label": "The story",
+        "title": "The city needs an exterminator.",
+        "body": "It’s 2040. A changing climate has driven hungry animals into the city. When they move into people’s homes, you’re the one they call.",
+        "close": "The tenants have cleared out. So what’s making that noise in the bedroom?",
+        "alt": "A flashlight sweeps through a dark apartment."
+      },
+      {
+        "label": "Searching in VR",
+        "title": "Something’s scratching behind the books.",
+        "body": "You reach for the shelf. One book, then another. Each time, your fingers get a little closer to whatever’s hiding back there.",
+        "close": "What if it jumps at you? Hang on to that book. You can use it to defend yourself.",
+        "alt": "A gloved hand takes a book from the bedroom shelf."
+      },
+      {
+        "label": "The pests",
+        "title": "How many can you spot?",
+        "body": "The one on the orange cushion is terrible at hiding. What about the others? Look between the cushions, then just above the backrest.",
+        "close": "Rats, snakes, spiders… Some bolt, others come straight at you. Lose sight of a spider? Check the ceiling.",
+        "alt": "Pests move across the sofa and between the cushions."
+      },
+      {
+        "label": "The gauntlet",
+        "title": "An arsenal on your wrist.",
+        "body": "Your partner built you a gauntlet. To switch weapons, raise your wrist and work the mechanism with your other hand.",
+        "close": "Try doing that without taking your eyes off the spider.",
+        "alt": "The player operates the gauntlet to switch weapons."
+      },
+      {
+        "label": "The investigation",
+        "title": "Ever seen a spider that big?",
+        "body": "From one call to the next, you notice strange colours. The pests are getting bigger and more aggressive. Something is making them mutate.",
+        "close": "What’s happening to the city?",
+        "alt": "A spider appears by the table. The player fires back with the gauntlet."
+      }
+    ],
+    "platform": "You’ll need a PC and an OpenXR-compatible VR headset. Choose smooth movement or teleportation in the Gameplay menu.",
+    "controls": [
+      {
+        "title": "Movement",
+        "items": {
+          "Left stick": "Move with the left stick in smooth movement mode.",
+          "Right stick": "Snap turn. You can adjust the angle in the game settings.",
+          "Teleportation": "Set your facing direction with the stick, aim with your hand and release the stick to teleport."
+        }
+      },
+      {
+        "title": "Interactions",
+        "items": {
+          "Grip button": "Use the gauntlet or open a door.",
+          "Trigger": "Fire or select the button you’re pointing at with the laser."
+        }
+      },
+      {
+        "title": "Settings",
+        "items": {
+          "Second button on the right controller": "Open the menu to adjust movement, turning, sound and graphics.",
+          "Second button on the left controller": "Recenter the view. Depending on your settings, the game also adjusts your height."
+        }
+      }
+    ]
+  }
+}

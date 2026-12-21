@@ -1,0 +1,141 @@
+/* Copyright Mineo Games 2026. All Rights Reserved. */
+.studio-hero, .vr-game {
+  --studio-gutter: max(6vw, (100vw - 1260px) / 2);
+  --studio-accent: var(--mg-color-brand);
+  --studio-blue: #2664e8;
+  --studio-red: #d51f3a;
+  background: #030609;
+  color: #fff;
+  overflow: clip;
+}
+.studio-hero, .vr-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding: 120px var(--studio-gutter) 95px;
+  min-height: clamp(580px, 93svh, 890px);
+  overflow: hidden;
+}
+.studio-hero > img, .vr-cover > img, .studio-hero::before, .vr-cover::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+}
+.studio-hero > img { object-position: 72% 45%; filter: brightness(1.33) saturate(1.05); transform: scale(1.09); }
+.studio-hero::before, .vr-cover::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(0deg,#030609, transparent 26%),linear-gradient(90deg,#01050dfd 1%,#030819d9 16%,#030717aa 36%,transparent 72%),linear-gradient(180deg,#00081aa6,transparent 35%);
+}
+.ds-home > #games {padding-top:clamp(88px,6vw,112px);mask-image:linear-gradient(transparent,black clamp(36px,4vw,82px))}
+.studio-hero small, .vr-game small {
+  display:flex;align-items:center;gap:12px;
+  font:800 13px/1.5 var(--mg-font-body);letter-spacing:.1em;text-transform:uppercase;
+}
+.studio-hero small::before,.vr-game small::before {
+  content:"";width:1em;aspect-ratio:107/111;background:var(--studio-accent);
+  clip-path:polygon(100% 53.5%,26.8% 0,0 100%);
+}
+.studio-hero h1,.vr-game :is(h1,h2,h3) {
+  font:700 clamp(55px,min(8.7vw,13.4vh),134px)/.96 var(--mg-font-display);
+  text-transform:uppercase;letter-spacing:-.01em;margin:19px 0 21px;
+}
+.studio-hero p {font-size:clamp(16px,1.35vw,22px);max-width:45ch;line-height:1.55;text-wrap:balance;color:#e5edfc}
+.studio-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.22vw,18px);max-width:500px}
+.studio-actions .ds-button,.vr-finish .ds-button {
+  --fill:var(--studio-blue);
+  min-height:56px;padding:10px 8px;gap:10px;border:0;color:white;
+  font-size:clamp(15px,1.2vw,18px);font-weight:800;background:var(--fill);
+  box-shadow:0 6px 26px color-mix(in srgb,var(--fill) 23%,transparent);
+}
+.studio-actions .ds-button + .ds-button,.vr-finish .ds-button {--fill:var(--studio-red)}
+.studio-actions .ds-button:is(:hover,:focus-visible),.vr-finish .ds-button:is(:hover,:focus-visible) {
+  color:white;text-decoration:none;
+  box-shadow:inset 0 0 0 2px #ffffff90,0 6px 24px color-mix(in srgb,var(--fill) 42%,transparent);
+}
+.studio-actions .ds-button::after,.vr-finish .ds-button::after {width:1.35em;height:1.35em}
+.studio-actions .trailer::before {content:"";background:white;clip-path:polygon(0 0,100% 50%,0 100%);height:.94em;width:.8em}
+
+/* Game covers and scene-by-scene gameplay. */
+.vr-game {padding-top:76px;--studio-light:103 221 76}
+.vr-game.shark-hunt {--studio-accent:#448bff;--studio-light:29 189 241}
+.vr-cover {min-height:clamp(344px,27.5vw,495px);padding-block:38px}
+.vr-cover::before {background:linear-gradient(0deg,#030609,transparent 25%),linear-gradient(90deg,#030609,#030609eb 24%,#030609aa 39%,transparent 59%)}
+.vr-cover img {object-position:calc(71.57% + min(24.4vw,634px)) center}
+.shark-hunt .vr-cover img {width:min(76vw,1410px);left:max(36vw,100% - 1410px);object-position:center top;mask-image:linear-gradient(90deg,transparent,black 38%);filter:brightness(1.43)}
+.vr-game small {color:color-mix(in srgb,var(--studio-accent) 65%,white)}
+.vr-game h1 {font-size:clamp(45px,5.15vw,80px);margin:14px 0}
+.vr-cover p {font-size:clamp(17px,1.42vw,22px);max-width:40ch;text-wrap:balance;margin-bottom:24px}
+.vr-cover .studio-actions {width:min(100%,clamp(420px,36vw,500px))}
+.vr-status {display:flex;align-items:center;gap:8px;font-size:14px;color:#d4deed;margin-top:17px}
+.vr-status span::before {content:"";display:inline-block;width:4px;height:4px;transform:rotate(45deg);background:#acbfd8;margin:0 12px 3px 4px}
+.vr-body {max-width:1460px;margin:auto;padding:0 min(6vw,85px) 60px}
+.vr-scene {display:grid;grid-template-columns:1fr 1.18fr;gap:8%;align-items:center;padding:clamp(38px,5.6vw,84px) 0;position:relative;isolation:isolate}
+.vr-scene:nth-child(odd) {grid-template-columns:1.18fr 1fr}
+.vr-scene:nth-child(odd) > div:first-child {grid-column:2;grid-row:1}
+.vr-scene::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 50% at 73% 50%,rgb(var(--studio-light) / .16),transparent);z-index:-1}
+.vr-scene:nth-child(odd)::before {transform:scaleX(-1)}
+.vr-scene + .vr-scene,.vr-guide {border-top:1px solid #ffffff21}
+.vr-game h2 {font-size:clamp(35px,3.8vw,56px);text-wrap:balance;line-height:1.03}
+.vr-body p {font-size:clamp(16px,1.28vw,19px);line-height:1.65;color:#d2dfef;margin:0 0 14px;text-wrap:pretty}
+.vr-scene:nth-child(5) p:last-child {font-weight:800;color:white}
+.vr-scene video,.vr-scene img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;outline:1px solid #ffffff26;outline-offset:-1px}
+.shark-hunt .vr-scene:is(:nth-child(3),:nth-child(4)) img {filter:brightness(1.45)}
+.vermin-exterminator .vr-scene:first-child video {mask-image:radial-gradient(ellipse 64% 66% at center,black 46%,transparent 99%)}
+.vr-clip {position:relative}
+.vr-clip button:not([hidden]) {position:absolute;display:grid;place-items:center;bottom:10px;right:10px;width:44px;height:44px;border:1px solid #ffffff70;background:#050910c9}
+.vr-clip button:hover {background:#0d1729;border-color:white}
+.vr-clip button::before {content:"";width:12px;height:14px;border-inline:3px solid white}
+.vr-clip button[data-paused=true]::before {background:white;clip-path:polygon(0 0,100% 50%,0 100%);border:none;margin-left:3px}
+.vr-finish,.vr-feature {display:flex;align-items:center;justify-content:center;gap:14px}
+.vr-finish {gap:clamp(40px,7vw,114px);border-top:1px solid #ffffff22;padding:35px 0}
+.vr-finish .ds-button {padding-inline:20px;font-size:16px}
+.vr-feature {color:white;font-weight:700}
+.vr-feature span span {display:block;font-weight:500;color:#9bc6ff}
+.shark-hunt .vr-feature img {border-radius:50%;width:64px;height:64px}
+.vr-guide {padding:24px 0}
+.vr-guide > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 4%;margin-top:30px}
+.vr-guide section {padding-left:18px;border-left:1px solid #ffffff33}
+.vr-guide h3 {font-size:30px;margin:0 0 12px}
+.vr-guide dt {font-size:15px;margin-top:12px}
+.vr-guide dd {font-size:14px;color:#c7d3e2}
+@media(min-width:2600px){
+  .vermin-exterminator .vr-cover img {left:50%;transform:translateX(-50%);width:2600px;mask-image:linear-gradient(90deg,transparent,black 18% 95%,transparent)}
+}
+@media(max-width:1099px){
+  .studio-actions .ds-button {font-size:14px;min-height:48px;gap:7px}
+  .vr-scene {gap:5%}
+  .vr-body p {font-size:15px}
+  .vr-cover {padding:26px 4.5vw;min-height:310px}
+}
+@media(max-width:780px){
+  .studio-hero,.vr-game {--studio-gutter:5vw}
+  .studio-hero {min-height:0;padding:calc(64px + clamp(241px,70vw,364px)) 5vw 44px}
+  .studio-hero > img {inset:64px 0 auto;height:clamp(302px,89vw,455px);object-position:92% center;transform:none}
+  .studio-hero::before {background:linear-gradient(180deg,transparent calc(64px + clamp(130px,40vw,235px)),#030609 calc(64px + clamp(282px,82vw,410px)))}
+  .studio-hero h1 {font-size:clamp(42px,14.8vw,88px)}
+  .studio-hero p {max-width:39ch}
+  .studio-actions .ds-button {padding:10px 5px}
+  .vr-game {padding-top:64px}
+  .vr-cover {display:block;padding:calc(43vw + 10px) 5vw 25px}
+  .vr-cover img {height:47vw;object-position:63.6% center}
+  .vr-cover::before {background:linear-gradient(transparent 27vw,#030609 46vw)}
+  .shark-hunt .vr-cover {padding-top:calc(47vw + 10px)}
+  .shark-hunt .vr-cover img {width:108%;height:54vw;left:0;mask-image:none}
+  .shark-hunt .vr-cover::before {background:linear-gradient(transparent 28vw,#030609 52vw)}
+  .vr-game h1 {font-size:min(12.4vw,70px)}
+  .vr-game small {font-size:11px}
+  .vr-status {font-size:clamp(12px,3.3vw,13px)}
+  .vr-scene,.vr-scene:nth-child(odd) {display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .vr-scene::before {inset:30% 0 0;background:radial-gradient(ellipse 60% 48% at center,rgb(var(--studio-light) / .15),transparent)}
+  .vr-finish {flex-direction:column;gap:20px}
+  .vr-finish .ds-button {width:100%;font-size:14px;padding-inline:8px}
+  .vr-guide > div {grid-template-columns:1fr}
+}
+@media(max-width:460px){
+  .vr-cover .studio-actions {grid-template-columns:1fr}
+}

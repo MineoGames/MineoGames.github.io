@@ -1,17 +1,19 @@
-    <!-- Intro Header -->
-    <header class="intro">
-        <div class="intro-body">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <h1 class="brand-title"><img class="brand-heading" src="{{ site.baseurl }}/img/LOGO-vertical.svg" width="162" height="162" alt="Mineo Games"></h1>
-                        <p class="intro-text">{{ site.t[page.lang].description }}<br>
-                        <a href="#games" class="ds-scroll-hint page-scroll">
-                            {% include icon-chevrons.html class="ds-scroll-hint__icon" %}
-                            <span class="sr-only">{{ site.t[page.lang].scroll_to_games }}</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+{% comment %}Copyright Mineo Games 2026. All Rights Reserved.{% endcomment %}
+<header class="studio-hero">
+  <img src="{{ '/img/intro-bg-1920.webp' | relative_url }}" alt="" fetchpriority="high">
+  <div>
+    {% if page.lang == 'fr' %}
+      <small>Studio indépendant</small>
+      <h1>L’immersion<br>à portée de main.</h1>
+      <p>Nous créons des jeux et des expériences sur&nbsp;mesure avec Unreal&nbsp;Engine, en&nbsp;VR comme sur&nbsp;écran.</p>
+    {% else %}
+      <small>Independent studio</small>
+      <h1>Immersion<br>at your fingertips.</h1>
+      <p>We build games and custom experiences with Unreal&nbsp;Engine, both in&nbsp;VR and on&nbsp;screen.</p>
+    {% endif %}
+    <div class="studio-actions">
+      <a class="ds-button page-scroll" href="#games">{% if page.lang == 'fr' %}Nos jeux{% else %}Our games{% endif %}</a>
+      <a class="ds-button page-scroll" href="#products">{% if page.lang == 'fr' %}Nos produits{% else %}Our products{% endif %}</a>
+    </div>
+  </div>
+</header>

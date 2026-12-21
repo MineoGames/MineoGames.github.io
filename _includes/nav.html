@@ -68,7 +68,7 @@
 				{% assign nav_urls = site.pages_list[page.lang].nav_urls %}
 				{% case page.layout %}
 				  {% when 'blog', 'post' %}{% assign nav_section = 'last-blog-post' %}
-				  {% when 'game' %}{% assign nav_section = 'games' %}
+				  {% when 'game', 'vr-game' %}{% assign nav_section = 'games' %}
 				  {% when 'tgo', 'ugo' %}{% assign nav_section = 'products' %}
 				{% endcase %}
 				{% for p in site.pages_list[page.lang].pages %}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+{% include head.html %}
+{% assign game = site.data.vr_games[page.ref] %}
+{% assign copy = game[page.lang] %}
+{% assign banner = site.data.game_banners[page.ref][page.lang] %}
+<body id="page-top">
+{% include nav.html %}
+<main class="vr-game {{ page.ref }}">
+  <header class="vr-cover">
+    <img alt="" fetchpriority="high" src="{{ '/img/' | append: page.img | relative_url }}">
+    <div>
+      <small>{{ banner.label }}</small>
+      <h1>{{ page.title }}</h1>
+      <p>{{ banner.description }}</p>
+      <div class="studio-actions">
+        <a class="ds-button trailer" href="{{ game.trailer }}" target="_blank" rel="noopener noreferrer">{% if page.lang == 'fr' %}Bande-annonce{% else %}Watch trailer{% endif %}</a>
+        <a class="ds-button" href="{{ game.store }}">{{ copy.action }}</a>
+      </div>
+      <div class="vr-status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20" aria-hidden="true"><path d="M3 7l2-2h14l2 2 1 9-2 2h-4l-3-3h-2l-3 3H4l-2-2z M6 10h2m8 0h2"/></svg>
+        PC VR · OpenXR <span>{{ copy.status }}</span>
+      </div>
+    </div>
+  </header>
+  <div class="vr-body">
+    {% for episode in copy.episodes %}
+    {% assign media = game.scenes[forloop.index0] %}
+    <section class="vr-scene">
+      <div>
+        <small>{{ episode.label }}</small>
+        <h2>{{ episode.title }}</h2>
+        <p>{{ episode.body }}</p>
+        <p>{{ episode.close }}</p>
+      </div>
+      {% if media.clip %}
+      <div class="vr-clip">
+        <video muted playsinline loop controls preload="none" poster="{{ media.image | relative_url }}" src="{{ media.clip | relative_url }}" aria-label="{{ episode.alt | escape }}"></video>
+        <button type="button" hidden data-paused="true" aria-label="{% if page.lang == 'fr' %}Lire{% else %}Play{% endif %} · {{ episode.title | escape }}"></button>
+      </div>
+      {% else %}
+      <img src="{{ media.image | relative_url }}" alt="{{ episode.alt | escape }}" loading="lazy" width="970" height="546">
+      {% endif %}
+    </section>
+    {% endfor %}
+    <div class="vr-finish">
+      <a class="vr-feature" href="{{ game.feature }}" target="_blank" rel="noopener noreferrer">
+        <img alt="" loading="lazy" width="88" height="88" src="{{ game.badge | relative_url }}">
+        <span>{{ copy.feature }}{% if copy.prize %}<span>{{ copy.prize }}</span>{% endif %}</span>
+        <i class="ds-chevron" aria-hidden="true"></i>
+      </a>
+      <a class="ds-button" href="{{ game.store }}">{{ copy.final_action }}</a>
+    </div>
+    <section class="vr-guide">
+      <h2>{% if page.lang == 'fr' %}Commandes et compatibilité{% else %}Controls and compatibility{% endif %}</h2>
+      <p>{{ copy.platform }}</p>
+      <div>
+      {% for group in copy.controls %}
+        <section>
+          <h3>{{ group.title }}</h3>
+          <dl>
+            {% for item in group.items %}
+            <dt>{{ item[0] }}</dt>
+            <dd>{{ item[1] }}</dd>
+            {% endfor %}
+          </dl>
+        </section>
+      {% endfor %}
+      </div>
+    </section>
+    {% if page.brevo_form %}
+      {% if page.lang == 'fr' %}
+        {% include subscribe-form.html locale="fr" title="S’inscrire à la newsletter" %}
+      {% else %}
+        {% include subscribe-form.html locale="en" title="Subscribe to the newsletter" %}
+      {% endif %}
+    {% endif %}
+  </div>
+</main>
+{% include cookie-consent.html %}
+{% include footer.html %}
+{% include js.html %}
+<script defer src="{{ '/js/game-scenes.js' | relative_url }}?v={{ page.asset_version }}"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"inLanguage":"{{ page.lang }}","gamePlatform":"PC VR","url":{{ page.url | absolute_url | jsonify }}}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+{
+  "scenes": [
+    {
+      "image": "/img/shark-hunt/pool.jpg"
+    },
+    {
+      "image": "/img/shark-hunt/shell.jpg",
+      "clip": "/video/shark-hunt-shell.mp4"
+    },
+    {
+      "image": "/img/shark-hunt/cave.jpg"
+    },
+    {
+      "image": "/img/shark-hunt/speargun.jpg"
+    },
+    {
+      "image": "/img/shark-hunt/boat.jpg"
+    }
+  ],
+  "store": "https://www.patreon.com/MineoGames/shop/54926",
+  "trailer": "https://youtu.be/1kWwF1yRNHA",
+  "feature": "https://youtu.be/iq_W01TK744",
+  "badge": "/img/shark-hunt/marcus.jpg",
+  "fr": {
+    "status": "Développement en pause",
+    "action": "Voir sur Patreon",
+    "final_action": "Accéder au prototype sur Patreon",
+    "feature": "Voir Marcus jouer à Shark Hunt",
+    "episodes": [
+      {
+        "label": "La piscine",
+        "title": "Et si vous accélériez ?",
+        "body": "Dans la piscine, pointez la main vers l’autre bord et inclinez le stick gauche. Vous avancez comme si vous battiez des pieds.",
+        "close": "Pour accélérer, faites un mouvement de brasse avec les bras. Un geste qui pourrait vous servir en pleine mer.",
+        "alt": "Dans la piscine, les deux mains du plongeur devant un panneau sur les perles."
+      },
+      {
+        "label": "La chasse au trésor",
+        "title": "Les deux mains prises.",
+        "body": "D’une main, vous ramassez un coquillage au fond de l’eau. De l’autre, vous glissez la lame de votre couteau pour l’ouvrir.",
+        "close": "Encore une perle blanche ? Les bleues sont bien plus rares.",
+        "alt": "Le plongeur saisit un coquillage parmi les coraux, couteau en main."
+      },
+      {
+        "label": "La grotte",
+        "title": "Vous le voyez ?",
+        "body": "Regardez entre les rochers, juste au-dessus des algues.",
+        "close": "Quand vous avez les yeux rivés sur un coquillage, qui surveille l’entrée de la grotte ?",
+        "alt": "Un requin passe devant l’ouverture de la grotte sous-marine."
+      },
+      {
+        "label": "Face au requin",
+        "title": "Le temps de recharger…",
+        "body": "À distance, vous pouvez tirer au harpon. Si vous ratez votre coup, il faut recharger.",
+        "close": "Si le requin est déjà sur vous, le couteau qui a servi à ouvrir le coquillage peut encore vous sauver la mise.",
+        "alt": "Une perle dans un coquillage ouvert, avec le couteau et le harpon à portée de main."
+      },
+      {
+        "label": "Le retour au bateau",
+        "title": "Encore une perle ?",
+        "body": "L’échelle du bateau est là, juste devant vous. En bas, il reste des coquillages à ouvrir.",
+        "close": "Vous remontez ou vous retentez votre chance ?",
+        "alt": "L’échelle du bateau vue sous l’eau, parmi les poissons jaunes."
+      }
+    ],
+    "platform": "Le prototype est en anglais. Pour y jouer, il vous faut un PC et un casque VR compatible OpenXR.",
+    "controls": [
+      {
+        "title": "Sur le bateau",
+        "items": {
+          "Stick gauche": "Déplacez-vous en mode standard.",
+          "Stick droit": "Tournez par paliers. Vous pouvez régler l’angle dans le menu du jeu.",
+          "Téléportation": "Appuyez sur l’un des sticks, choisissez votre orientation et visez avec la main. Relâchez pour vous téléporter."
+        }
+      },
+      {
+        "title": "Sous l’eau",
+        "items": {
+          "Avancer au stick gauche": "Inclinez le stick gauche pour avancer comme si vous battiez des pieds. Pointez la main dans la direction voulue.",
+          "Accélérer à la brasse": "Maintenez le premier bouton de l’une ou l’autre manette pendant le mouvement de brasse. Relâchez-le pour vous laisser glisser.",
+          "Stick droit": "Tournez par paliers."
+        }
+      },
+      {
+        "title": "Interactions",
+        "items": {
+          "Bouton Grip": "Saisissez ou lâchez un objet, ou agrippez-vous au décor.",
+          "Gâchette": "Tirez au harpon ou sélectionnez une option dans un menu.",
+          "Deuxième bouton gauche": "Ouvrez le menu pour régler les déplacements, la rotation, le son et les graphismes.",
+          "Bouton système gauche": "Recentrez la vue et ajustez la hauteur du décor à votre taille."
+        }
+      }
+    ]
+  },
+  "en": {
+    "status": "Development on hold",
+    "action": "View on Patreon",
+    "final_action": "Get the prototype on Patreon",
+    "feature": "Watch Marcus play Shark Hunt",
+    "episodes": [
+      {
+        "label": "The training pool",
+        "title": "Ready to pick up speed?",
+        "body": "Point your hand at the far end of the pool and tilt the left stick. You’ll swim forward as if you were kicking.",
+        "close": "Sweep your arms back in a breaststroke to speed up. You might need that extra burst out at sea.",
+        "alt": "The diver’s hands in front of a pearl guide in the training pool."
+      },
+      {
+        "label": "The treasure hunt",
+        "title": "Both hands full.",
+        "body": "You spot a shell on the seabed. Hold it steady in one hand and slip your knife into the gap with the other.",
+        "close": "Another white pearl? It’s the rare blue ones you’re after.",
+        "alt": "Knife in hand, the diver picks up a shell among the corals."
+      },
+      {
+        "label": "The cave",
+        "title": "Can you spot it?",
+        "body": "Look through the gap in the rocks, just above the kelp.",
+        "close": "While you’re busy prying that shell open, who’s watching the entrance?",
+        "alt": "A shark swims past the mouth of the underwater cave."
+      },
+      {
+        "label": "Face to face",
+        "title": "Time for a second shot?",
+        "body": "At a distance, you’ve got a speargun. Miss your shot and you’ll have to reload.",
+        "close": "If the shark closes in, that little knife you used to open shells might just save you.",
+        "alt": "A pearl inside an open shell, with a knife and speargun within reach."
+      },
+      {
+        "label": "Back to the boat",
+        "title": "Just one more?",
+        "body": "The boat ladder is right in front of you. Down below, there are still shells you haven’t opened.",
+        "close": "Climb aboard or dive back down for a blue one?",
+        "alt": "The boat ladder seen from underwater, surrounded by yellow fish."
+      }
+    ],
+    "platform": "The prototype is in English. You’ll need a PC and an OpenXR-compatible VR headset to play.",
+    "controls": [
+      {
+        "title": "On the boat",
+        "items": {
+          "Left stick": "Move with the left stick in smooth movement mode.",
+          "Right stick": "Snap turn. You can adjust the angle in the game settings.",
+          "Teleportation": "Press either stick, choose a direction and aim with your hand. Release to teleport."
+        }
+      },
+      {
+        "title": "Underwater",
+        "items": {
+          "Swim with the left stick": "Tilt the left stick to swim as if you were kicking. Point your hand in the direction you want to go.",
+          "Speed up with a breaststroke": "Hold the first button on either controller as you sweep your arms back. Release it to glide.",
+          "Right stick": "Snap turn."
+        }
+      },
+      {
+        "title": "Interactions",
+        "items": {
+          "Grip button": "Grab or release an object, or hold on to a surface to climb.",
+          "Trigger": "Fire the harpoon or select a menu option.",
+          "Second button on the left controller": "Open the menu to adjust movement, turning, sound and graphics.",
+          "Left system button": "Recenter the view and adjust the environment to your height."
+        }
+      }
+    ]
+  }
+}
