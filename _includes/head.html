@@ -17,7 +17,15 @@
   <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
   <meta property="og:description" content="{{ meta_description | strip | escape }}">
   <meta property="og:type" content="website">
-  {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
+  {% assign share_image = page.image %}
+  {% unless share_image %}
+    {% if page.layout == 'post' %}
+      {% assign share_image = site.topics[page.topic].image | default: site.default_image %}
+    {% elsif page.layout == 'default' %}
+      {% assign share_image = '/img/intro-bg.jpg' %}
+    {% endif %}
+  {% endunless %}
+  {% if share_image %}<meta property="og:image" content="{{ share_image | absolute_url | escape }}">{% endif %}
   {% if page.layout == "tgo" %}{% include tgo/metadata.html %}{% endif %}
   <meta name="creator" content="{{ site.organization }}">
 

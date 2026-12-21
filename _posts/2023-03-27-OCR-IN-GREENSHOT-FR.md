@@ -7,19 +7,19 @@ image: https://i.imgur.com/kMBDTLo.png
 topic: productivity
 description: "Ajoutez la reconnaissance de caractères à Greenshot, et extrayez le texte de n'importe quelle capture, document ou vidéo."
 ---
-# La puissance de l'OCR pour la productivité
+## La puissance de l'OCR pour la productivité
 
-## Introduction
+### Introduction
 
 OCR, ou reconnaissance optique de caractères, est une technologie qui permet la conversion de texte numérisé, manuscrit ou imprimé en format numérique. L'OCR présente de nombreux avantages, en particulier en ce qui concerne la productivité. En utilisant l'OCR, vous pouvez gagner beaucoup de temps en éliminant la nécessité de saisie manuelle de données. Dans ce post de blog, nous allons discuter de l'importance de l'OCR pour la productivité et comment ajouter la fonctionnalité OCR à Greenshot peut vous aider à gagner du temps.
 
-## OCR et productivité
+### OCR et productivité
 
 L'OCR peut changer la donne en matière de productivité. Il peut vous aider à gagner du temps et à augmenter l'efficacité en automatisant des tâches fastidieuses telles que la saisie de données, la prise de notes à partir de diapositives de présentation, etc. Au lieu de taper le texte d'un document numérisé, vous pouvez le numériser et utiliser l'OCR pour le convertir en format numérique. Ce processus permet non seulement de gagner du temps, mais également de réduire les risques d'erreurs pouvant survenir lors de la saisie manuelle de données.
 
 L'OCR peut également aider les entreprises à optimiser leurs workflow. Au lieu de traiter manuellement des factures ou des reçus, l'OCR peut extraire automatiquement les données de ces documents et les saisir dans les champs appropriés. Cela réduit la charge de travail des employés et aide les entreprises à traiter les documents plus rapidement.
 
-## Ajout de l'OCR dans Greenshot
+### Ajout de l'OCR dans Greenshot
 
 Greenshot est un outil de capture d'écran puissant qui vous permet de capturer des captures d'écran, de les annoter et de les partager avec d'autres personnes.
 
@@ -56,7 +56,7 @@ Il suffit de faire un `CTRL+V` et le texte est collé ! **C’est magique, n’e
 
 Vous pouvez créer autant d'options que vous le souhaitez si la copie dans le presse-papiers ne convient pas à vos besoins.
 
-## Conclusion
+### Conclusion
 
 L'OCR est une technologie puissante qui peut vous aider à gagner du temps et à augmenter votre productivité. En utilisant l'OCR, vous pouvez automatiser des tâches fastidieuses et optimiser votre travail.
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: DUNG BEETLE S-3
+title: "Dung Beetle à trois semaines de sa sortie"
 lang: fr
 ref: dungbeetle_s-3
 topic: games

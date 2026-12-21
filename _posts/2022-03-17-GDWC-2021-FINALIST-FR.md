@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Mineo Games featured in Atlangames yearly recap 2021"
+title: "Vermin Exterminator, finaliste du GDWC 2021 en VR"
 lang: fr
 ref: gdwc-2021-finalist
 image: https://i.imgur.com/faxQOS5.png

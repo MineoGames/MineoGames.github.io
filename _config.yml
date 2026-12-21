@@ -50,7 +50,7 @@ home:
 
 pages_list:
   en:
-    link: '/index'
+    link: '/'
     pages:
       Our games: 'games'
       Our products: 'products'

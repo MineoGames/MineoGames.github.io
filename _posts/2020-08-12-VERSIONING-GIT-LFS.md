@@ -6,23 +6,23 @@ ref: versioning_git_lfs
 topic: tech
 description: "Git handles the large binary assets a game carries badly. How we set up Git LFS to version a video game's sources."
 ---
-# The initial need
+## The initial need
 
 Like any software, a video games needs versioning as part of its development stack. **Git is the most flexible and popular Version Control System so we would like to use it.** Beware that Git is not perfect yet for game dev. Indeed, as it is local based, there mights be conflics on files that cannot be merged so it needs strong organization. But it is another topic.
 
-# Why Git LFS ?
+## Why Git LFS ?
 The problem we would like to address today is the repository size. The git repo recommended max size is 1GB. The public Git platforms block repos over 3GB in size. In practise, video games sources contain large artistic media so the limit is quickly reached.
 
 **This is where Git LFS (Large File Storage) enters.** It is an open-source Git extension that allows to make pointers in your repository that reference large files which are hosted elsewhere. It drastically reduces repository size. 
 
-# Building a long-term solution
+## Building a long-term solution
 
 The Git platforms (Github, Bitbucket) provide for free 1GB of Git Lfs, which wont be enough. So we have to host the LFS files ourselves. It could be done on a local server, but the cloud is not too expensive today and it will avoid space and backup questions.
 I found a guide made by Allan Edwardes to [host GIT LFS files on Amazon Web Service S3](https://alanedwardes.com/blog/posts/serverless-git-lfs-for-game-dev). I adapted his solution to host the files on OVH Object Storage instead ([a french provider that I trust more](https://www.ovh.com/world/)). 
 
 It is a Dotnet Core application that you can find here: [https://github.com/MineoGames/Estranged.Lfs](https://github.com/MineoGames/Estranged.Lfs). 
 
-## How does it work
+### How does it work
 The git repository is configured to send LFS files to GIT LFS SERVER that handles the logic and then send the data on OVH Object Storage.
 
 <img src="https://imgur.com/NzFfNlJ.png" alt="lfs add" style="width:45rem;"/>
@@ -32,9 +32,9 @@ The lfs server can be an application on your pc/ a server or it can be serverles
 
 This guide will show how to build the stack. Of course at the end, the developers will just have to clone the repo and push normally: it will be transparent to them! 
 
-## How to build the stack
+### How to build the stack
 
-### AWS CLI
+#### AWS CLI
 Before to use a complex stack, you should simply do simple operations with OVH and Amazon through the API client. OVH is S3-compatible which simplifies the process.
 This will include the process of creating accounts and getting credentials, etc.
 
@@ -50,7 +50,7 @@ Be sure that you can use the API for both AWS and OVH using profiles. Your .aws 
 
 <img src="https://imgur.com/CPDlOGj.png" alt="Credential file" style="width:40rem;"/>
 
-### Prepare the project
+#### Prepare the project
 When you are confident that you are able to work with both OVH and AWS with the CLI, you can build up the stack.
 
 1. Create an Object Storage in OVH
@@ -90,7 +90,7 @@ Commit and push this file.
 	
 You have now to choose if you want to host the server on your Pc/ a server or if you want to use a AWS Lambda to be serverless.	The first option is cheaper but needs to be deployed on every dev PC. The second option needs only one deployment (less effort), and is relatively cheap (pay on usage).
 	
-### Local Git Lfs Server
+#### Local Git Lfs Server
 
 To achieve this, you have to use the AspNet version of the solution: *hosting\Estranged.Lfs.Hosting.AspNet*.
 
@@ -120,7 +120,7 @@ To achieve this, you have to use the AspNet version of the solution: *hosting\Es
 
 	![image](https://user-images.githubusercontent.com/2952456/89806464-5e4cd800-db37-11ea-85bd-9ce724e7ee0e.png)
 
-### Serverless AWS Lambda
+#### Serverless AWS Lambda
 
 - **A prerequisite is to [install the dotnet-lambda global tool from AWS](https://github.com/aws/aws-extensions-for-dotnet-cli).**
 - **A prerequisite is to have created a S3 bucket to host the lambda function elements (stack modele, code build).**
@@ -173,7 +173,7 @@ To achieve this, you have to use the Lambda version of the solution: *hosting\Es
 	
 	<img src="https://imgur.com/4EpjD1x.png" alt="files pushed seen in server" style="max-width:75rem;"/>	<img src="https://imgur.com/P236mz3.png" alt="Size not affected by large files" style="max-width:25rem;"/>
 
-#### Authentication method
+##### Authentication method
 With the current configuration, the authentication is user/password, same used by everyone. The solution allows to use Github or Bitbucket configuration. 
 - Go to the [AWS Console panel](https://eu-west-1.console.aws.amazon.com/cloudformation/home), open the stack, and edit the lambda function
 
@@ -189,7 +189,7 @@ Change lambda function env variables:
 
 <img src="https://imgur.com/fDkzqtw.png" alt="var" style="max-width:80rem;"/>
 
-# EDIT : Create a back-up plan
+## EDIT : Create a back-up plan
 
 I strongly recommend to make some backup of your data, even the cloud can get down.
 
@@ -198,7 +198,7 @@ Follow [this method](https://docs.ovh.com/gb/en/public-cloud/sync-object-contain
 
 *NB:* The article is not up to date: now we don't need to precise the number of the region anymore.
 
-# End word
+## End word
 We have now an easy long-term solution that allows use to use git without worrying about size limit.
 It would be easier if we could have Lambda functions in OVH to unify the stack. 
 

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "SHARK HUNT ALPHA"
+title: "Shark Hunt : lancement de la version alpha"
 lang: fr
 ref: sh_alpha_launch
 topic: games
