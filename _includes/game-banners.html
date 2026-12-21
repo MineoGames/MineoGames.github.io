@@ -1,0 +1,44 @@
+{% comment %}Copyright Mineo Games 2026. All Rights Reserved.{% endcomment %}
+<section id="games" class="content-section text-center">
+    <h2 class="section-title">{{ include.title }}</h2>
+    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+        <defs>
+            <filter id="mg-shark-light" color-interpolation-filters="sRGB">
+                <feComponentTransfer>
+                    <feFuncR type="gamma" amplitude="1.03" exponent=".74" />
+                    <feFuncG type="gamma" amplitude="1.07" exponent=".74" />
+                    <feFuncB type="gamma" amplitude="1.08" exponent=".74" />
+                </feComponentTransfer>
+            </filter>
+        </defs>
+    </svg>
+    {% for game in site.games %}
+        {% assign slug = game.slug %}
+        {% assign art = site.data.game_banners[slug] %}
+        {% assign copy = art[page.lang] %}
+        {% assign destination = game.page[page.lang] %}
+        {% if destination %}<a class="game-banner-link" href="{{ site.baseurl }}{{ destination }}">{% endif %}
+            <article class="game-banner game-banner--{{ game.slug }}">
+                {% if art %}
+                    {% comment %}Extend the top edge of the source behind the foreground crop.{% endcomment %}
+                    <img class="game-banner__bleed" src="{{ site.baseurl }}/img/{{ art.src }}"
+                        width="{{ art.width }}" height="{{ art.height }}" loading="lazy" decoding="async" alt="">
+                    <img class="game-banner__image" src="{{ site.baseurl }}/img/{{ art.src }}"
+                        {% if slug == "shark-hunt" %}style="filter:url(#mg-shark-light)"{% endif %}
+                        width="{{ art.width }}" height="{{ art.height }}" loading="lazy" decoding="async" alt="">
+                {% else %}
+                    <img class="game-banner__image" src="{{ site.baseurl }}/img/{{ game.img }}-1850.webp"
+                        width="{{ game.img_width }}" height="{{ game.img_height }}" loading="lazy" decoding="async" alt="">
+                {% endif %}
+                <div class="game-banner__content">
+                    {% if copy %}<p class="game-banner__label">{{ copy.label | escape }}</p>{% endif %}
+                    <h3>{{ game.name | escape }}</h3>
+                    {% if copy %}<p class="game-banner__description">{{ copy.description | escape }}</p>{% endif %}
+                    {% if destination %}
+                        <span class="game-banner__action">{{ include.cta }} <span class="ds-chevron" aria-hidden="true"></span></span>
+                    {% endif %}
+                </div>
+            </article>
+        {% if destination %}</a>{% endif %}
+    {% endfor %}
+</section>

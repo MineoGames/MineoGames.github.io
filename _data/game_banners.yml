@@ -1,0 +1,22 @@
+# Copyright Mineo Games 2026. All Rights Reserved.
+vermin-exterminator:
+  src: vermin-exterminator-1850.webp
+  width: 1850
+  height: 200
+  fr:
+    label: Dératisation en VR
+    description: Ça bouge dans le tiroir… Cap de l’ouvrir ?
+  en:
+    label: Pest control in VR
+    description: Something’s moving inside that drawer. Dare to open it?
+
+shark-hunt:
+  src: shark-hunt/screen4.png
+  width: 2560
+  height: 1400
+  fr:
+    label: Chasse au trésor en VR
+    description: Vous cherchez des perles rares. Le requin, lui, vous cherche.
+  en:
+    label: VR treasure hunt
+    description: You’re hunting for rare pearls. The shark is hunting you.

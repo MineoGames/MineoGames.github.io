@@ -660,13 +660,13 @@ details[open] > summary .ds-accordion__icon {
   outline-offset: -6px;
 }
 
-.ds-home .product-banner__action {
+.ds-home :is(.game-banner__action, .product-banner__action) {
   position: relative;
   gap: 10px;
   min-height: 40px;
 }
 
-.ds-home .product-banner__action::after {
+.ds-home :is(.game-banner__action, .product-banner__action)::after {
   content: "";
   position: absolute;
   inset: auto 0 2px;
@@ -675,22 +675,22 @@ details[open] > summary .ds-accordion__icon {
   transform-origin: left;
 }
 
-.product-banner-link:is(:hover, :focus-visible, :active) .product-banner__action {
+:is(.game-banner-link, .product-banner-link):is(:hover, :focus-visible, :active) :is(.game-banner__action, .product-banner__action) {
   --cta-travel: 6px;
   --cta-scale: 1.09;
 }
 
-.product-banner-link:is(:focus-visible, :active) .product-banner__action,
-.product-banner-link .product-banner__action:hover {
+:is(.game-banner-link, .product-banner-link):is(:focus-visible, :active) :is(.game-banner__action, .product-banner__action),
+:is(.game-banner-link, .product-banner-link) :is(.game-banner__action, .product-banner__action):hover {
   --cta-travel: 13px;
   --cta-scale: 1.16;
 }
 
-.product-banner-link:is(:hover, :focus-visible, :active) .ds-chevron {
+:is(.game-banner-link, .product-banner-link):is(:hover, :focus-visible, :active) .ds-chevron {
   color: var(--banner-accent);
 }
 
-.product-banner-link:is(:hover, :focus-visible, :active) .product-banner__action::after {
+:is(.game-banner-link, .product-banner-link):is(:hover, :focus-visible, :active) :is(.game-banner__action, .product-banner__action)::after {
   box-shadow: 0 0 10px var(--banner-accent);
 }
 
@@ -714,12 +714,12 @@ details[open] > summary .ds-accordion__icon {
     to { opacity: 1; }
   }
 
-  .ds-home .product-banner__action::after {
+  .ds-home :is(.game-banner__action, .product-banner__action)::after {
     transform: scaleX(var(--cta-scale, 1));
     transition: transform 230ms cubic-bezier(.2, .8, .25, 1), box-shadow .2s;
   }
 
-  .ds-home .product-banner__action .ds-chevron {
+  .ds-home :is(.game-banner__action, .product-banner__action) .ds-chevron {
     transform: translateX(var(--cta-travel, 0px)) rotate(-90deg);
     transition: transform 230ms cubic-bezier(.2, .8, .25, 1), color .2s;
   }
