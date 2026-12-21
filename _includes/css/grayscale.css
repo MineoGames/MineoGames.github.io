@@ -330,21 +330,11 @@ a:focus {
     text-decoration: none;
 }
 
-.game-banner-link:focus-visible {
-    outline: 3px solid var(--mg-color-link);
-    outline-offset: -3px;
-}
-
 #games .game-banner {
-    --game-accent: var(--mg-color-brand);
     position: relative;
     isolation: isolate;
     overflow: hidden;
     background: var(--mg-color-canvas);
-}
-
-#games .game-banner--shark-hunt {
-    --game-accent: var(--mg-color-action);
 }
 
 #games .game-banner::before {
@@ -373,30 +363,6 @@ a:focus {
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
 }
 
-/* Same inset rule with an accent edge as .product-banner, so games and products
-   read as one family instead of two unrelated treatments. */
-#games .game-banner::after {
-    position: absolute;
-    inset: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 4px 0 0 var(--game-accent);
-    content: "";
-    pointer-events: none;
-    transition: border-color var(--mg-transition-fast);
-}
-
-/* Must carry #games too: the base rule above is ID-scoped, so a class-only hover
-   selector loses the cascade and the colour never changed. */
-#games .game-banner-link:hover .game-banner::after,
-#games .game-banner-link:focus .game-banner::after {
-    border-color: var(--game-accent);
-}
-
-.game-banner-link:hover .game-banner__image,
-.game-banner-link:focus .game-banner__image {
-    transform: scale(1.015);
-}
-
 .game-banner-link:hover .game-banner::before,
 .game-banner-link:focus .game-banner::before {
     background-color: rgba(0, 0, 0, 0.18);
@@ -404,7 +370,6 @@ a:focus {
 
 .product-list {
     display: grid;
-    gap: 2px;
 }
 
 .product-banner-link {
@@ -419,13 +384,7 @@ a:focus {
     text-decoration: none;
 }
 
-.product-banner-link:focus-visible {
-    outline: 3px solid var(--mg-color-link);
-    outline-offset: -3px;
-}
-
 .product-banner {
-    --product-accent: var(--mg-color-brand);
     position: relative;
     isolation: isolate;
     display: flex;
@@ -435,11 +394,6 @@ a:focus {
     overflow: hidden;
     background: #030509;
     text-align: left;
-}
-
-.product-banner--ugo {
-    /* Product-specific accent, not a system colour. */
-    --product-accent: #3e82fc;
 }
 
 .product-banner__image {
@@ -461,16 +415,6 @@ a:focus {
     content: "";
 }
 
-.product-banner::after {
-    position: absolute;
-    inset: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 4px 0 0 var(--product-accent);
-    content: "";
-    pointer-events: none;
-    transition: border-color 180ms ease;
-}
-
 .product-banner__content {
     width: min(44%, 620px);
     color: var(--mg-color-text);
@@ -480,7 +424,7 @@ a:focus {
    small uppercase labels use the body face and lean on tracking instead. */
 .product-banner__eyebrow {
     margin: 0 0 var(--mg-space-3);
-    color: var(--product-accent);
+    color: var(--banner-accent);
     font-family: var(--mg-font-body);
     font-size: clamp(12px, 1vw, 15px);
     font-weight: 700;
@@ -510,26 +454,13 @@ a:focus {
 .product-banner__action {
     display: inline-flex;
     align-items: center;
-    gap: var(--mg-space-2);
     margin-top: 22px;
-    padding-bottom: var(--mg-space-1);
-    border-bottom: 2px solid var(--product-accent);
     color: var(--mg-color-text);
     font-family: var(--mg-font-body);
     font-size: 14px;
     font-weight: 700;
     line-height: 1.4;
     text-transform: uppercase;
-}
-
-.product-banner-link:hover .product-banner__image,
-.product-banner-link:focus .product-banner__image {
-    transform: scale(1.015);
-}
-
-.product-banner-link:hover .product-banner::after,
-.product-banner-link:focus .product-banner::after {
-    border-color: var(--product-accent);
 }
 
 @media(max-width:767px) {
@@ -544,10 +475,6 @@ a:focus {
 
     .product-banner::before {
         background: linear-gradient(90deg, rgba(3, 5, 9, 0.94) 0%, rgba(3, 5, 9, 0.78) 62%, rgba(3, 5, 9, 0.42) 100%);
-    }
-
-    .product-banner::after {
-        inset: 10px;
     }
 
     .product-banner__content {
@@ -582,9 +509,7 @@ a:focus {
 @media (prefers-reduced-motion: reduce) {
     .game-banner__image,
     #games .game-banner::before,
-    #games .game-banner::after,
-    .product-banner__image,
-    .product-banner::after {
+    .product-banner__image {
         transition: none;
     }
 }

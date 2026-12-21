@@ -45,7 +45,7 @@ So the controls worked. I still had that overhead view, though. And where had my
 
 In Universital, a cinematic controlled the camera at the start. I disabled it and switched the player <code>Pawn</code> to my <code>VRPawn</code>. If you’re using a <code>GameMode</code>, check the one your level actually uses.
 
-<figure><a href="/img/blog/universital-pawn.jpg"><img src="/img/blog/universital-pawn.jpg" alt="Default Pawn Class in World Settings shows a VRPawn." loading="lazy"></a><figcaption>In <i>World Settings</i>, check which <code>VRPawn</code> is selected under <i>Default Pawn Class</i>.</figcaption></figure>
+<figure class="pawn-setting"><a href="/img/blog/universital-pawn.jpg"><img src="/img/blog/universital-pawn.jpg" alt="Default Pawn Class in World Settings shows a VRPawn." loading="lazy"></a><figcaption>In <i>World Settings</i>, check which <code>VRPawn</code> is selected under <i>Default Pawn Class</i>.</figcaption></figure>
 
 Now look at the same desk in VR. I’m behind it, facing the rows of seats.
 

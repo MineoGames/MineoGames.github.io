@@ -5,15 +5,10 @@
     {% include nav.html %}
 
     <main>
-    <section id="post" class="container content-section text-center">
-      {% include topic-filter.html active=page.topic only_active=true %}
+    <section id="post" class="container content-section text-center ds-post">
+      {% include post-hero.html %}
 
-      <h1><strong>{{ page.title }}</strong></h1>
-      <p class="post-date text-left">
-        <strong>{% include icon.html name="calendar" %} <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.lang == 'fr' %}{{ page.date | date: "%d/%m/%Y" }}{% else %}{{ page.date | date: "%b %-d, %Y" }}{% endif %}</time></strong>
-      </p>
-
-      <section class="post-content text-justify">{{ page.content | markdownify }}</section>
+      <section class="post-content ds-prose">{{ page.content | markdownify }}</section>
       {% include author-bio.html %}
       <a href="#page-top" class="ds-scroll-hint ds-scroll-hint--up page-scroll">
         {% include icon-chevrons.html class="ds-scroll-hint__icon" %}

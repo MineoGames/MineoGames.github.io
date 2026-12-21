@@ -3,13 +3,23 @@
   {% include head.html %}
   <body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
     {% include nav.html %}
-    <main>
+    <main class="ds-home">
       {% include header.html %}
       {% for p in site.pages_list[page.lang].pages %}
       {% assign path = page.lang | append: '/' | append: p[1] | append: '.html' %}
       {% include {{ path }} %}
       {% endfor %}
     </main>
+    <script>
+      if ('IntersectionObserver' in window) {
+        const sections = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            entry.target.closest('.content-section').classList.toggle('is-visible', entry.isIntersecting);
+          }
+        });
+        document.querySelectorAll('.ds-home .section-title').forEach(title => sections.observe(title));
+      }
+    </script>
     {% include cookie-consent.html %} {% include footer.html %} {% include js.html
     %}
     <script type="application/ld+json">

@@ -45,7 +45,7 @@ Par contre, je voyais toujours mon personnage d’en haut. Et le menu, lui, je n
 
 Au début d’Universital, une cinématique pilotait la caméra. Je l’ai désactivée et j’ai remplacé le <code>Pawn</code> du jeu par le <code>VRPawn</code>. Si tu passes par un <code>GameMode</code>, vérifie la valeur de <i>Default Pawn Class</i> dans celui du niveau.
 
-<figure><a href="/img/blog/universital-pawn.jpg"><img src="/img/blog/universital-pawn.jpg" alt="Le champ Default Pawn Class affiche un VRPawn dans World Settings." loading="lazy"></a><figcaption>Dans <i>World Settings</i>, sélectionne ton <code>VRPawn</code> dans le champ <i>Default Pawn Class</i>.</figcaption></figure>
+<figure class="pawn-setting"><a href="/img/blog/universital-pawn.jpg"><img src="/img/blog/universital-pawn.jpg" alt="Le champ Default Pawn Class affiche un VRPawn dans World Settings." loading="lazy"></a><figcaption>Dans <i>World Settings</i>, sélectionne ton <code>VRPawn</code> dans le champ <i>Default Pawn Class</i>.</figcaption></figure>
 
 Regarde maintenant le bureau dans le casque. Je suis derrière, face aux gradins.
 

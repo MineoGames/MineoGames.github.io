@@ -1,0 +1,25 @@
+{% comment %}Match the post card, with a static topic cover if the image fails or motion is reduced.{% endcomment %}
+{% assign hero_topic = site.topics[page.topic] %}
+{% assign hero_fallback = hero_topic.image | default: site.default_image %}
+{% assign hero_image = page.image | default: hero_fallback %}
+{% assign hero_ext = hero_image | split: '?' | first | split: '.' | last | downcase %}
+<header class="ds-post-hero">
+  <picture>
+    {% if hero_ext == 'gif' %}
+    <source media="(prefers-reduced-motion: reduce)" srcset="{{ hero_fallback | relative_url | escape }}">
+    {% endif %}
+    <img class="ds-post-hero__image{% if hero_image contains 'default-cover-' %} ds-post-hero__image--dark{% endif %}"
+         src="{{ hero_image | relative_url | escape }}" alt="" fetchpriority="high"
+         data-fallback="{{ hero_fallback | relative_url | escape }}"
+         onerror="this.onerror=null;this.classList.add('ds-post-hero__image--dark');this.src=this.dataset.fallback">
+  </picture>
+  <div class="ds-post-hero__meta">
+    {% if hero_topic %}
+      {% include topic-filter.html active=page.topic only_active=true %}
+    {% elsif page.topic == 'immersive-learning' %}
+      <span class="topic-filter__tag">{% if page.lang == 'fr' %}Formation immersive{% else %}Immersive learning{% endif %}</span>
+    {% endif %}
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.lang == 'fr' %}{{ page.date | date: "%d/%m/%Y" }}{% else %}{{ page.date | date: "%b %-d, %Y" }}{% endif %}</time>
+  </div>
+  <h1>{{ page.title | escape_once | replace: ' :', '&nbsp;:' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: 'Unreal Engine', 'Unreal&nbsp;Engine' }}</h1>
+</header>

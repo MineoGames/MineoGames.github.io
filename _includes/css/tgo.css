@@ -991,18 +991,22 @@ body.tgo {
     position: relative;
     bottom: auto;
     left: auto;
-    width: min(100%, 25rem);
+    width: min(100%, 30rem);
+    aspect-ratio: 1.2;
+    overflow: hidden;
     margin: 0 auto;
   }
 
   .tgo-profile__image img {
-    transform: none;
+    width: 125%;
+    max-width: none;
+    transform: translate(-13%, -6%);
   }
 
   .tgo-profile__card {
     grid-row: 1;
     margin-left: 0;
-    padding: 1rem 0 4rem;
+    padding: 1rem 0 2rem;
   }
 
   .tgo-chevrons {
