@@ -1,0 +1,13 @@
+{% comment %}
+  Inline reading recommendation. Pass the target post's shared ref,
+  a short introduction and the linked phrase in the current language.
+{% endcomment %}
+{% assign reading_lang = page.lang | default: 'en' %}
+{% assign reading_post = site.posts | where: 'ref', include.ref | where: 'lang', reading_lang | first %}
+{% if reading_post %}
+{% if reading_lang == 'fr' %}{% assign reading_label = 'À lire aussi' %}{% else %}{% assign reading_label = 'Further reading' %}{% endif %}
+<aside class="ds-read-also" aria-label="{{ reading_label }}">
+  <span class="ds-eyebrow">{{ reading_label }}</span>
+  <div>{{ include.intro | escape }} <a href="{{ reading_post.url | relative_url }}">{{ include.text | escape }}</a>.</div>
+</aside>
+{% endif %}

@@ -576,6 +576,31 @@ details[open] > summary .ds-accordion__icon {
   margin-bottom: 0;
 }
 
+.ds-read-also {
+  margin-block: var(--mg-space-5);
+  padding: var(--mg-space-4);
+  border-left: 3px solid var(--mg-color-action);
+  background: var(--mg-color-surface);
+  color: var(--mg-color-text);
+  font: 500 var(--mg-text-md)/var(--mg-leading-body) var(--mg-font-body);
+  text-align: left;
+}
+
+.ds-read-also .ds-eyebrow {
+  display: block;
+  margin-bottom: var(--mg-space-2);
+}
+
+.ds-read-also a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ds-read-also a:focus-visible {
+  outline: 2px solid var(--mg-color-focus);
+  outline-offset: 2px;
+}
+
 /* Second display ramp segment: mobile and desktop slopes differ (41→83, then
    83→130), so a single interpolation would oversize the title around 800px. */
 @media (min-width: 60rem) {
