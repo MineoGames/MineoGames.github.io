@@ -2,53 +2,155 @@
  * Blog listing and post cards.
  */
 
-/* Search. Rendered hidden and revealed by its script, so it never shows as a
-   control that does nothing. */
-.post-search {
-  margin-bottom: var(--mg-space-4);
+/* Article archive. Keep the texture visible at the edges of the grid. */
+body.ds-archive {
+  height: auto;
+  isolation: isolate;
+  --mg-canvas-veil: rgba(3, 5, 9, .74);
 }
 
-.post-search[hidden] {
-  display: none;
+.ds-archive::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 66rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 80% at 3% 12%, rgba(47, 110, 229, .26), transparent),
+    radial-gradient(ellipse 55% 78% at 97% 4%, rgba(255, 56, 75, .19), transparent);
 }
+
+.ds-archive .ds-container {
+  --mg-content-width: 114rem;
+  padding-top: clamp(11rem, 10vw, 15rem);
+  padding-bottom: var(--mg-space-6);
+}
+
+.archive-heading,
+.archive-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--mg-space-5);
+}
+
+.archive-heading { margin-bottom: var(--mg-space-6); }
+.archive-heading__title { min-width: 0; }
+
+.archive-heading h1 {
+  margin: 0;
+  font: 700 clamp(4.8rem, 6vw, 8rem)/1 var(--mg-font-display);
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+
+.archive-heading__title > p {
+  margin: var(--mg-space-4) 0 0;
+  max-width: 60ch;
+  font-size: var(--mg-text-md);
+  color: var(--mg-color-text-muted);
+}
+
+.archive-toolbar {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--mg-space-3);
+  padding-bottom: var(--mg-space-5);
+  margin-bottom: var(--mg-space-6);
+  border-bottom: 1px solid var(--mg-color-border);
+}
+
+.archive-toolbar .topic-filter { margin: 0; }
+.archive-toolbar .topic-filter__tag { min-height: 4rem; background: var(--mg-color-surface); }
+
+.post-search {
+  position: relative;
+  flex: 0 0 min(38%, 36rem);
+  margin: 0 0 var(--mg-space-1);
+  color: var(--mg-color-text-muted);
+}
+
+.post-search[hidden] { display: none; }
 
 .post-search__input {
   width: 100%;
-  max-width: 42rem;
   min-height: var(--mg-control-height);
-  padding: var(--mg-space-3) var(--mg-space-4);
+  padding: var(--mg-space-3) 4.6rem;
   border: 1px solid var(--mg-color-border);
-  border-radius: 0;
-  background: var(--mg-color-canvas);
+  border-radius: var(--mg-radius-sm);
+  background: var(--mg-surface-overlay);
   color: var(--mg-color-text);
-  font-family: var(--mg-font-body);
-  font-size: var(--mg-text-md);
+  font: 500 var(--mg-text-md)/1.25 var(--mg-font-body);
   transition: border-color var(--mg-transition-fast);
 }
 
-@media (hover: hover) {
-  .post-search__input:hover {
-    border-color: var(--mg-color-text-muted);
+.post-search__icon, .post-search__key {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.post-search__icon { left: var(--mg-space-4); }
+.post-search__key {
+  right: var(--mg-space-3);
+  padding: 2px var(--mg-space-2);
+  border: 1px solid var(--mg-color-border);
+  border-radius: 0;
+  background: var(--mg-color-surface);
+  color: var(--mg-color-text-muted);
+  font: 600 var(--mg-text-sm)/1.3 var(--mg-font-body);
+  box-shadow: none;
+}
+.post-search__input::placeholder { color: var(--mg-color-text-muted); }
+.post-search__input:hover { border-color: var(--mg-color-link); }
+.post-search__input:focus {
+  outline: 2px solid var(--mg-color-link-hover);
+  outline-offset: 2px;
+  padding-right: var(--mg-space-3);
+}
+.post-search:focus-within .post-search__icon { color: var(--mg-color-link-hover); }
+.post-search__input:is(:focus, :not(:placeholder-shown)) ~ .post-search__key { display: none; }
+
+.post-search__count {
+  margin: 0;
+  color: var(--mg-color-text-muted);
+  font: 600 var(--mg-text-sm)/1.5 var(--mg-font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .archive-heading { flex-direction: column; align-items: stretch; gap: var(--mg-space-4); margin-bottom: var(--mg-space-4); }
+  .archive-heading h1 { font-size: clamp(4.4rem, 13vw, 6rem); }
+  .post-search { flex-basis: auto; margin: 0; }
+  .archive-toolbar { padding-bottom: var(--mg-space-4); margin-bottom: var(--mg-space-5); }
+}
+
+@media (max-width: 899px) {
+  .archive-toolbar .topic-filter {
+    width: 100%;
+    gap: var(--mg-space-1);
+  }
+  .archive-toolbar .topic-filter__tag {
+    justify-content: center;
+    flex: 1 0 auto;
+    padding-inline: var(--mg-space-2);
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 710px) {
+  .archive-toolbar .topic-filter__tag {
+    flex-basis: 20%;
+    white-space: nowrap;
+    padding-inline: var(--mg-space-1);
+    text-transform: none;
   }
 }
 
-.post-search__input:focus {
-  border-color: var(--mg-color-action);
-  box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.28);
-  outline: 0;
-}
-
-.post-search__count {
-  margin: var(--mg-space-2) 0 0;
-  min-height: 1.5em;
-  color: var(--mg-color-text-muted);
-  font-size: var(--mg-text-sm);
-}
-
-/* Filtered out rather than removed: the card keeps its place in the document,
-   so nothing has to be rebuilt when the query is cleared. */
-.post-card.is-filtered-out {
-  display: none;
+@media (hover: none), (max-width: 767px) {
+  .post-search__key { display: none; }
+  .post-search__input { padding-right: var(--mg-space-3); }
 }
 
 /* Topic tags. Each is a link to a real filtered page, so they behave like
@@ -77,9 +179,10 @@
 }
 
 .topic-filter__tag:hover,
-.topic-filter__tag:focus {
+.topic-filter__tag:focus-visible {
   border-color: var(--mg-color-action);
-  color: var(--mg-color-text);
+  color: #fff;
+  background-color: var(--mg-color-action-hover);
   text-decoration: none;
 }
 
@@ -103,81 +206,88 @@
   text-align: left;
 }
 
-/* The home row wants exactly three across. Its column is narrower than the
-   blog index, so the auto-fill track above would settle on two: 3 x 30rem plus
-   two gaps needs 94.8rem and the column offers ~92rem. Fixed tracks instead. */
-.post-grid--home {
+.post-grid--archive { scroll-margin-top: 10rem; }
+
+/* Keep three cards across on desktop even in the narrower ten-column grid. */
+:is(.post-grid--home, .post-grid--archive) {
   grid-template-columns: 1fr;
 }
 
 @media (min-width: 46rem) {
-  .post-grid--home {
+  :is(.post-grid--home, .post-grid--archive) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 62rem) {
-  .post-grid--home {
+  :is(.post-grid--home, .post-grid--archive) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
+/* Keep the resting artwork unobstructed. The edge and chevron signal the link. */
 .post-card {
-  --post-card-accent: var(--mg-color-action);
+  --post-card-accent: var(--mg-color-link);
+  --post-card-highlight: var(--mg-color-link-hover);
+  position: relative;
+  isolation: isolate;
   display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  min-width: 0;
   border: 1px solid var(--mg-color-border);
   background: var(--mg-color-surface);
+  transition: border-color var(--mg-transition-fast);
 }
 
 .post-card--game-jams {
   --post-card-accent: var(--mg-color-brand);
+  --post-card-highlight: #ff8291;
 }
 
-.post-card__link {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  color: inherit;
-  text-decoration: none;
-  /* The whole card is one link, so the edge is the focus target. */
-  transition: border-color var(--mg-transition-fast);
+.post-card:has(.post-card__link:is(:hover, :focus-visible)) { border-color: var(--post-card-accent); }
+
+/* Extend the article link over the card, with the topic link above it. */
+.post-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
-.post-card__link:hover,
-.post-card__link:focus {
-  color: inherit;
-  text-decoration: none;
-}
-
-.post-card__link:focus-visible {
+.post-card__link:focus-visible { outline: none; }
+.post-card__link:focus-visible::after,
+.post-card__meta .ds-badge:focus-visible {
   outline: 3px solid var(--mg-color-focus);
-  outline-offset: -3px;
-}
-
-/* The accent edge is the hover signal, matching the game banners. */
-.post-card:hover,
-.post-card:focus-within {
-  border-color: var(--post-card-accent);
+  outline-offset: 2px;
 }
 
 .post-card__media {
   display: block;
+  position: relative;
   overflow: hidden;
-  /* Reserves the box before the image lands, so the grid does not reflow. */
   aspect-ratio: 16 / 9;
   background: var(--mg-color-canvas);
 }
 
-.post-card__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--mg-transition-base);
+.post-card__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.post-card__meta .ds-chevron {
+  position: absolute;
+  right: 0;
+  color: var(--post-card-highlight);
+  opacity: 0;
 }
 
-.post-card:hover .post-card__media img {
-  transform: scale(1.04);
+.post-card__meta time { margin-left: auto; }
+.post-card:has(.post-card__link:is(:hover, :focus-visible)) .post-card__meta time { translate: calc(-1 * var(--mg-space-5)) 0; }
+.post-card:has(.post-card__link:is(:hover, :focus-visible)) .post-card__meta .ds-chevron { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-card__media img { transition: transform var(--mg-transition-base); }
+  .post-card:has(.post-card__link:is(:hover, :focus-visible)) .post-card__media img { transform: scale(1.035); }
+  .post-card__meta time { transition: translate var(--mg-transition-fast); }
+  .post-card__meta .ds-chevron { transition: opacity var(--mg-transition-fast); }
 }
 
 .post-card__body {
@@ -185,40 +295,60 @@
   flex: 1;
   flex-direction: column;
   gap: var(--mg-space-3);
-  padding: var(--mg-space-5);
+  padding: clamp(var(--mg-space-4), 2vw, var(--mg-space-5));
 }
 
 .post-card__meta {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--mg-space-3);
+  gap: var(--mg-space-2);
   color: var(--mg-color-text-muted);
   font-size: var(--mg-text-xs);
 }
 
+.post-card__meta .ds-badge {
+  position: relative;
+  z-index: 2;
+  min-height: 3.2rem;
+  padding: 2px var(--mg-space-2);
+  border-left: 2px solid var(--post-card-accent);
+  text-decoration: none;
+  transition: background-color var(--mg-transition-fast), border-color var(--mg-transition-fast);
+}
+
+.post-card__meta .ds-badge:is(:hover, :focus-visible) {
+  border-color: var(--mg-color-link);
+  background: var(--mg-color-action-hover);
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .post-card__meta .ds-badge { min-height: 4rem; }
+}
+
 .post-card__title {
   display: block;
+  text-decoration: none;
   color: var(--mg-color-text);
-  font-family: var(--mg-font-display);
-  font-size: var(--mg-text-2xl);
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: var(--mg-leading-tight);
+  font: 700 clamp(2.4rem, 2.2vw, 3rem)/1.07 var(--mg-font-display);
+  letter-spacing: .015em;
   text-transform: uppercase;
+  text-wrap: pretty;
   transition: color var(--mg-transition-fast);
 }
 
-.post-card:hover .post-card__title {
-  color: var(--post-card-accent);
-}
+.post-card__title:is(:hover, :focus-visible) { color: var(--post-card-highlight); text-decoration: none; }
 
 .post-card__excerpt {
   display: block;
-  margin-top: auto;
   color: var(--mg-color-text-muted);
   font-size: var(--mg-text-md);
   line-height: var(--mg-leading-body);
+  text-wrap: pretty;
 }
 
 /* End-of-article block. Separated by a rule rather than a box, so it reads as a

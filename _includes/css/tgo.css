@@ -81,45 +81,6 @@ body.tgo {
   background: var(--mg-surface-overlay);
 }
 
-.tgo .navbar .container {
-  width: min(calc(100% - 4rem), 117rem);
-}
-
-/* Margin resets: see the #nav-logo block in mineogames.css. */
-.tgo #nav-logo {
-  display: flex;
-  align-items: center;
-  height: 4rem;
-  margin-left: 0;
-  padding: 0 1.5rem 0 0;
-  line-height: 4rem;
-}
-
-.tgo #nav-logo img {
-  width: 2.8rem;
-  height: 2.8rem;
-  margin: 0;
-  vertical-align: middle;
-}
-
-/* Driven by height so the logo can never overflow the navbar row. The SVG carries
-   ~28% of vertical padding of its own, so it can fill the row height. */
-.tgo #nav-logo .tgo-nav-logo {
-  width: auto;
-  height: 4rem;
-}
-
-.tgo .navbar-locale a {
-  color: inherit;
-}
-
-.tgo .navbar-toggle {
-  color: var(--mg-color-text);
-  border: 1px solid rgba(229, 229, 229, 0.22);
-  border-radius: 0;
-  background: rgba(12, 17, 24, 0.88);
-}
-
 .tgo main {
   position: relative;
   z-index: 1;
@@ -664,18 +625,6 @@ body.tgo {
   width: min(calc(100% - 4rem), 117rem);
 }
 
-.tgo footer .btn-default {
-  border-color: rgba(229, 229, 229, 0.2);
-  background: rgba(12, 17, 24, 0.82);
-}
-
-.tgo footer .btn-default:hover,
-.tgo footer .btn-default:focus {
-  border-color: var(--mg-color-brand);
-  background: var(--mg-color-brand);
-  color: #fff;
-}
-
 /* Layout now comes from the base component; only the translucent surface and the
    smaller type are TGO-specific. */
 .tgo .cookie-consent {
@@ -795,77 +744,6 @@ body.tgo {
      the callouts sit beside the character, well above the section edge. */
   .tgo .tgo-section--conversion {
     padding-bottom: calc(var(--mg-section-gap) * 1.2);
-  }
-
-  .tgo .navbar {
-    min-height: 5.6rem;
-    padding: 0.8rem 0;
-  }
-
-  .tgo .navbar .container {
-    width: 100%;
-    padding-inline: 1.5rem;
-  }
-
-  .tgo #nav-logo {
-    height: 4rem;
-    padding: 0 1rem 0 0;
-  }
-
-  .tgo #nav-logo img {
-    width: 2.8rem;
-    height: 2.8rem;
-  }
-
-  .tgo #nav-logo .tgo-nav-logo {
-    width: auto;
-    height: 3.6rem;
-  }
-
-  .tgo .navbar-locale {
-    float: right;
-    padding-inline: 0.8rem;
-  }
-
-  .tgo .navbar-toggle {
-    display: grid;
-    width: 4rem;
-    height: 4rem;
-    margin: 0;
-    padding: 0;
-    place-items: center;
-    font-size: 1.6rem;
-  }
-
-  .tgo .navbar-collapse {
-    float: none !important;
-    clear: both;
-    margin: 0 -1.5rem;
-    padding: 0.8rem 1.5rem 1.2rem;
-    border-top: 1px solid rgba(229, 229, 229, 0.12);
-    box-shadow: none;
-  }
-
-  .tgo .navbar-collapse.collapse {
-    display: none !important;
-  }
-
-  .tgo .navbar-collapse.collapse.in {
-    display: block !important;
-  }
-
-  .tgo .navbar-nav {
-    float: none !important;
-    margin: 0;
-  }
-
-  .tgo .navbar-nav > li {
-    float: none;
-  }
-
-  .tgo .navbar-nav > li > a {
-    min-height: 4.4rem;
-    padding: 1.5rem 1rem;
   }
 
   .tgo footer {

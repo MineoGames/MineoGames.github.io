@@ -1,40 +1,59 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: 'en' }}">
+{% assign archive_posts = site.posts | where: "lang", page.lang %}
+{% if page.topic %}
+  {% assign archive_posts = archive_posts | where: "topic", page.topic %}
+{% endif %}
+{% assign per_page = site.blog_page_size %}
+{% assign current = page.archive_page | default: 1 %}
+{% assign total = archive_posts.size | times: 1.0 | divided_by: per_page | ceil %}
+{% if page.archive_page and current > total %}
+  {% assign index_url = site.pages_list[page.lang].nav_urls.Blog | prepend: site.baseurl %}
+  <head>
+    <title>{{ page.title }}</title>
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0;url={{ index_url }}">
+  </head>
+  <body><a href="{{ index_url }}">{% if page.lang == "fr" %}Tous les articles{% else %}All blog posts{% endif %}</a></body>
+{% else %}
 {% include head.html %}
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<body class="ds-archive ds-textured" id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
 {% include nav.html %}
 
-<main>
-<section id="page" class="container content-section">
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            {{ page.content | markdownify }}
-
-            {% include post-search.html %}
-            {% include topic-filter.html active=page.topic %}
-
-            {% comment %}
-            page.topic set means this is a topic view; unset means the full index.
-            {% endcomment %}
-            {% assign posts = site.posts | where: "lang", page.lang %}
-            {% if page.topic %}
-              {% assign posts = posts | where: "topic", page.topic %}
-            {% endif %}
-
-            {% if posts.size > 0 %}
-            <div class="post-grid">
-                {% for post in posts %}
-                  {% include post-card.html card_post=post %}
-                {% endfor %}
-            </div>
-            {% else %}
-            <p class="ds-muted">
-              {% if page.lang == 'fr' %}Aucun article dans ce thème pour l'instant.{% else %}No posts in this topic yet.{% endif %}
-            </p>
-            {% endif %}
-        </div>
+<main id="page" class="ds-container">
+  <header class="archive-heading">
+    <div class="archive-heading__title">
+      {{ content | markdownify }}
     </div>
-</section>
+    {% include post-search.html %}
+  </header>
+  <div class="archive-toolbar">
+    {% include topic-filter.html active=page.topic %}
+    <p class="post-search__count" data-search-count aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+  {% if archive_posts.size > 0 %}
+  {% for number in (1..total) %}
+    {% assign start = number | minus: 1 | times: per_page %}
+    {% comment %}Only the current batch loads images. Keep the others inert for instant search across the archive.{% endcomment %}
+    {% if number == current %}
+      <div class="post-grid post-grid--archive" tabindex="-1" data-batch="{{ number }}" data-size="{{ per_page }}">
+    {% else %}
+      <template data-batch="{{ number }}">
+    {% endif %}
+      {% for post in archive_posts offset:start limit:per_page %}
+        {% include post-card.html card_post=post %}
+      {% endfor %}
+    {% if number == current %}</div>{% else %}</template>{% endif %}
+  {% endfor %}
+  {% if total > 1 %}
+    {% include pagination.html current=current total=total %}
+  {% endif %}
+  {% else %}
+  <p class="ds-muted">
+    {% if page.lang == 'fr' %}Aucun article dans ce thème pour l'instant.{% else %}No posts in this topic yet.{% endif %}
+  </p>
+  {% endif %}
 </main>
 
 {% include footer.html %}
@@ -42,4 +61,5 @@
 <script defer src="{{ '/js/blog-search.js' | prepend: site.baseurl }}?v={{ page.asset_version }}"></script>
 
 </body>
+{% endif %}
 </html>

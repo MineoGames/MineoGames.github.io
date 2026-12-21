@@ -183,6 +183,101 @@ body.ds-textured::before {
   border-bottom: 3px solid var(--mg-frame-accent);
 }
 
+/* Shared language switch and site navigation, including Bootstrap scrollspy. */
+.ds-nav .navbar-nav a:focus:not(:focus-visible):not(:hover) { background-color: transparent; }
+
+.ds-nav :is(.navbar-locale, .navbar-nav) a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0 1.35rem;
+  background-color: transparent;
+  color: var(--mg-color-text-muted);
+  font: 700 var(--mg-text-xs)/1.2 var(--mg-font-body);
+  text-decoration: none;
+  transition: color var(--mg-transition-fast), background-color var(--mg-transition-fast);
+}
+
+.ds-nav .navbar-locale a {
+  min-width: 3.6rem;
+  padding-inline: var(--mg-space-2);
+}
+
+.ds-nav :is(.navbar-locale, .navbar-nav) a::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--mg-space-2) 0;
+  height: 2px;
+  background: var(--mg-color-link);
+  transform: scaleX(0);
+}
+
+.ds-nav :is(.navbar-locale, .navbar-nav) :is(a[aria-current], li.active > a) {
+  color: var(--mg-color-text);
+}
+
+.ds-nav :is(.navbar-locale, .navbar-nav) :is(a[aria-current], li.active > a, a:hover, a:focus-visible)::after {
+  transform: scaleX(1);
+}
+
+.ds-nav .navbar-toggle {
+  width: 4rem;
+  height: 4rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--mg-color-border);
+  border-radius: 0;
+  background: var(--mg-color-surface);
+  color: var(--mg-color-text);
+}
+
+.ds-nav :is(.navbar-locale, .navbar-nav) a:is(:hover, :focus-visible, :active),
+.ds-nav .navbar-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: #fff;
+  background-color: color-mix(in srgb, var(--mg-color-action) 22%, transparent);
+}
+
+.ds-nav :is(a, button):focus-visible {
+  outline: 2px solid var(--mg-color-focus);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-nav :is(.navbar-locale, .navbar-nav) a::after {
+    transition: transform var(--mg-transition-fast);
+  }
+  a:is(.button, .ds-button)::after { transition: translate var(--mg-transition-fast); }
+  a:is(.button, .ds-button):is(:hover, :focus-visible)::after { translate: 4px 0; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .ds-nav .navbar-nav > li > a { padding-inline: var(--mg-space-2); }
+}
+
+@media (max-width: 767px) {
+  .ds-nav .navbar-header {
+    display: flex;
+    align-items: center;
+  }
+  .ds-nav .navbar-header::before,
+  .ds-nav .navbar-header::after { display: none; }
+  .ds-nav .navbar-toggle { order: 1; flex: none; }
+  .ds-nav .navbar-locale { flex: none; margin-left: auto; }
+  .ds-nav #nav-logo { min-width: 0; padding-right: var(--mg-space-1); }
+  .ds-nav #nav-logo img { max-width: 100%; object-fit: contain; }
+  .ds-nav .navbar-nav > li > a {
+    display: flex;
+    min-height: 44px;
+    justify-content: flex-start;
+    padding-inline: var(--mg-space-5);
+    font-size: var(--mg-text-sm);
+  }
+  .ds-nav .navbar-nav > li > a::after { left: var(--mg-space-5); width: 3rem; transform-origin: left; }
+  .ds-nav .navbar-collapse { background: var(--mg-surface-overlay); }
+}
+
 .ds-button {
   display: inline-flex;
   align-items: center;
@@ -223,13 +318,64 @@ body.ds-textured::before {
 .ds-button--secondary:hover,
 .ds-button--secondary:focus-visible {
   border-color: var(--mg-color-action);
-  background: transparent;
-  color: var(--mg-color-action-hover);
+  background: var(--mg-color-action-hover);
+  color: #fff;
 }
 
 .ds-button:focus-visible {
   outline: 3px solid var(--mg-color-focus);
   outline-offset: 3px;
+}
+
+/* Numbered navigation for paged collections. */
+.ds-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--mg-space-2);
+  margin-top: var(--mg-space-7);
+}
+
+.ds-pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mg-space-2);
+  min-width: var(--mg-control-height);
+  min-height: var(--mg-control-height);
+  border: 1px solid var(--mg-color-border);
+  background: var(--mg-color-surface);
+  color: var(--mg-color-text);
+  font: 700 var(--mg-text-md)/1 var(--mg-font-body);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background-color var(--mg-transition-fast), border-color var(--mg-transition-fast);
+}
+
+.ds-pagination [rel] { padding-inline: var(--mg-space-4); }
+.ds-pagination [rel="prev"] .ds-chevron { transform: rotate(90deg); }
+.ds-pagination [aria-disabled] { color: var(--mg-color-text-muted); background: transparent; opacity: .6; }
+.ds-pagination [aria-current] { background: var(--mg-color-action); border-color: var(--mg-color-action); color: #fff; }
+.ds-pagination a[href]:is(:hover, :focus-visible) {
+  border-color: var(--mg-color-action);
+  background: var(--mg-color-action-hover);
+  color: #fff;
+  text-decoration: none;
+}
+
+.ds-pagination a:focus-visible { outline: 3px solid var(--mg-color-focus); outline-offset: 2px; }
+.ds-pagination[hidden], .ds-pagination [hidden] { display: none; }
+
+@media (max-width: 37.5rem) {
+  .ds-pagination {
+    gap: var(--mg-space-1);
+    margin-top: var(--mg-space-6);
+    margin-inline: calc(-1 * var(--mg-space-2));
+  }
+  .ds-pagination .ds-pagination__label { display: none; }
+  .ds-pagination a { min-width: 44px; }
+  .ds-pagination [rel] { padding-inline: 0; }
 }
 
 .ds-button-row {
@@ -578,6 +724,7 @@ details[open] > summary .ds-accordion__icon {
 
 /* Home sections. Keep the hero independent of the section artwork. */
 .ds-home {
+  --mg-home-content-gap: clamp(40px, 3.5vw, 56px);
   overflow-x: clip;
   background: linear-gradient(rgba(3, 5, 9, .78), rgba(3, 5, 9, .88)),
     var(--mg-canvas-texture) center / cover fixed;
@@ -586,7 +733,16 @@ details[open] > summary .ds-accordion__icon {
 .ds-home > .content-section {
   position: relative;
   isolation: isolate;
-  padding-top: clamp(72px, 7vw, 110px);
+  padding-top: clamp(88px, 8.5vw, 128px);
+}
+
+/* Keep full-width banners flush. Inset content ends before the next background. */
+.ds-home > :is(#last-blog-post, #about) {
+  padding-bottom: clamp(56px, 5vw, 80px);
+}
+
+.ds-home #last-blog-post .ds-button-row {
+  margin-top: var(--mg-home-content-gap);
 }
 
 /* Extend the light past Bootstrap's narrower text containers. */
@@ -610,11 +766,19 @@ details[open] > summary .ds-accordion__icon {
   align-items: center;
   justify-content: center;
   gap: clamp(10px, 4vw, 20px);
-  margin: 0 auto 36px;
+  margin: 0 auto var(--mg-home-content-gap);
   font: 800 clamp(2.8rem, 3vw, 4rem)/1.16 var(--mg-font-body);
   text-transform: none;
   letter-spacing: -.03em;
   text-wrap: balance;
+}
+
+.ds-home .section-title .ds-wordmark {
+  display: block;
+  width: 6.5em;
+  max-width: 100%;
+  height: auto;
+  margin: .25em auto 0;
 }
 
 .ds-home .section-title::before,

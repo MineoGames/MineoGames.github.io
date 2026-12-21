@@ -87,68 +87,9 @@ a:focus {
     backdrop-filter: blur(1.4rem);
 }
 
-/* Nav typography promoted from TGO: body face, small, semibold, no tracking.
-   The condensed heading face is wrong at this size. */
-.navbar-custom .nav > li > a {
-    min-height: 4rem;
-    padding: 1.3rem 1.35rem;
-    color: var(--mg-color-text-muted);
-    font-size: var(--mg-text-xs);
-    font-weight: 600;
-    line-height: 1.4rem;
-    letter-spacing: 0;
-}
+.navbar-custom .navbar-brand { font-weight: 400; }
 
-.navbar-custom .navbar-brand {
-    font-weight: 400;
-}
-
-.navbar-custom .navbar-brand:focus {
-    outline: 0;
-}
-
-.navbar-custom .navbar-brand .navbar-toggle {
-    padding: 4px 6px;
-    font-size: 16px;
-    color: var(--mg-color-text);
-}
-
-.navbar-custom .navbar-brand .navbar-toggle:focus,
-.navbar-custom .navbar-brand .navbar-toggle:active {
-    outline: 0;
-}
-
-.navbar-locale {
-    color: var(--mg-color-text-muted);
-    font-size: var(--mg-text-xs);
-    font-weight: 600 !important;
-    text-transform: uppercase;
-}
-
-.navbar-custom a {
-    color: var(--mg-color-text);
-}
-
-.navbar-custom .nav li.active {
-    outline: none;
-    background-color: rgba(255,255,255,.3);
-}
-
-.navbar-custom .nav li a {
-    -webkit-transition: background .3s ease-in-out;
-    -moz-transition: background .3s ease-in-out;
-    transition: background .3s ease-in-out;
-}
-
-.navbar-custom .nav li a:hover,
-.navbar-custom .nav li a:focus,
-.navbar-custom .nav li a.active {
-    outline: 0;
-    background-color: rgba(255, 255, 255, 0.08);
-    color: var(--mg-color-text);
-}
-
-@media(min-width:767px) {
+@media(min-width:768px) {
     .navbar {
         border-bottom: 0;
         background: 0 0;
@@ -439,6 +380,44 @@ a:focus {
     color: var(--mg-color-text);
 }
 
+/* Keep the copy aligned across both sections on wide displays. */
+@media (min-width: 1600px) {
+    .ds-home #games .game-banner,
+    .ds-home #products .product-banner {
+        padding-inline: calc(50% - 650px);
+    }
+
+    #games .game-banner {
+        --art-height: clamp(380px, 10vw + 100px, 540px);
+        --art-top: 0px;
+        --crop: center;
+        --fade: linear-gradient(90deg, #03050940, #030509d9 calc(50% - 530px), #030509ad calc(50% - 270px), transparent 50%);
+    }
+
+    #games .game-banner--vermin-exterminator .game-banner__bleed { display: none; }
+    #games .game-banner--vermin-exterminator .game-banner__image { mask-image: none; }
+}
+
+/* Size the shark by the banner height so the eye and jaw stay in frame. */
+@media (min-width: 1440px) {
+    #games .game-banner--shark-hunt {
+        background: linear-gradient(90deg, #030509 25%, transparent 64%, #03050980),
+            linear-gradient(#075474, #003040);
+    }
+
+    #games .game-banner--shark-hunt .game-banner__bleed { display: none; }
+
+    #games .game-banner--shark-hunt .game-banner__image {
+        top: clamp(0px, 200px - 12.5vw, 20px);
+        left: 50%;
+        translate: -17.5% 0;
+        width: auto;
+        aspect-ratio: 2.9;
+        object-position: center top;
+        mask-image: linear-gradient(90deg, transparent, black 32% 78%, transparent);
+    }
+}
+
 @media (min-width: 761px) and (max-width: 1024px) {
     #games .game-banner { padding-left: 4cqw; }
     .game-banner__content { width: 42%; }
@@ -647,12 +626,15 @@ a:focus {
     letter-spacing: 0;
 }
 
-.btn-default:hover,
-.btn-default:focus {
-    outline: 0;
-    border-color: var(--mg-color-brand);
-    background-color: var(--mg-color-brand);
+.btn-default:is(:hover, :focus-visible) {
+    border-color: var(--mg-color-link);
+    background-color: var(--mg-color-action-hover);
     color: #fff;
+}
+
+.btn-default:focus-visible {
+    outline: 3px solid var(--mg-color-focus);
+    outline-offset: 3px;
 }
 
 /* Flex wrapping replaces the old per-breakpoint margin and display juggling. */

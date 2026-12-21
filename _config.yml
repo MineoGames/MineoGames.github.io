@@ -65,7 +65,7 @@ pages_list:
       Nos jeux: 'games'
       Nos produits: 'products'
       Blog: 'last-blog-post'
-      A propos: 'about'
+      À propos: 'about'
       Contact: 'contact'
     nav_urls:
       Blog: '/journal/'
@@ -162,6 +162,7 @@ topics:
 default_image: /img/blog/default-cover-blog.webp
 
 last_post_words: 100
+blog_page_size: 12
 
 # Cache-busting suffix on style.css and images. Bump this one value on every
 # CSS or asset change, otherwise visitors keep the previous file forever.
@@ -169,7 +170,7 @@ defaults:
   - scope:
       path: ""
     values:
-      asset_version: 20261221-01
+      asset_version: 20261221-05
 
 # Adobe Fonts kit id serving Good Pro (headings and display). Leave empty and the
 # font stacks fall back to system faces.

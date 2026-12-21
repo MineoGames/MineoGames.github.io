@@ -221,26 +221,11 @@ th {
 
 .navbar-locale {
   display: flex;
+  float: left;
   height: 4rem;
   align-items: center;
   padding: 0 0.6rem;
   line-height: 1.6rem;
-}
-
-/* The links themselves were 15x17, under the 24x24 minimum of WCAG 2.2 AA.
-   The padding grows the hit area without moving the text. */
-.navbar-locale a {
-  display: inline-flex;
-  min-width: 2.4rem;
-  height: 2.4rem;
-  align-items: center;
-  justify-content: center;
-}
-
-/* The burger is 40px tall with 8px block margins, which would stretch the header
-   past the 40px row. Even them out. */
-.navbar-toggle {
-  margin-block: 0;
 }
 
 /* Legacy button class, still on the game pages. Same shape as .ds-button--primary

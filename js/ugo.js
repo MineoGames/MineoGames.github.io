@@ -14,13 +14,16 @@
     });
 
     navMenu.addEventListener("click", function (event) {
-      if (event.target.closest("a") && window.innerWidth <= 768) {
+      if (event.target.closest("a") && window.innerWidth < 768) {
         setNavigationOpen(false);
       }
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setNavigationOpen(false);
+      if (event.key === "Escape" && navMenu.classList.contains("in")) {
+        setNavigationOpen(false);
+        navToggle.focus();
+      }
     });
   }
 

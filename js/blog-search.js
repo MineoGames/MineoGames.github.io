@@ -1,11 +1,5 @@
-/*
- * Blog search. Filters the cards already in the DOM.
- *
- * Cost control: the searchable text of each card is read once at startup and
- * kept folded in an array. Reading textContent on every keystroke would make
- * each one cost a pass over the whole list, and matching would then compete
- * with layout instead of running off it.
- */
+// Copyright Mineo Games 2026. All Rights Reserved.
+// Jekyll renders one page. Other cards stay in inert templates until needed.
 (function () {
   "use strict";
 
@@ -14,10 +8,23 @@
   if (!form || !grid) return;
 
   var input = form.querySelector(".post-search__input");
-  var counter = form.querySelector("[data-search-count]");
+  var counter = document.querySelector("[data-search-count]");
   var label = form.querySelector("[data-search-label]");
-  var cards = Array.prototype.slice.call(grid.querySelectorAll(".post-card"));
+  var size = Number(grid.dataset.size);
+  var pager = document.querySelector(".ds-pagination");
+  var numbers = pager ? Array.from(pager.querySelectorAll("[data-page]")) : [];
+  var cards = [];
+  document.querySelectorAll("[data-batch]").forEach(function (batch) {
+    cards.push(...(batch.content || batch).querySelectorAll(".post-card"));
+  });
   if (!input || !cards.length) return;
+
+  var archivePage = Number(grid.dataset.batch);
+  var requested = Number(new URLSearchParams(location.search).get("page"));
+  if (Number.isInteger(requested) && requested >= 1 && requested <= numbers.length) {
+    archivePage = requested;
+  }
+  var searchPage = 1;
 
   // Accent folding, so "requete" finds "requête". The combining-mark range is
   // built from char codes rather than written literally: as source characters
@@ -55,42 +62,69 @@
     event.preventDefault();
   });
 
-  function report(shown) {
-    if (shown === 0) {
-      counter.textContent = strings.empty;
-      return;
-    }
+  function report(shown, page) {
     var template = shown === 1 ? strings.one : strings.many;
-    counter.textContent = template.replace("{n}", shown);
+    if (shown > size) {
+      template = form.dataset.range
+        .replace("{first}", (page - 1) * size + 1)
+        .replace("{last}", Math.min(page * size, shown));
+    }
+    counter.textContent = shown ? template.replace("{n}", shown) : strings.empty;
+  }
+
+  function setStep(rel, target) {
+    var link = pager.querySelector('[rel="' + rel + '"]');
+    var pageLink = numbers[target - 1];
+    if (pageLink && !pageLink.hidden) {
+      link.href = pageLink.href;
+      link.removeAttribute("aria-disabled");
+    } else {
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+    }
+  }
+
+  function render(matches, current) {
+    var total = Math.ceil(matches.length / size);
+    var start = (current - 1) * size;
+    grid.replaceChildren(...matches.slice(start, start + size));
+    report(matches.length, current);
+    if (!pager) return;
+    pager.hidden = total < 2;
+    numbers.forEach(function (link, i) {
+      link.hidden = i >= total;
+      if (i + 1 === current) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    setStep("prev", current - 1);
+    setStep("next", current + 1);
   }
 
   function apply() {
-    loadIndex(); // covers paste and autofill, which reach input without a focus
     var terms = fold(input.value).split(/\s+/).filter(Boolean);
-
     if (!terms.length) {
-      for (var i = 0; i < cards.length; i++) {
-        cards[i].classList.remove("is-filtered-out");
-      }
-      counter.textContent = "";
+      render(cards, archivePage);
       return;
     }
 
-    var shown = 0;
-    for (var j = 0; j < cards.length; j++) {
-      var text = haystack[j];
-      var match = true;
-      for (var k = 0; k < terms.length; k++) {
-        if (text.indexOf(terms[k]) === -1) {
-          match = false;
-          break;
-        }
-      }
-      cards[j].classList.toggle("is-filtered-out", !match);
-      if (match) shown++;
-    }
-    report(shown);
+    loadIndex();
+    var matches = cards.filter(function (card, i) {
+      return terms.every(function (term) { return haystack[i].includes(term); });
+    });
+    render(matches, searchPage);
   }
+
+  // Normal archive links remain native. While filtering, page through matches
+  // in place, keeping the query and the reader's original archive page.
+  if (pager) pager.addEventListener("click", function (event) {
+    var link = event.target.closest("a[href]");
+    if (!link || !input.value.trim()) return;
+    event.preventDefault();
+    searchPage = Number(link.dataset.page) || searchPage + (link.rel === "prev" ? -1 : 1);
+    apply();
+    grid.focus({ preventScroll: true });
+    grid.scrollIntoView({ block: "start" });
+  });
 
   /*
    * Full text lives in a separate index, fetched the first time the field is
@@ -136,7 +170,19 @@
   }
 
   input.addEventListener("focus", loadIndex);
-  input.addEventListener("input", apply);
+  input.addEventListener("input", function () {
+    searchPage = 1;
+    apply();
+  });
+  if (input.value || archivePage !== Number(grid.dataset.batch)) apply();
+  else report(cards.length, archivePage);
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+    if (event.target.isContentEditable || event.target.matches("input,textarea,select")) return;
+    event.preventDefault();
+    input.focus();
+  });
 
   // Escape clears, which is what a search field is expected to do.
   input.addEventListener("keydown", function (event) {

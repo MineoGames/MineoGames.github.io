@@ -1,6 +1,6 @@
 {% comment %}
-Filters the cards already rendered on the page — no index to build, no library,
-nothing to keep in sync. It searches what the card shows: title, summary, topic.
+Search includes every page of the current language and topic. Card text is
+instant, with the full-text index loaded on demand.
 
 Rendered hidden and revealed by the script, so a reader without JavaScript never
 meets a dead input. Wording travels as data attributes to keep the script free
@@ -15,15 +15,21 @@ of language.
   data-placeholder="Rechercher un article…"
   data-count-one="{n} article"
   data-count-many="{n} articles"
+  data-range="{first}–{last} sur {n} articles"
   data-empty="Aucun article ne correspond."
   {% else %}
   data-label="Search the posts"
   data-placeholder="Search the posts…"
   data-count-one="{n} post"
   data-count-many="{n} posts"
+  data-range="{first}–{last} of {n} posts"
   data-empty="No post matches."
   {% endif %}>
   <label class="sr-only" for="post-search-input" data-search-label></label>
-  <input class="post-search__input" id="post-search-input" type="search" autocomplete="off" spellcheck="false">
-  <p class="post-search__count" data-search-count aria-live="polite"></p>
+  <svg class="post-search__icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="10" cy="10" r="7"></circle>
+    <path d="M15 15l6 6"></path>
+  </svg>
+  <input class="post-search__input" id="post-search-input" type="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+  <kbd class="post-search__key" aria-hidden="true">/</kbd>
 </form>

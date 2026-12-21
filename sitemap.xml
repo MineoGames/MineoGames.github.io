@@ -10,6 +10,11 @@ Only pretty URLs are listed, which excludes assets, style.css and /404.html.
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% assign documents = site.pages | concat: site.posts %}
 {% for document in documents %}
+{% if document.archive_page %}
+  {% assign count = site.posts | where: "lang", document.lang | size %}
+  {% assign start = document.archive_page | minus: 1 | times: site.blog_page_size %}
+  {% if start >= count %}{% continue %}{% endif %}
+{% endif %}
 {% assign last_character = document.url | slice: -1 %}
 {% if last_character == "/" and document.sitemap != false %}
   <url>

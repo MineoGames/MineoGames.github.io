@@ -1,0 +1,35 @@
+{% comment %}Copyright Mineo Games 2026. All Rights Reserved.{% endcomment %}
+{% assign root = page.url | split: '/page/' | first | append: '/' | replace: '//', '/' %}
+{% assign routes = site.pages | map: "url" %}
+{% assign previous = include.current | minus: 1 %}
+{% assign following = include.current | plus: 1 %}
+{% if page.lang == "fr" %}
+  {% assign back_label = "Précédent" %}
+  {% assign next_label = "Suivant" %}
+{% else %}
+  {% assign back_label = "Previous" %}
+  {% assign next_label = "Next" %}
+{% endif %}
+{% capture numbers %}
+  {% for n in (1..include.total) %}
+    {% assign path = root %}
+    {% if n > 1 %}
+      {% assign path = root | append: 'page/' | append: n | append: '/' %}
+      {% comment %}A new batch can be read even before its static route is added.{% endcomment %}
+      {% unless routes contains path %}{% assign path = root | append: '?page=' | append: n %}{% endunless %}
+    {% endif %}
+    {% assign path = path | prepend: site.baseurl %}
+    {% if n == previous %}{% assign back_url = path %}{% endif %}
+    {% if n == following %}{% assign next_url = path %}{% endif %}
+    <a href="{{ path }}" data-page="{{ n }}" aria-label="Page {{ n }}"{% if n == include.current %} aria-current="page"{% endif %}>{{ n }}</a>
+  {% endfor %}
+{% endcapture %}
+<nav class="ds-pagination" aria-label="{% if page.lang == 'fr' %}Pages des articles{% else %}Blog pages{% endif %}">
+  <a rel="prev" aria-label="{{ back_label }}" {% if back_url %}href="{{ back_url }}"{% else %}aria-disabled="true"{% endif %}>
+    <span class="ds-chevron" aria-hidden="true"></span><span class="ds-pagination__label">{{ back_label }}</span>
+  </a>
+  {{ numbers }}
+  <a rel="next" aria-label="{{ next_label }}" {% if next_url %}href="{{ next_url }}"{% else %}aria-disabled="true"{% endif %}>
+    <span class="ds-pagination__label">{{ next_label }}</span><span class="ds-chevron" aria-hidden="true"></span>
+  </a>
+</nav>
