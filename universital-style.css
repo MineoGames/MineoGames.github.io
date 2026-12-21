@@ -104,9 +104,20 @@
 }
 
 /* Detail views of the original 1920 × 1080 frames. */
-.post-content .cluster-list,
-.post-content .tsr-setting {
+.post-content .cluster-list {
   width: 460px;
+  --w: 300;
+  --h: 168;
+  --x: 0;
+  --y: 718;
+}
+
+.post-content .tsr-setting {
+  width: 860px;
+  --w: 860;
+  --h: 270;
+  --x: 260;
+  --y: 50;
 }
 
 .post-content .cluster-list > a,
@@ -121,30 +132,6 @@
   max-width: none;
   width: calc(1920 / var(--w) * 100%);
   transform: translate(calc(-100% * var(--x) / 1920), calc(-100% * var(--y) / 1080));
-}
-
-.cluster-list {
-  --w: 300;
-  --h: 168;
-  --x: 0;
-  --y: 718;
-}
-
-/* Keep the setting and its value together, skipping the empty middle of the row. */
-.tsr-setting {
-  --w: 300;
-  --h: 49;
-  --x: 268;
-  --y: 266;
-}
-
-.tsr-setting > a::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 40%;
-  background: url("/img/blog/universital-tsr-settings.jpg") no-repeat;
-  background-size: calc(1920 / 180 * 100%) auto;
-  background-position: calc(920 / (1920 - 180) * 100%) calc(266 / (1080 - 49) * 100%);
 }
 
 .video-preview::before,
