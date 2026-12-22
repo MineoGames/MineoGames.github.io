@@ -52,8 +52,8 @@ pages_list:
   en:
     link: '/'
     pages:
-      Our games: 'games'
-      Our products: 'products'
+      Games: 'games'
+      Products: 'products'
       Blog: 'last-blog-post'
       About: 'about'
       Contact: 'contact'
@@ -62,8 +62,8 @@ pages_list:
   fr:
     link: '/accueil'
     pages:
-      Nos jeux: 'games'
-      Nos produits: 'products'
+      Jeux: 'games'
+      Produits: 'products'
       Blog: 'last-blog-post'
       À propos: 'about'
       Contact: 'contact'

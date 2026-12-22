@@ -8,7 +8,19 @@
     <section id="post" class="container content-section text-center ds-post">
       {% include post-hero.html %}
 
-      <section class="post-content ds-prose">{{ page.content | markdownify }}</section>
+      <section class="post-content ds-prose">
+        {{ page.content | markdownify }}
+        {% if page.ref %}
+          {% assign services = site.pages | where: 'layout', 'services' | where: 'lang', page.lang | first %}
+          {% assign offer = services.offers | where: 'article_ref', page.ref | first %}
+          {% if offer %}
+          <aside class="ds-read-also" aria-label="{{ offer.label | escape }}">
+            <span class="ds-eyebrow">{{ offer.label | escape }}</span>
+            <div>{{ offer.article_intro | escape }} <a href="{{ services.url | relative_url }}#{{ offer.id }}">{{ offer.article_link | escape }}</a>.</div>
+          </aside>
+          {% endif %}
+        {% endif %}
+      </section>
       {% include author-bio.html %}
       <a href="#page-top" class="ds-scroll-hint ds-scroll-hint--up page-scroll">
         {% include icon-chevrons.html class="ds-scroll-hint__icon" %}

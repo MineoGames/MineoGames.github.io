@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+  {% include head.html %}
+  <body id="page-top">
+    {% include nav.html %}
+    {% assign profile = 'https://www.malt.fr/profile/guillaumeescarieux' %}
+    <main class="services-page">
+      <header class="service-hero">
+        <div class="ds-container">
+          <div class="service-stage">
+            <div class="service-portraits">
+              <img class="service-portrait" src="{{ '/img/services/guillaume-escarieux.webp' | relative_url }}" alt="Guillaume Escarieux" width="1536" height="2048" fetchpriority="high">
+              <img class="service-portrait service-portrait--vr" src="{{ '/img/services/guillaume-vr.webp' | relative_url }}" alt="" width="1122" height="1402" fetchpriority="low">
+              <img class="service-portrait service-portrait--vfx" src="{{ '/img/services/guillaume-vfx-studio.webp' | relative_url }}" alt="" width="1122" height="1402" fetchpriority="low">
+            </div>
+          </div>
+          <div class="service-intro">
+            <small>Services</small>
+            <h1>{{ page.headline }}</h1>
+            <p>{{ page.intro }}</p>
+            <div class="credentials">
+              <a href="{{ profile }}" target="_blank" rel="noopener noreferrer">
+                <img src="{{ '/img/services/super-malter-1.svg' | relative_url }}" width="14" height="21" alt="">
+                <strong>Super Malter</strong>
+                <span>{{ page.reviews }} <i class="ds-chevron" aria-hidden="true"></i></span>
+              </a>
+              <div>
+                <img src="{{ '/img/services/france-immersive-learning.png' | relative_url }}" width="22" height="22" alt="">
+                <span>{{ page.member }} <a href="https://www.fil-asso.fr/page/2324300-nos-membres" target="_blank" rel="noopener noreferrer">France Immersive Learning</a></span>
+              </div>
+            </div>
+            <div class="service-actions">
+              <a class="ds-button ds-button--primary" href="#project">{{ page.talk }}</a>
+              <a class="service-link" href="{% if page.lang == 'fr' %}/accueil/{% else %}/{% endif %}#products">{{ page.products }} <i class="ds-chevron" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="work" class="ds-container" aria-labelledby="work-title">
+        <h2 id="work-title">{{ page.question }}</h2>
+        <div class="offers">
+          {% for offer in page.offers %}
+          {% assign offer_url = offer.url | default: profile %}
+          <article class="offer ds-card" id="{{ offer.id }}" aria-labelledby="{{ offer.id }}-title">
+            <div class="offer-media">
+              <img src="{{ offer.image | relative_url }}" alt="{{ offer.alt | escape }}" loading="lazy" decoding="async">
+            </div>
+            <div class="offer-copy">
+              <strong class="ds-eyebrow">{{ offer.label }}</strong>
+              <h3 id="{{ offer.id }}-title">{{ offer.title }}</h3>
+              <div class="offer-details">
+                <p>{{ offer.body }}</p>
+                <p class="deliverable"><b>{{ page.result_label }}</b>{{ offer.result }}</p>
+                <a class="service-link" href="{{ offer_url }}"{% if offer_url contains 'https://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ offer.link }} <i class="ds-chevron" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="project" class="ds-container" aria-labelledby="project-title" tabindex="-1">
+        <div>
+          <h2 id="project-title">{{ page.contact_title }}</h2>
+          <p>{{ page.contact_copy }}</p>
+          <a class="ds-button ds-button--primary" href="{{ profile }}" target="_blank" rel="noopener noreferrer">{{ page.contact_link }}</a>
+        </div>
+        <div class="service-bio">
+          <div class="service-bio__portrait">
+            <img class="author-bio__image" alt="" src="{{ '/img/services/guillaume-escarieux.webp' | relative_url }}" width="96" height="96" loading="lazy">
+          </div>
+          <div>
+            <strong>Guillaume Escarieux</strong>
+            <span>{{ page.role }}</span>
+          </div>
+          <p>{{ page.bio }}</p>
+        </div>
+      </section>
+    </main>
+    {% include cookie-consent.html %}
+    {% include footer.html %}
+    {% include js.html %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "url": {{ page.url | absolute_url | jsonify }},
+      "name": {{ page.headline | replace: '<br>', ' ' | jsonify }},
+      "image": {{ page.image | absolute_url | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "provider": {"@type": "Organization", "name": "Mineo Games", "url": {{ site.url | jsonify }}},
+      "serviceType": [{% for offer in page.offers %}{{ offer.label | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]
+    }
+    </script>
+  </body>
+</html>
