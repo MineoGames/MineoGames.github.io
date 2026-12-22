@@ -38,13 +38,16 @@
 }
 .studio-hero small::before,.vr-game small::before {
   content:"";width:1em;aspect-ratio:107/111;background:var(--studio-accent);
-  clip-path:polygon(100% 53.5%,26.8% 0,0 100%);
+  clip-path:polygon(0 0,100% 50%,0 100%);
 }
 .studio-hero h1,.vr-game :is(h1,h2,h3) {
   font:700 clamp(55px,min(8.7vw,13.4vh),134px)/.96 var(--mg-font-display);
   text-transform:uppercase;letter-spacing:-.01em;margin:19px 0 21px;
 }
 .studio-hero p {font-size:clamp(16px,1.35vw,22px);max-width:45ch;line-height:1.55;text-wrap:balance;color:#e5edfc}
+.studio-hero .ds-button-row {max-width:50rem}
+.studio-hero .ds-button {flex:1 1 20rem}
+
 .studio-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.22vw,18px);max-width:500px}
 .studio-actions .ds-button,.vr-finish .ds-button {
   --fill:var(--studio-blue);

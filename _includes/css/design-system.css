@@ -299,7 +299,14 @@ body.ds-textured::before {
 .ds-button--primary {
   background: var(--mg-color-action);
   color: #ffffff;
-  box-shadow: 0 0.75rem 1.4rem rgba(69, 128, 246, 0.2);
+  box-shadow: 0 0.75rem 1.4rem var(--mg-button-glow, rgba(69, 128, 246, 0.2));
+}
+
+/* Darker than the logo red to keep white labels legible. */
+.ds-button--red {
+  --mg-color-action: #d51f3a;
+  --mg-color-action-hover: #b31830;
+  --mg-button-glow: rgba(213, 31, 58, 0.2);
 }
 
 .ds-button--primary:hover,
