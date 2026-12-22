@@ -1,3 +1,10 @@
+{% assign top_label = 'Back to top' %}
+{% if page.lang == 'fr' %}{% assign top_label = 'Retour en haut' %}{% endif %}
+<button type="button" class="ds-back-top" aria-label="{{ top_label }}" title="{{ top_label }}" hidden>
+  {% include icon-chevrons.html class="ds-back-top__icon" %}
+</button>
+<script defer src="{{ '/js/back-top.js' | relative_url }}?v={{ page.asset_version }}"></script>
+
 <!-- Footer -->
 <footer>
   <div class="container text-center">

@@ -303,7 +303,8 @@ body.ds-textured::before {
 }
 
 /* Darker than the logo red to keep white labels legible. */
-.ds-button--red {
+.ds-button--red,
+.ds-back-top {
   --mg-color-action: #d51f3a;
   --mg-color-action-hover: #b31830;
   --mg-button-glow: rgba(213, 31, 58, 0.2);
@@ -504,6 +505,50 @@ body.ds-textured::before {
 }
 
 /* Shared scroll hint. */
+.ds-back-top {
+  --edge: clamp(16px, 3vw, 24px);
+  position: fixed;
+  z-index: 1020;
+  right: max(var(--edge), env(safe-area-inset-right));
+  bottom: calc(var(--consent-height, 0px) + var(--edge) + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: var(--mg-control-height);
+  height: var(--mg-control-height);
+  padding: 0;
+  color: #fff;
+  background: var(--mg-color-action);
+  border: 0;
+  box-shadow: 0 0.75rem 1.4rem var(--mg-button-glow);
+  cursor: pointer;
+}
+
+.ds-back-top[hidden] { display: none; }
+
+/* Keep the last footer links reachable above fixed controls. */
+footer::after {
+  content: "";
+  display: block;
+  height: var(--consent-height, 0px);
+}
+
+@media (max-width: 480px) {
+  footer::after { height: calc(var(--consent-height, 0px) + var(--mg-control-height)); }
+}
+.ds-back-top__icon { width: 22px; height: 22px; transform: rotate(180deg); }
+.ds-back-top:is(:hover, :focus-visible) { background: var(--mg-color-action-hover); }
+.ds-back-top:focus-visible { outline: 3px solid var(--mg-color-focus); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-back-top {
+    animation: mg-show-top .2s ease-out;
+    transition: background-color var(--mg-transition-fast);
+  }
+  .ds-back-top__icon { transition: translate var(--mg-transition-fast); }
+  .ds-back-top:is(:hover, :focus-visible) .ds-back-top__icon { translate: 0 -3px; }
+  @keyframes mg-show-top { from { opacity: 0; transform: translateY(6px); } }
+}
+
 .ds-scroll-hint {
   display: inline-grid;
   justify-items: center;
@@ -752,7 +797,7 @@ details[open] > summary .ds-accordion__icon {
   margin-top: var(--mg-home-content-gap);
 }
 
-/* Extend the light past Bootstrap's narrower text containers. */
+/* Full-width light centred on each heading, transparent at both edges. */
 .ds-home > .content-section::before {
   content: "";
   position: absolute;
@@ -760,12 +805,12 @@ details[open] > summary .ds-accordion__icon {
   top: 0;
   left: 50%;
   width: 100vw;
-  height: min(100%, 320px);
+  height: clamp(240px, 23vw, 320px);
   transform: translateX(-50%);
   pointer-events: none;
   background:
-    radial-gradient(ellipse 52% 320px at 5% 0, rgba(47, 110, 229, .24), transparent),
-    radial-gradient(ellipse 45% 230px at 93% 0, rgba(255, 56, 75, .14), transparent);
+    radial-gradient(ellipse 52% 50% at 5% 50%, rgba(47, 110, 229, .18), transparent),
+    radial-gradient(ellipse 45% 50% at 93% 50%, rgba(255, 56, 75, .10), transparent);
 }
 
 .ds-home .section-title {
@@ -871,18 +916,18 @@ details[open] > summary .ds-accordion__icon {
     animation: mg-home-rule .65s ease-out both;
   }
 
-  .ds-home .content-section.is-visible::before {
-    animation: mg-home-light .9s ease-out both;
+  .ds-home > .content-section::before {
+    opacity: .7;
+    transition: opacity .65s ease-out;
+  }
+
+  .ds-home > .content-section.is-visible::before {
+    opacity: 1;
   }
 
   @keyframes mg-home-rule {
     from { transform: scaleX(0); opacity: 0; }
     to { transform: scaleX(1); opacity: 1; }
-  }
-
-  @keyframes mg-home-light {
-    from { opacity: 0; }
-    to { opacity: 1; }
   }
 
   .ds-home :is(.game-banner__action, .product-banner__action)::after {
