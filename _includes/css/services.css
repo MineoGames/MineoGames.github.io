@@ -22,13 +22,6 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
-.services-page .ds-button {
-  font-size: var(--mg-text-md);
-  gap: var(--mg-space-3);
-  min-height: 54px;
-  padding-inline: 22px;
-}
-.services-page .ds-button::after { width: 1.35em; height: 1.35em; }
 .services-page a:focus-visible { outline: 3px solid var(--mg-color-focus); outline-offset: 4px; }
 
 /* Studio introduction */
@@ -117,6 +110,11 @@
   letter-spacing: -.01em;
   line-height: .97;
 }
+.service-intro h1 em {
+  color: var(--mg-color-brand);
+  font-style: italic;
+  text-shadow: 0 0 .11em color-mix(in srgb, currentColor 28%, transparent);
+}
 .service-intro p {
   max-width: 48ch;
   font-size: clamp(16px, 1.35vw, 21px);
@@ -193,7 +191,7 @@
 .deliverable b { display: block; color: var(--mg-color-text); margin-bottom: var(--mg-space-1); }
 .offer .service-link { margin-top: auto; align-self: start; justify-self: start; }
 .offer .service-link::before { content: ""; position: absolute; inset: 0; }
-.offer:is(:hover, :focus-within) { border-color: var(--accent); }
+.offer:is(:target, :hover, :focus-within) { border-color: var(--accent); }
 .offer:is(:hover, :focus-within) .service-link { color: var(--accent); }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 981px) {
@@ -249,7 +247,7 @@
   .service-hero .ds-container { min-height: 0; }
   .service-stage { top: 18%; mask-image: linear-gradient(black 53%, transparent min(100%, 53vw)); }
   .service-actions { gap: 16px; }
-  .service-actions .ds-button { font-size: 14px; padding-inline: 14px; }
+  .service-actions .ds-button { padding-inline: 14px; }
   .offers { grid-template-columns: 1fr; }
   #project { gap: 5%; }
   .service-bio__portrait { grid-row: auto; width: 72px; height: 72px; }

@@ -274,7 +274,7 @@ But next time, I'll prepare the tools and project in advance with pre-made menus
 
 🎥 **Watch the whole journey in the [Vlog](https://www.youtube.com/watch?v=Sb4inVisw9I)**
 
-🚀 **Consider [UGO](https://mineogames.gumroad.com/l/elslm) to organize and ensure your own project’s success**
+🚀 **Consider [UGO](https://www.notion.com/templates/ultimate-gamedev-organizer) to organize and ensure your own project’s success**
 
 
 

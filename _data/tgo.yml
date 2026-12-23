@@ -78,8 +78,6 @@ en:
       avatar: /img/tgo/avatar-4.png
       position: right-bottom
 
-  faq_title: FAQs
-  faq_intro: Here are some common questions about using TGO effectively for your game development projects.
   faq:
     - question: What is TGO?
       answer: TGO is a comprehensive Notion dashboard designed for indie game developers. It brings planning, tasks, notes, and project tracking into one focused workspace, so you can spend less time managing tools and more time creating your game.
@@ -163,8 +161,6 @@ fr:
       avatar: /img/tgo/avatar-4.png
       position: right-bottom
 
-  faq_title: FAQ
-  faq_intro: Les questions les plus fréquentes sur l'utilisation de TGO dans vos projets de jeu.
   faq:
     - question: Qu'est-ce que TGO ?
       answer: TGO est un dashboard Notion complet conçu pour les développeurs de jeux indépendants. Il réunit la planification, les tâches, les notes et le suivi de projet dans un seul espace de travail, pour passer moins de temps à gérer des outils et plus de temps à créer votre jeu.

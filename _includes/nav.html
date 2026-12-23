@@ -82,15 +82,15 @@
 					{% if page.layout == 'services' and p[1] == 'contact' %}
 					<a href="#project">{{ p[0] }}</a>
 					{% elsif nav_url %}
-					<a href="{{ nav_url | prepend: site.baseurl }}"{% if nav_section == p[1] %} aria-current="location"{% endif %}>{{ p[0] }}</a>
+					<a href="{{ nav_url | prepend: site.baseurl }}"{% if page.section-type == "index" %} data-target="#{{ p[1] }}"{% endif %}{% if nav_section == p[1] %} aria-current="location"{% endif %}>{{ p[0] }}</a>
 					{% elsif page.section-type == "index" %}
 					<a class="page-scroll" href="#{{ p[1] }}">{{ p[0] }}</a>
 					{% else %}
 					<a href="{{ site.pages_list[page.lang].link }}#{{ p[1] }}"{% if nav_section == p[1] %} aria-current="location"{% endif %}>{{ p[0] }}</a>
 					{% endif %}
 				</li>
-				{% if p[1] == 'products' %}
-				<li><a href="{% if page.lang == 'fr' %}/prestations/{% else %}/services/{% endif %}"{% if page.layout == 'services' %} aria-current="page"{% endif %}>Services</a></li>
+				{% if p[1] == 'games' %}
+				<li><a href="{% if page.lang == 'fr' %}/prestations/{% else %}/services/{% endif %}"{% if page.section-type == "index" %} data-target="#services"{% endif %}{% if page.layout == 'services' %} aria-current="page"{% endif %}>Services</a></li>
 				{% endif %}
 				{% endfor %}
 			</ul>

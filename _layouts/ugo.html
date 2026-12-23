@@ -123,7 +123,7 @@
 
       <section class="ds-container ugo-faq ugo-frame" id="faq">
         <div class="ds-frame ugo-frame__surface" aria-hidden="true"></div>
-        <h2>{{ t.faq_title }}</h2>
+        {% include faq-title.html %}
         <div class="ds-accordion ds-accordion--flush" data-accordion>
           {% for item in t.faq %}
           <h3 class="ds-accordion__heading">

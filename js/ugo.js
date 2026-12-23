@@ -167,18 +167,6 @@
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   if (!motion.matches || !window.IntersectionObserver) return;
-  const quote = document.querySelector('.ugo-review blockquote');
-  if (quote) {
-    // Let the quote come into view before the two fragments arrive.
-    const arrival = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.intersectionRatio >= 0.45)) return;
-      arrival.disconnect();
-      quote.classList.replace('awaiting-entry', 'entering');
-    }, {threshold: 0.45});
-    quote.classList.add('awaiting-entry');
-    arrival.observe(quote);
-  }
-
   // Reveal early enough that even a tall FAQ never leaves a large blank area.
   const corners = new IntersectionObserver(entries => {
     for (const {target, isIntersecting, boundingClientRect: rect} of entries) {

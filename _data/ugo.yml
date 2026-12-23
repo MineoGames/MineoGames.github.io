@@ -145,7 +145,6 @@ en:
           width: 905
           height: 278
 
-  faq_title: "Frequently asked questions"
   faq:
     - question: "Why not build my own Notion workspace?"
       answer: "You can. I spent years building a Notion workspace where all the modules work together. With UGO, everything is ready to use. You can start with tasks today and open the CRM when you contact your first publisher. Every module is yours to customize."
@@ -177,7 +176,7 @@ fr:
   rating_label: 5 étoiles sur 5
   zoom: Agrandir
   dashboard_alt: Accueil UGO avec les raccourcis vers les tâches, les projets, les jalons et le CRM
-  tour_title: "Votre backlog s’allonge. <em>Que garder pour la prochaine démo ?</em>"
+  tour_title: "Votre backlog s’allonge. <em>Quoi garder pour la prochaine démo ?</em>"
   tour_label: "Exemple <span class='ugo-gem' aria-hidden='true'></span> Vertical Slice"
   tour:
     - title: "Définissez le périmètre"
@@ -302,7 +301,6 @@ fr:
           width: 905
           height: 278
 
-  faq_title: "Questions fréquentes"
   faq:
     - question: "Pourquoi ne pas créer mon propre espace Notion ?"
       answer: "Bien sûr. J’ai mis des années à créer un espace Notion où tous les modules sont reliés. Avec UGO, tout est déjà prêt. Vous pouvez commencer par gérer vos tâches et n’ouvrir le CRM que le jour où vous contactez votre premier éditeur. Chaque module reste entièrement personnalisable."

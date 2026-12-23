@@ -9,7 +9,7 @@ description: "Vermin Exterminator a atteint le top 5 de la catégorie Best VR Pr
 ---
 Mineo Games a participé au **Game Development World Championship** pour la première fois en 2021. Ce concours en ligne vise à mettre de la lumière sur le travail des développeurs indépendants dans le monde entier.
 
-<a href="https://thegdwc.com/awards/"> <img src="https://i.imgur.com/faxQOS5.png" alt="GDWC 2021" /> </a>
+<img src="https://i.imgur.com/faxQOS5.png" alt="GDWC 2021" />
 
 Nous avons présenté Vermin Exterminator dans la catégorie **Meilleur Prototype VR**, en compétition avec une centaine de participants.
 
@@ -33,7 +33,7 @@ La révélation lors de la remise de prix virtuelle a été un moment intense.�
 
 Même si nous n'avons pas remporté la première place, ce fut une expérience incroyable!😛
 
-<a href="https://thegdwc.com/pages/game.php?game_guid=dc2987b6-f099-421d-936a-7919a3c7161b"> <img src="https://imgur.com/23HGk35.png" alt="GDWC 2021 cadeaux" style="width: 30%" class="center"/> </a>
+<img src="https://imgur.com/23HGk35.png" alt="GDWC 2021 cadeaux" style="width: 30%" class="center"/>
 
 **Inscrivez-vous à la newsletter pour recevoir des histoires comme celle-ci directement dans votre boîte mail.**
 

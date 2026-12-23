@@ -41,7 +41,7 @@ body.ugo {
 
 .ugo-hero {
   padding: clamp(12rem, 10vw, 16rem) 0 var(--ugo-gap);
-  background: radial-gradient(ellipse at 30% 46%, #ea10381c, transparent 44%);
+  background: radial-gradient(ellipse min(45vw, 36rem) 23rem at 0 0, color-mix(in srgb, var(--mg-color-brand) 6%, transparent), transparent);
 }
 
 .ugo-hero h1 {
@@ -57,13 +57,6 @@ body.ugo {
   margin-block: var(--mg-space-5) var(--mg-space-6);
   color: var(--mg-color-text-muted);
   font-size: var(--mg-text-lg);
-}
-
-.ugo-cta .ds-button {
-  gap: var(--mg-space-4);
-  min-height: 5.6rem;
-  font-size: var(--mg-text-md);
-  padding-inline: var(--mg-space-5);
 }
 
 .ugo-proof, .ugo-offer a:not(.ds-button), .ugo-faq a {
@@ -130,7 +123,8 @@ body.ugo {
   width: var(--corner-size);
   height: var(--corner-size);
   z-index: 1;
-  background: url("img/tgo/Corner.png") center / contain no-repeat;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 22% 78%, 78% 78%, 78% 22%);
+  background: linear-gradient(45deg, #ff4658, var(--mg-color-brand) 50%, #ee3045);
   pointer-events: none;
 }
 .ugo-frame::before { top: var(--corner-offset); left: var(--corner-offset); transform: rotate(180deg); }
@@ -597,7 +591,7 @@ body.ugo {
   .ugo .ugo-tour h2 { margin-bottom: var(--mg-space-6); }
 }
 @media (min-width: 60rem) and (max-width: 70rem) {
-  .ugo .ugo-hero .ugo-cta .ds-button { padding-inline: var(--mg-space-4); gap: var(--mg-space-2); }
+  .ugo .ugo-hero .ugo-cta .ds-button { padding-inline: var(--mg-space-4); }
 }
 @media (max-width: 59.99rem) {
   .ugo main > :is(.ugo-tour, .ugo-review, .ugo-offer, .ugo-faq, .ugo-final) { max-width: 66rem; }
@@ -691,7 +685,8 @@ html:has(.ugo-viewer[open]) { overflow: hidden; }
 
 
 /* Landing page hierarchy */
-.ugo .ugo-hero em, .ugo .ugo-tour em { color: #ff4362; text-shadow: 0 .4rem 3.5rem #ff264650; }
+.ugo .ugo-hero h1 em, .ugo .ugo-tour h2 em { color: #ff4362; text-shadow: 0 0 .11em color-mix(in srgb, currentColor 28%, transparent); }
+
 .ugo .ugo-rating { color:white; }
 .ugo .ugo-proof { text-decoration:none; }
 .ugo .ugo-proof:hover {color:var(--mg-color-link-hover)}
@@ -766,29 +761,41 @@ html:has(.ugo-viewer[open]) { overflow: hidden; }
   transform: rotate(197deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ugo-review {
-    --flight: max(5rem, 50vw - 42rem);
-    --rise: clamp(5rem, 8vw, 11rem);
-  }
-  @media (max-width: 59.99rem) {
-    .ugo-review { --flight: max(5rem, 50vw - 32rem); }
-  }
-  .ugo .ugo-review .awaiting-entry::before,
-  .ugo .ugo-review .awaiting-entry::after { opacity: 0; }
-  .ugo .ugo-review .entering::before {
-    animation: ugo-red-entry .74s cubic-bezier(.16,.62,.22,1) backwards;
-  }
-  .ugo .ugo-review .entering::after {
-    animation: ugo-blue-entry .78s .08s cubic-bezier(.16,.62,.22,1) backwards;
+  @supports (animation-timeline: view()) {
+    .ugo-review {
+      view-timeline-name: --ugo-review;
+      view-timeline-inset: 0;
+      --flight: clamp(2rem, 7vw, 10rem);
+      --rise: clamp(1rem, 3vw, 4rem);
+    }
+    .ugo .ugo-review blockquote::before {
+      --x: calc(-1 * var(--flight));
+      --y: calc(-1 * var(--rise));
+      --turn: -32deg;
+    }
+    .ugo .ugo-review blockquote::after {
+      --x: var(--flight);
+      --y: var(--rise);
+      --turn: 32deg;
+    }
+    .ugo .ugo-review blockquote::before,
+    .ugo .ugo-review blockquote::after {
+      animation: ugo-review-flight auto linear both;
+      animation-timeline: --ugo-review;
+    }
   }
 }
-@keyframes ugo-red-entry {
-  from { transform: translate(calc(-1 * var(--flight)), calc(-1 * var(--rise))) rotate(-133deg); }
-  to { transform: rotate(18deg); }
-}
-@keyframes ugo-blue-entry {
-  from { transform: translate(var(--flight), var(--rise)) rotate(348deg); }
-  to { transform: rotate(197deg); }
+@keyframes ugo-review-flight {
+  0%, 12%, 78%, 100% {
+    translate: var(--x) var(--y);
+    rotate: var(--turn);
+    opacity: 0;
+  }
+  32%, 58% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+  }
 }
 .ugo .ugo-review strong {color:white;}
 @media (min-width: 56.01rem) {

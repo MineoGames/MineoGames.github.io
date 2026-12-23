@@ -2,8 +2,6 @@
 .studio-hero, .vr-game {
   --studio-gutter: max(6vw, (100vw - 1260px) / 2);
   --studio-accent: var(--mg-color-brand);
-  --studio-blue: #2664e8;
-  --studio-red: #d51f3a;
   background: #030609;
   color: #fff;
   overflow: clip;
@@ -44,24 +42,144 @@
   font:700 clamp(55px,min(8.7vw,13.4vh),134px)/.96 var(--mg-font-display);
   text-transform:uppercase;letter-spacing:-.01em;margin:19px 0 21px;
 }
+.studio-hero h1 em {
+  color:var(--mg-color-brand);
+  font-style:italic;
+  text-shadow:0 0 .22em color-mix(in srgb,var(--mg-color-brand) 38%,transparent);
+}
 .studio-hero p {font-size:clamp(16px,1.35vw,22px);max-width:45ch;line-height:1.55;text-wrap:balance;color:#e5edfc}
-.studio-hero .ds-button-row {max-width:50rem}
-.studio-hero .ds-button {flex:1 1 20rem}
+.studio-links {
+  justify-content: flex-start;
+  gap: var(--mg-space-5);
+  margin-top: var(--mg-space-5);
+}
 
 .studio-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.22vw,18px);max-width:500px}
-.studio-actions .ds-button,.vr-finish .ds-button {
-  --fill:var(--studio-blue);
-  min-height:56px;padding:10px 8px;gap:10px;border:0;color:white;
-  font-size:clamp(15px,1.2vw,18px);font-weight:800;background:var(--fill);
-  box-shadow:0 6px 26px color-mix(in srgb,var(--fill) 23%,transparent);
-}
-.studio-actions .ds-button + .ds-button,.vr-finish .ds-button {--fill:var(--studio-red)}
-.studio-actions .ds-button:is(:hover,:focus-visible),.vr-finish .ds-button:is(:hover,:focus-visible) {
-  color:white;text-decoration:none;
-  box-shadow:inset 0 0 0 2px #ffffff90,0 6px 24px color-mix(in srgb,var(--fill) 42%,transparent);
-}
-.studio-actions .ds-button::after,.vr-finish .ds-button::after {width:1.35em;height:1.35em}
+.studio-actions .ds-button {padding-inline:8px}
 .studio-actions .trailer::before {content:"";background:white;clip-path:polygon(0 0,100% 50%,0 100%);height:.94em;width:.8em}
+
+/* Services and the founder's story on the two home pages. */
+.studio-services, .studio-story {
+  max-width: 1140px;
+  margin-inline: auto;
+  display: grid;
+  column-gap: clamp(32px, 5vw, 72px);
+}
+.studio-services {
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  padding-bottom: var(--mg-home-content-gap);
+}
+.studio-services__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--mg-color-border);
+}
+.studio-services__links a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--mg-space-1) var(--mg-space-4);
+  padding: var(--mg-space-5) var(--mg-space-2);
+  color: var(--mg-color-text-muted);
+  font-size: var(--mg-text-md);
+  line-height: var(--mg-leading-body);
+  text-wrap: pretty;
+  border-bottom: 1px solid var(--mg-color-border);
+}
+.studio-services__links h3 {
+  color: var(--mg-color-text);
+  margin: 0;
+  font: 700 clamp(28px, 2.45vw, 36px)/1.08 var(--mg-font-display);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.studio-services__links .ds-chevron {
+  grid-area: 1 / 2 / span 2;
+  color: #fff;
+  width: 1.4em;
+  height: 1.4em;
+}
+.studio-services__links a:is(:hover, :focus-visible) {
+  text-decoration: none;
+  color: var(--mg-color-text);
+  border-color: var(--mg-color-brand);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--mg-color-brand) 10%, transparent));
+}
+.studio-services__links a:is(:hover, :focus-visible) .ds-chevron { color: var(--mg-color-brand); }
+.studio-services__links a:focus-visible { outline: 2px solid var(--mg-color-focus); }
+.studio-services__portraits {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.24;
+  background: radial-gradient(ellipse 44% 48% at 55% 48%, color-mix(in srgb, var(--mg-color-action) 34%, transparent), transparent);
+  mask-image: linear-gradient(black 68%, transparent);
+}
+.studio-services__portraits img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.studio-services__game, .studio-services__vfx { opacity: 0; }
+/* Compensate for the transparent headroom in the T-shirt portrait. */
+.studio-services__portraits .studio-services__game { object-position: center 19%; }
+.studio-services__portraits .studio-services__vfx { width: 82%; left: 10%; }
+.studio-services:has([data-portrait="game"]:is(:hover, :focus-visible)) .studio-services__game,
+.studio-services:has([data-portrait="vfx"]:is(:hover, :focus-visible)) .studio-services__vfx { opacity: 1; }
+.studio-services:has([data-portrait]:not([data-portrait="vr"]):is(:hover, :focus-visible)) .studio-services__vr { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-services__portraits img { transition: opacity var(--mg-transition-base); }
+  .studio-services__links .ds-chevron { transition: color var(--mg-transition-fast), translate var(--mg-transition-fast); }
+  .studio-services__links a:is(:hover, :focus-visible) .ds-chevron { translate: 4px; }
+}
+
+.studio-story {
+  grid-template-columns: 1fr minmax(37rem, 1fr);
+  grid-template-rows: auto auto;
+}
+.studio-story > div { align-self: start; }
+.studio-story figure {
+  grid-area: 1 / 1 / span 2;
+  align-self: center;
+}
+.studio-story img { display: block; width: 100%; height: auto; }
+.studio-story figcaption {
+  margin-top: var(--mg-space-3);
+  font-size: var(--mg-text-sm);
+  color: var(--mg-color-text-muted);
+}
+.studio-story p {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--mg-color-text-muted);
+}
+.studio-story p + p { margin-top: var(--mg-space-4); }
+.studio-story strong { color: var(--mg-color-text); }
+.studio-story .studio-story__lead {
+  align-self: end;
+  margin-bottom: var(--mg-space-4);
+  font-size: var(--mg-text-xl);
+  color: var(--mg-color-text);
+}
+@media (max-width: 780px) {
+  .studio-services, .studio-story {
+    grid-template-columns: 1fr;
+    max-width: 58rem;
+  }
+  .studio-services__portraits { grid-row: 1; aspect-ratio: auto; height: clamp(150px, 48vw, 235px); }
+  .studio-services__portraits img { object-fit: contain; }
+  .studio-services__portraits .studio-services__game { top: -8%; height: 108%; }
+  .studio-services__portraits .studio-services__vr { width: min(94%, 38rem); left: 50%; translate: -50%; object-fit: cover; }
+  .studio-services__links a { padding: var(--mg-space-4) var(--mg-space-1); font-size: 15px; }
+  .studio-story { grid-template-rows: auto; gap: var(--mg-space-5); }
+  .studio-story figure { grid-area: auto; }
+  .studio-story .studio-story__lead { margin: 0; }
+}
 
 /* Game covers and scene-by-scene gameplay. */
 .vr-game {padding-top:76px;--studio-light:103 221 76}
@@ -96,7 +214,6 @@
 .vr-clip button[data-paused=true]::before {background:white;clip-path:polygon(0 0,100% 50%,0 100%);border:none;margin-left:3px}
 .vr-finish,.vr-feature {display:flex;align-items:center;justify-content:center;gap:14px}
 .vr-finish {gap:clamp(40px,7vw,114px);border-top:1px solid #ffffff22;padding:35px 0}
-.vr-finish .ds-button {padding-inline:20px;font-size:16px}
 .vr-feature {color:white;font-weight:700}
 .vr-feature img {flex:none;width:clamp(64px,10vw,88px);height:auto}
 .vr-feature span span {display:block;font-weight:500;color:#9bc6ff}
@@ -111,7 +228,6 @@
   .vermin-exterminator .vr-cover img {left:50%;transform:translateX(-50%);width:2600px;mask-image:linear-gradient(90deg,transparent,black 18% 95%,transparent)}
 }
 @media(max-width:1099px){
-  .studio-actions .ds-button {font-size:14px;min-height:48px;gap:7px}
   .vr-scene {gap:5%}
   .vr-body p {font-size:15px}
   .vr-cover {padding:26px 4.5vw;min-height:310px}
@@ -123,6 +239,7 @@
   .studio-hero::before {background:linear-gradient(180deg,transparent calc(64px + clamp(130px,40vw,235px)),#030609 calc(64px + clamp(282px,82vw,410px)))}
   .studio-hero h1 {font-size:clamp(42px,14.8vw,88px)}
   .studio-hero p {max-width:39ch}
+  .studio-links {gap:var(--mg-space-4)}
   .studio-actions .ds-button {padding:10px 5px}
   .vr-game {padding-top:64px}
   .vr-cover {display:block;padding:calc(43vw + 10px) 5vw 25px}
@@ -137,8 +254,19 @@
   .vr-scene,.vr-scene:nth-child(odd) {display:flex;flex-direction:column;align-items:stretch;gap:14px}
   .vr-scene::before {inset:30% 0 0;background:radial-gradient(ellipse 60% 48% at center,rgb(var(--studio-light) / .15),transparent)}
   .vr-finish {flex-direction:column;gap:20px}
-  .vr-finish .ds-button {width:100%;font-size:14px;padding-inline:8px}
+  .vr-finish .ds-button {width:100%;padding-inline:8px}
   .vr-guide > div {grid-template-columns:1fr}
+}
+@media(min-width:540px) and (max-width:780px) and (max-height:980px){
+  .studio-hero {padding-top:calc(64px + clamp(255px,36svh,310px))}
+  .studio-hero h1 {font-size:clamp(62px,8.5svh,76px)}
+}
+@media(max-width:409px){
+  .studio-links .ds-button {padding-inline:var(--mg-space-4)}
+}
+@media(max-width:359px){
+  .studio-links {gap:var(--mg-space-2)}
+  .studio-links .ds-button {padding-inline:var(--mg-space-2)}
 }
 @media(max-width:460px){
   .vr-cover .studio-actions {grid-template-columns:1fr}

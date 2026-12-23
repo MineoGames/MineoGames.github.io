@@ -23,12 +23,12 @@
   ],
   "store": "https://mineogames.itch.io/vermin-exterminator",
   "trailer": "https://youtu.be/P_mEp9Ki7vg",
-  "feature": "https://thegdwc.com/pages/game.php?game_guid=dc2987b6-f099-421d-936a-7919a3c7161b",
   "badge": "/img/vermin-exterminator/GDWC_2021-Finalist_Badges-White-500x500-VR_Proto.png",
   "fr": {
     "status": "En développement",
     "action": "Essayer sur itch.io",
     "final_action": "Essayer le prototype sur itch.io",
+    "feature_url": "/2022/03/17/GDWC-2021-FINALIST-FR/",
     "feature": "Finaliste GDWC 2021",
     "prize": "Meilleur prototype VR",
     "episodes": [
@@ -98,6 +98,7 @@
     "status": "In development",
     "action": "Try on itch.io",
     "final_action": "Try the prototype on itch.io",
+    "feature_url": "/2022/03/17/GDWC-2021-FINALIST/",
     "feature": "GDWC 2021 finalist",
     "prize": "Best VR Prototype",
     "episodes": [

@@ -8,6 +8,7 @@
       {% for p in site.pages_list[page.lang].pages %}
       {% assign path = page.lang | append: '/' | append: p[1] | append: '.html' %}
       {% include {{ path }} %}
+      {% if p[1] == "games" %}{% include home-services.html %}{% endif %}
       {% endfor %}
     </main>
     <script>

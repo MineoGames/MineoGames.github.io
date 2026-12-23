@@ -1,0 +1,24 @@
+- anchor: "#diagnostic"
+  portrait: game
+  fr:
+    title: Optimiser
+    detail: Les performances de votre jeu ou simulateur sous Unreal Engine 5.
+  en:
+    title: Optimize
+    detail: Performance in your Unreal Engine 5 game or simulator.
+- anchor: "#prototype"
+  portrait: vr
+  fr:
+    title: Développer
+    detail: Une mécanique de jeu, une formation en VR ou une démo produit.
+  en:
+    title: Develop
+    detail: Gameplay mechanics, VR training or interactive product demos.
+- anchor: "#production"
+  portrait: vfx
+  fr:
+    title: Mettre en scène
+    detail: Vos produits en 3D et vos vidéos grâce aux VFX.
+  en:
+    title: Showcase
+    detail: Your products in 3D and enhance your videos with VFX.

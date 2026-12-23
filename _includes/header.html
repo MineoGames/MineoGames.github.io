@@ -4,16 +4,13 @@
   <div>
     {% if page.lang == 'fr' %}
       <small>Studio indépendant</small>
-      <h1>L’immersion<br>à portée de main.</h1>
+      <h1><em>L’immersion</em><br>à portée de main.</h1>
       <p>Nous créons des jeux et des expériences sur&nbsp;mesure avec Unreal&nbsp;Engine, en&nbsp;VR comme sur&nbsp;écran.</p>
     {% else %}
       <small>Independent studio</small>
-      <h1>Immersion<br>at your fingertips.</h1>
+      <h1><em>Immersion</em><br>at your fingertips.</h1>
       <p>We build games and custom experiences with Unreal&nbsp;Engine, both in&nbsp;VR and on&nbsp;screen.</p>
     {% endif %}
-    <div class="ds-button-row">
-      <a class="ds-button ds-button--primary page-scroll" href="#games">{% if page.lang == 'fr' %}Nos jeux{% else %}Our games{% endif %}</a>
-      <a class="ds-button ds-button--primary ds-button--red" href="{% if page.lang == 'fr' %}/prestations/{% else %}/services/{% endif %}">{% if page.lang == 'fr' %}Nos services{% else %}Our services{% endif %}</a>
-    </div>
+    {% include studio-links.html %}
   </div>
 </header>

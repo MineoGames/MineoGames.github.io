@@ -211,13 +211,7 @@ body.tgo {
   text-align: center;
 }
 
-/* Shape, colour and glow now come from the base component. Only the CTA's
-   generous footprint is page-specific. */
-.tgo .ds-button {
-  min-width: 39rem;
-  min-height: 7.2rem;
-  padding-inline: 3rem;
-}
+.tgo .ds-button { min-width: 39rem; }
 
 @media (max-width: 359px) {
   .tgo-cta__access { display: block; }
@@ -459,23 +453,38 @@ body.tgo {
   text-align: center;
 }
 
-.tgo-chevrons {
-  width: 9.8rem;
-  margin: 0 auto 5.7rem;
-}
-
-.tgo-chevrons svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 .tgo-section--conversion .tgo-cta {
-  margin-top: 0;
+  position: relative;
+  width: min(100%, 39rem);
+  margin: 3rem auto 0;
+}
+
+/* Faceted markers point at the purchase link without adding a control. */
+.tgo-section--conversion .tgo-cta::before,
+.tgo-section--conversion .tgo-cta::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: -2.5rem;
+  width: clamp(1.4rem, 1.6vw, 2rem);
+  aspect-ratio: 1;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.tgo-section--conversion .tgo-cta::before {
+  left: -.5rem;
+  rotate: 45deg;
+  background: linear-gradient(135deg,#fc5262 40%,#c81645 41% 65%,#781633 66%);
+}
+.tgo-section--conversion .tgo-cta::after {
+  right: -.5rem;
+  rotate: -45deg;
+  scale: -1 1;
+  background: linear-gradient(135deg,#639bff 40%,#3259d7 41% 65%,#202e83 66%);
 }
 
 .tgo-proof--conversion {
-  margin: 24.1rem 0 0;
+  margin: var(--mg-section-gap) 0 0;
 }
 
 .tgo-character {
@@ -562,25 +571,10 @@ body.tgo {
   max-width: 138rem;
   margin: 0 auto;
   padding: 7.5rem 5rem 6rem;
-  box-shadow: 8rem 6rem 10rem -7rem rgba(255, 36, 66, 0.17), -6rem -3rem 10rem -8rem rgba(47, 72, 255, 0.08);
-}
-
-.tgo-faq__heading .tgo-section__title {
-  color: var(--mg-color-action-text);
-  font-size: var(--mg-text-3xl);
-  text-align: left;
-}
-
-.tgo-faq__heading .tgo-section__intro {
-  max-width: 83.2rem;
-  margin-inline: 0;
-  text-align: left;
-  font-size: var(--mg-text-md);
 }
 
 .tgo-faq__accordion {
   overflow: visible;
-  margin-top: 7.5rem;
   border: 0;
   border-top: 1px solid var(--mg-color-border);
   border-radius: 0;
@@ -808,9 +802,7 @@ body.tgo {
   .tgo .ds-button {
     width: min(100%, 35rem);
     min-width: 0;
-    min-height: 5rem;
     padding-inline: 1.5rem;
-    font-size: var(--mg-text-md);
   }
 
   .tgo-split {
@@ -887,10 +879,7 @@ body.tgo {
     padding: 1rem 0 2rem;
   }
 
-  .tgo-chevrons {
-    width: 6rem;
-    margin-bottom: 3rem;
-  }
+  .tgo-section--conversion .tgo-cta { max-width: 35rem; }
 
   .tgo-proof--conversion {
     margin-top: 9rem;
@@ -936,15 +925,6 @@ body.tgo {
     padding: 4rem 2rem;
   }
 
-  .tgo-faq__heading .tgo-section__title,
-  .tgo-faq__heading .tgo-section__intro {
-    text-align: left;
-  }
-
-  .tgo-faq__accordion {
-    margin-top: 3rem;
-  }
-
   .tgo .ds-accordion__trigger {
     gap: 1rem;
     padding: 2rem 0;
@@ -973,7 +953,7 @@ body.tgo {
 
 /* TGO motion. The static layout also works without JS or with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .tgo .awaiting-entry:not(:focus-within) { opacity: 0; }
+  .tgo .awaiting-entry:not(.tgo-cta, :focus-within) { opacity: 0; }
   .tgo-hero__lead, .tgo-hero__accent { animation: tgo-rise 380ms ease-out backwards; }
   .tgo-hero__accent { animation-delay: 90ms; }
   .tgo .ds-accordion__trigger { transition: color var(--mg-transition-fast); }
@@ -1019,13 +999,27 @@ body.tgo {
     filter: var(--tgo-icon-shadow) brightness(1.16);
   }
 
-  .tgo-chevrons.in-view svg { animation: tgo-bounce 2.2s ease-in-out .45s 2; }
-  @keyframes tgo-bounce {
-    0%, 34%, 100% { translate: 0 0; }
-    10% { translate: 0 .9rem; }
-    19% { translate: 0 -.2rem; }
-    26% { translate: 0 .4rem; }
+  .tgo-section--conversion .tgo-cta.awaiting-entry::before,
+  .tgo-section--conversion .tgo-cta.awaiting-entry::after { opacity: 0; }
+  .tgo-section--conversion .tgo-cta.in-view::before,
+  .tgo-section--conversion .tgo-cta.in-view::after {
+    --arc-side: 1;
+    animation: tgo-corner-arc 760ms linear backwards;
   }
+  .tgo-section--conversion .tgo-cta.in-view::after { --arc-side: -1; }
+  @keyframes tgo-corner-arc {
+    0% { opacity: 0; translate: calc(3.8rem * var(--arc-side)) 0; transform: scale(.2); }
+    20% { opacity: .8; translate: calc(3.2rem * var(--arc-side)) -1rem; transform: scale(.49); }
+    40% { opacity: 1; translate: calc(2rem * var(--arc-side)) -1.6rem; transform: scale(.8); }
+    55% { translate: calc(1.1rem * var(--arc-side)) -1.45rem; transform: scale(1); }
+    70% { translate: calc(.4rem * var(--arc-side)) -1rem; transform: scale(1.09); }
+    88% { translate: calc(.05rem * var(--arc-side)) -.15rem; transform: scale(1.02); }
+    100% { opacity: 1; translate: 0 0; transform: scale(1); }
+  }
+  .tgo-section--conversion .tgo-cta::before,
+  .tgo-section--conversion .tgo-cta::after { transition: translate var(--mg-transition-fast); }
+  .tgo-section--conversion .tgo-cta:has(.ds-button:is(:hover, :focus-visible))::before { translate: 4px 4px; }
+  .tgo-section--conversion .tgo-cta:has(.ds-button:is(:hover, :focus-visible))::after { translate: -4px 4px; }
 
   /* Highlights stay registered with the artwork at every responsive size. */
   .tgo-character__art.in-view::before,

@@ -289,7 +289,7 @@ Mais la prochaine fois, je **préparerai les outils en avance**, et **je testera
 
 🎥 **Regardez toute l’aventure dans le [Vlog](https://www.youtube.com/watch?v=Sb4inVisw9I)**
 
-🛠 **Découvrez [UGO](https://mineogames.gumroad.com/l/elslm) pour vous mettre en place l'organisation qui garantira le succès de vos projets**
+🛠 **Découvrez [UGO](https://www.notion.com/templates/ultimate-gamedev-organizer) pour vous mettre en place l'organisation qui garantira le succès de vos projets**
 
 
 {% include fr/subscribe-form.html title="Recevez nos futures épopées par email" %}

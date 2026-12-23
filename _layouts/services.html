@@ -16,7 +16,7 @@
           </div>
           <div class="service-intro">
             <small>Services</small>
-            <h1>{{ page.headline }}</h1>
+            <h1>{{ page.headline | replace: 'Unreal Engine 5', '<em>Unreal Engine 5</em>' }}</h1>
             <p>{{ page.intro }}</p>
             <div class="credentials">
               <a href="{{ profile }}" target="_blank" rel="noopener noreferrer">

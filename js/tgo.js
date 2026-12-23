@@ -87,7 +87,7 @@
   label();
   character.append(pause);
 
-  var items = document.querySelectorAll(".tgo .ds-frame, .tgo-feature, .tgo-character__callout, .tgo-character__art, .tgo-chevrons");
+  var items = document.querySelectorAll(".tgo .ds-frame, .tgo-feature, .tgo-character__callout, .tgo-character__art, .tgo-section--conversion .tgo-cta");
   var arrivals = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
@@ -119,7 +119,7 @@
   }, {rootMargin: "0px 0px -80px", threshold: [0, .42]});
   items.forEach(function (el) {
     if (motion.matches && el.getBoundingClientRect().top >= window.innerHeight &&
-        el.matches(".ds-frame, .tgo-feature, .tgo-character__callout")) {
+        el.matches(".ds-frame, .tgo-feature, .tgo-character__callout, .tgo-cta")) {
       el.classList.add("awaiting-entry");
     }
     arrivals.observe(el);

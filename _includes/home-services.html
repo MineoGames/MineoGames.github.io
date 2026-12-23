@@ -1,0 +1,24 @@
+{% comment %}Copyright Mineo Games 2026. All Rights Reserved.{% endcomment %}
+{% assign services_page = site.pages | where: 'ref', 'services' | where: 'lang', page.lang | first %}
+<section id="services" class="content-section ds-container" aria-labelledby="home-services-title">
+  <h2 class="section-title" id="home-services-title">{% if page.lang == 'fr' %}Nos services{% else %}Our services{% endif %}</h2>
+  <div class="studio-services">
+    <ul class="studio-services__links" data-avoid-back-top>
+      {% for service in site.data.home_services %}
+        {% assign copy = service[page.lang] %}
+        <li>
+          <a data-portrait="{{ service.portrait }}" href="{{ services_page.url | relative_url }}{{ service.anchor }}">
+            <h3>{{ copy.title }}</h3>
+            <span>{{ copy.detail }}</span>
+            <i class="ds-chevron" aria-hidden="true"></i>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="studio-services__portraits" aria-hidden="true">
+      <img class="studio-services__vr" src="{{ '/img/services/guillaume-vr.webp' | relative_url }}" width="1122" height="1402" loading="lazy" decoding="async" alt="">
+      <img class="studio-services__game" src="{{ '/img/services/guillaume-escarieux.webp' | relative_url }}" width="1536" height="2048" loading="lazy" decoding="async" alt="">
+      <img class="studio-services__vfx" src="{{ '/img/services/guillaume-vfx-studio.webp' | relative_url }}" width="1122" height="1402" loading="lazy" decoding="async" alt="">
+    </div>
+  </div>
+</section>

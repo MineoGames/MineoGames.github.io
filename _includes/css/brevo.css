@@ -198,7 +198,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--mg-control-height);
+  min-height: var(--mg-button-height);
   padding: var(--mg-space-3) var(--mg-space-5);
   border: 1px solid transparent;
   border-radius: 0;
@@ -206,7 +206,7 @@
   box-shadow: 0 0.75rem 1.4rem rgba(69, 128, 246, 0.2);
   color: #fff;
   font-family: var(--mg-font-body);
-  font-size: var(--mg-text-xl);
+  font-size: var(--mg-button-text);
   font-weight: 700;
   line-height: 1.2;
   transition: background-color var(--mg-transition-fast);

@@ -84,6 +84,8 @@ html {
   --mg-gutter: clamp(1.5rem, 0.2rem + 3.5vw, 6.4rem);
   --mg-section-gap: clamp(4rem, 1.6rem + 6.7vw, 11.2rem);
   --mg-control-height: 48px;
+  --mg-button-height: 5.6rem;
+  --mg-button-text: clamp(1.6rem, 1.3vw, 1.8rem);
 
   --mg-transition-fast: 150ms ease;
   --mg-transition-base: 300ms ease;
@@ -282,16 +284,17 @@ body.ds-textured::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--mg-control-height);
+  min-height: var(--mg-button-height);
   padding: var(--mg-space-3) var(--mg-space-5);
   border: 1px solid transparent;
   /* Square, like the TGO CTA and the footer buttons. The art direction has no
      rounded controls; --mg-radius-* is for surfaces. */
   border-radius: 0;
   font-family: var(--mg-font-body);
-  font-size: var(--mg-text-xl);
+  font-size: var(--mg-button-text);
   font-weight: 700;
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   transition: background-color var(--mg-transition-fast), border-color var(--mg-transition-fast), color var(--mg-transition-fast);
 }
@@ -312,6 +315,7 @@ body.ds-textured::before {
 
 .ds-button--primary:hover,
 .ds-button--primary:focus-visible {
+  text-decoration: none;
   background: var(--mg-color-action-hover);
   color: #ffffff;
 }
@@ -524,6 +528,7 @@ body.ds-textured::before {
 }
 
 .ds-back-top[hidden] { display: none; }
+.ds-back-top.is-overlapping:not(:focus-visible) { visibility: hidden; }
 
 /* Keep the last footer links reachable above fixed controls. */
 footer::after {
@@ -635,6 +640,21 @@ footer::after {
   background: var(--mg-color-surface);
 }
 
+.tgo-faq, .ugo-faq {
+  box-shadow: 4rem 3rem 6rem -3.6rem color-mix(in srgb, var(--mg-color-brand) 8%, transparent),
+              -6rem -3rem 10rem -8rem rgba(47, 72, 255, .08);
+}
+
+main section h2.ds-faq-title {
+  margin: 0 0 var(--mg-space-5);
+  color: #fff;
+  font: 800 clamp(3rem, 3vw, 4.6rem)/1.16 var(--mg-font-body);
+  letter-spacing: -.035em;
+  text-transform: none;
+  text-align: left;
+  text-wrap: balance;
+}
+
 .ds-accordion__heading {
   margin: 0;
   font: inherit;
@@ -701,6 +721,8 @@ a:is(.ds-button, .button)::after {
   transform: rotate(-90deg);
 }
 a:is(.ds-button, .button)::after {
+  width: 1.1em;
+  height: 1.1em;
   content: "";
 }
 .ds-chevron--external {

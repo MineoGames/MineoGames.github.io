@@ -116,8 +116,8 @@ Si tu t’es déjà senti perdu dans un projet, si tu veux mieux prioriser, ou s
 
 🔗 Tu peux essayer :
 
-🆓 **Version gratuite** — [Télécharger TGO sur Gumroad](https://mineogames.gumroad.com/l/brhdg)  
-💼 **Version complète** — [Obtenir UGO sur Gumroad](https://mineogames.gumroad.com/l/elslm)
+🎮 **Modèle Notion allégé** — [Voir TGO sur Notion Marketplace](https://www.notion.com/templates/tiny-gamedev-organizer)<br>
+💼 **Version complète** — [Obtenir UGO sur Notion Marketplace](https://www.notion.com/templates/ultimate-gamedev-organizer)
 
 ---
 
@@ -153,10 +153,10 @@ C’est modulaire, pas rigide.
 <details class="ds-accordion__item">
 <summary class="ds-accordion__trigger"><span>Quelle est la différence entre UGO et Tiny GameDev Organizer ?</span><span class="ds-accordion__icon" aria-hidden="true"></span></summary>
 <div class="ds-accordion__panel" markdown="1">
-**TGO** est une version gratuite, allégée, idéale pour les jams ou les projets simples.
+**TGO** est un modèle Notion allégé, idéal pour les jams ou les projets simples.
 **UGO** est la version complète, pensée pour les productions plus longues ou plus complexes et pour gérer le studio dans son ensemble.
 
-🆓 Essaie TGO ici → [Tiny GameDev Organizer sur Gumroad](https://mineogames.gumroad.com/l/brhdg)
+🎮 Découvre TGO → [Tiny GameDev Organizer sur Notion Marketplace](https://www.notion.com/templates/tiny-gamedev-organizer)
 </div>
 </details>
 
@@ -218,7 +218,7 @@ On construit mieux, quand on construit ensemble 🎮
       "name": "Quelle est la différence entre UGO et Tiny GameDev Organizer ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TGO est une version gratuite et simplifiée de UGO, idéale pour les game jams ou les petits projets. UGO est la version complète, adaptée aux productions plus ambitieuses."
+        "text": "TGO est un modèle Notion allégé, idéal pour les game jams ou les petits projets. UGO est la version complète, adaptée aux productions plus ambitieuses."
       }
     },
     {

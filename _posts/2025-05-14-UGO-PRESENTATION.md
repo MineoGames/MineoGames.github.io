@@ -120,8 +120,8 @@ If this resonates, check out the full video where I explain:
 
 And if you want to try it:
 
-🆓 Try the free version — [Get TGO on Gumroad](https://mineogames.gumroad.com/l/brhdg)  
-💼 Grab the full template — [Get UGO on Gumroad](https://mineogames.gumroad.com/l/elslm)
+🎮 Explore the lightweight template — [Get TGO on Notion Marketplace](https://www.notion.com/templates/tiny-gamedev-organizer)<br>
+💼 Grab the full template — [Get UGO on Notion Marketplace](https://www.notion.com/templates/ultimate-gamedev-organizer)
 
 ---
 
@@ -171,10 +171,10 @@ In fact, it was originally created by one. Everything is flexible and scalable �
 <details class="ds-accordion__item">
 <summary class="ds-accordion__trigger"><span>What’s the difference between UGO and Tiny GameDev Organizer?</span><span class="ds-accordion__icon" aria-hidden="true"></span></summary>
 <div class="ds-accordion__panel" markdown="1">
-**Tiny GameDev Organizer (TGO)** is a free, simplified version of UGO — great for game jams, fast prototyping, or students starting out.
+**Tiny GameDev Organizer (TGO)** is a lightweight Notion template — great for game jams, fast prototyping, or students starting out.
 UGO is the full version, designed for longer or more complex projects with more structure.
 
-🆓 Try TGO here → [Get TGO on Gumroad](https://mineogames.gumroad.com/l/brhdg)
+🎮 Explore TGO → [Get TGO on Notion Marketplace](https://www.notion.com/templates/tiny-gamedev-organizer)
 </div>
 </details>
 
@@ -225,7 +225,7 @@ It helped us stay organized during tight deadlines, from task tracking to post-m
       "name": "What’s the difference between UGO and Tiny GameDev Organizer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TGO is a free, lightweight version of UGO for shorter projects or jams. UGO is the full system for long-term or professional workflows."
+        "text": "TGO is a lightweight Notion template for shorter projects or jams. UGO is the full system for long-term or professional workflows."
       }
     },
     {
