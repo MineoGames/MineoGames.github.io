@@ -110,7 +110,7 @@
   letter-spacing: -.01em;
   line-height: .97;
 }
-.service-intro h1 em {
+.service-intro h1 em, #project-title em {
   color: var(--mg-color-brand);
   font-style: italic;
   text-shadow: 0 0 .11em color-mix(in srgb, currentColor 28%, transparent);

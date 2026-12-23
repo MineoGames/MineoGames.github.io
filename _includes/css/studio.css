@@ -276,6 +276,9 @@
   .studio-hero {padding-top:calc(64px + clamp(255px,36svh,310px))}
   .studio-hero h1 {font-size:clamp(62px,8.5svh,76px)}
 }
+@media(max-width:540px){
+  .studio-hero .studio-links {display:grid;grid-template-columns:1fr;gap:var(--mg-space-3)}
+}
 @media(max-width:409px){
   .studio-links .ds-button {padding-inline:var(--mg-space-4)}
 }

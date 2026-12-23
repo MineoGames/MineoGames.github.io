@@ -1,4 +1,8 @@
 <div class="ds-button-row studio-links">
+  {% if include.discover %}
+  <a class="ds-button ds-button--primary page-scroll" href="#about">{% if page.lang == 'fr' %}Découvrir Mineo Games{% else %}Discover Mineo Games{% endif %}</a>
+  {% else %}
   <a class="ds-button ds-button--primary page-scroll" href="#games">{% if page.lang == 'fr' %}Nos jeux{% else %}Our games{% endif %}</a>
+  {% endif %}
   <a class="ds-button ds-button--primary ds-button--red" href="{% if page.lang == 'fr' %}/prestations/{% else %}/services/{% endif %}">{% if page.lang == 'fr' %}Nos services{% else %}Our services{% endif %}</a>
 </div>
